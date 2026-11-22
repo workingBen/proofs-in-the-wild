@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Tests for bin/clean-claude. Prompts are minimal and use the cheapest model.
 # Results: PASS / FAIL / SKIP. leak_test needs a logged-in "leaktest" config:
-#   CLAUDE_CONFIG_DIR=$PIW_CONFIG_ROOT/leaktest claude /login
+#   claude setup-token, then: pbpaste > ~/.piw-token && chmod 600 ~/.piw-token
 # auth_test records SKIP if a brand-new empty config is authenticated anyway.
 set -u
 here=$(cd "$(dirname "$0")" && pwd)
@@ -40,17 +40,23 @@ auth_test() {
   local root=$TMP/emptyroot out rc start elapsed
   mkdir -p "$root"
   start=$(date +%s)
-  out=$(PIW_CONFIG_ROOT=$root "$cc" "$TMP/authwork" authtest -p "hi" --model haiku 2>&1); rc=$?
+  out=$(PIW_TOKEN_FILE=$TMP/no-such-token PIW_CONFIG_ROOT=$root "$cc" "$TMP/authwork" authtest -p "hi" --model haiku 2>&1); rc=$?
   elapsed=$(( $(date +%s) - start ))
-  if [ "$rc" -eq 3 ] && [ "$elapsed" -le 30 ] && printf '%s' "$out" | grep -q '^Not logged in. Run: CLAUDE_CONFIG_DIR='; then pass auth_test
+  if [ "$rc" -eq 3 ] && [ "$elapsed" -le 30 ] && printf '%s' "$out" | grep -q '^Not logged in. Create a token once: run claude setup-token'; then pass auth_test
   elif claude_auth_empty_is_logged_in "$root/authtest"; then echo "SKIP auth_test: a brand-new empty config is authenticated anyway (keychain or env key)"
   else fail auth_test "rc=$rc elapsed=${elapsed}s out=$out"; fi
 }
 claude_auth_empty_is_logged_in() {
-  CLAUDE_CONFIG_DIR=$1 claude auth status 2>/dev/null | grep -q '"loggedIn": *true'
+  CLAUDE_CONFIG_DIR=$1 CLAUDE_CODE_OAUTH_TOKEN= claude auth status 2>/dev/null | grep -q '"loggedIn": *true'
 }
 
-for t in ${*:-leak_test plugin_test memory_test auth_test}; do "$t"; done
+token_perm_test() {
+  local f=$TMP/tok rc out
+  echo dummy-not-a-token > "$f"; chmod 644 "$f"
+  out=$(PIW_TOKEN_FILE=$f PIW_CONFIG_ROOT=$TMP/permroot "$cc" "$TMP/permwork" permtest -p hi 2>&1); rc=$?
+  if [ "$rc" -eq 4 ] && printf '%s' "$out" | grep -q 'group or world' && ! printf '%s' "$out" | grep -q dummy-not; then pass token_perm_test; else fail token_perm_test "rc=$rc out=$out"; fi
+}
+for t in ${*:-leak_test plugin_test memory_test auth_test token_perm_test}; do "$t"; done
 [ "$blocked" -gt 0 ] && echo "BLOCKED: $blocked test(s) need a one-time login"
 [ "$fails" -eq 0 ] || exit 1
 [ "$blocked" -eq 0 ] || exit 3

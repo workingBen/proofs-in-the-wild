@@ -10,7 +10,12 @@
 # `--resume` works. <workdir>/../meta.json is written once with the claude
 # version, run id and start time.
 #
-# Auth: a brand-new config dir is not logged in, so the script exits 3 with the
+# Token auth: if $PIW_TOKEN_FILE (default $HOME/.piw-token, mode 600, outside the
+# repo) exists, its content is exported as CLAUDE_CODE_OAUTH_TOKEN for the claude
+# process only (a `claude setup-token` token). It is never printed or written to
+# meta.json. A token file with group/world permissions is refused (exit 4).
+#
+# Auth: without a token, a brand-new config dir is not logged in, so the script exits 3 with the
 # login command to run once per run id. If a new empty config dir turns out to
 # be authenticated anyway (e.g. via the macOS keychain or an API key in the
 # environment), the script simply proceeds; the auth test in
@@ -33,11 +38,22 @@ config_dir=$root/$run_id
 mkdir -p "$config_dir" "$workdir" || exit 1
 export CLAUDE_CONFIG_DIR=$config_dir
 
+token_file=${PIW_TOKEN_FILE:-$HOME/.piw-token}
+if [ -f "$token_file" ]; then
+  mode=$(stat -f %Lp "$token_file" 2>/dev/null || stat -c %a "$token_file" 2>/dev/null)
+  case $mode in
+    ?00|00|0) ;;
+    *) echo "Refusing token file $token_file: mode $mode has group or world access. Run: chmod 600 $token_file" >&2; exit 4 ;;
+  esac
+  CLAUDE_CODE_OAUTH_TOKEN=$(tr -d '[:space:]' < "$token_file")
+  export CLAUDE_CODE_OAUTH_TOKEN
+fi
+
 # `claude auth status` exits non-zero when not logged in; also check the JSON.
 status=$(timeout 25 claude auth status 2>/dev/null)
 rc=$?
 if [ "$rc" -ne 0 ] || ! printf '%s' "$status" | grep -q '"loggedIn": *true'; then
-  echo "Not logged in. Run: CLAUDE_CONFIG_DIR=$config_dir claude /login" >&2
+  echo "Not logged in. Create a token once: run claude setup-token in your own terminal, then save it with: pbpaste > ~/.piw-token && chmod 600 ~/.piw-token" >&2
   exit 3
 fi
 
