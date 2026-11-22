@@ -118,3 +118,11 @@ I edited no file in the clone and installed nothing.
   identity as its author, so that name and email are on GitHub in the PR's commit.
   The session did not set or change it.
 - I did not edit any of this evidence. I am asking the controller how to handle it.
+
+## Path redaction (added after the run)
+
+Before publishing, the laptop's absolute paths in `transcript.jsonl` and `evidence/design-review-spec.json` were replaced with placeholders: `$HOME`, `$SCRATCH`, `<project-dir>`, `<session-id>`. Nothing else in those files was changed. The privacy greps missed these because they match whole words only. Future runs should use a neutral workdir path, and the runner should apply the same substitution when it copies evidence.
+
+## Chrome left a 1.4 GB copy behind (found after the run)
+
+On macOS, every headless launch of the system Google Chrome copies the whole app (~1.4 GB) into `/private/var/folders/.../X/com.google.Chrome.code_sign_clone`. The copy is removed only on a clean quit, and this run's screenshots left at least one behind. The fix is `--disable-features=MacAppCodeSignClone` on every Chrome command line. A docs fix for design-review and pr-qa is in progress on workingBen/proofs (branch `fix/chrome-code-sign-clone`).
