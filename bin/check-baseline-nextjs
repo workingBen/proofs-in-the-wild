@@ -1,0 +1,68 @@
+#!/usr/bin/env bash
+# Baseline check: the nextjs/ app installs, starts on port 3311 with no .env,
+# and serves / with HTTP 200 and at least 20 KB of HTML.
+set -u
+
+PORT=3311
+MIN_BYTES=20480
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+SRC="$ROOT/nextjs"
+
+if [ ! -f "$SRC/package.json" ]; then
+  echo "FAIL: $SRC/package.json does not exist" >&2
+  exit 1
+fi
+
+if curl -s -o /dev/null --max-time 2 "http://localhost:$PORT/"; then
+  echo "FAIL: something is already listening on port $PORT; not touching it" >&2
+  exit 1
+fi
+
+TMP="$(mktemp -d "${TMPDIR:-/tmp}/baseline-nextjs.XXXXXX")"
+SERVER_PID=""
+
+cleanup() {
+  if [ -n "$SERVER_PID" ]; then
+    # Kill the npm process and everything it started (next dev spawns children).
+    pkill -P "$SERVER_PID" 2>/dev/null
+    kill "$SERVER_PID" 2>/dev/null
+    sleep 1
+    pkill -9 -P "$SERVER_PID" 2>/dev/null
+    kill -9 "$SERVER_PID" 2>/dev/null
+  fi
+  rm -rf "$TMP"
+}
+trap cleanup EXIT
+
+# Temp copy, without build output, dependencies or any .env file.
+mkdir "$TMP/app"
+(cd "$SRC" && tar --exclude=node_modules --exclude=.next --exclude='.env*' \
+  --exclude=baseline-screens -cf - .) | (cd "$TMP/app" && tar -xf -)
+cd "$TMP/app" || exit 1
+
+if [ -f package-lock.json ]; then
+  npm ci --no-audit --no-fund >"$TMP/install.log" 2>&1 || { tail -20 "$TMP/install.log" >&2; echo "FAIL: npm ci" >&2; exit 1; }
+else
+  npm install --no-audit --no-fund >"$TMP/install.log" 2>&1 || { tail -20 "$TMP/install.log" >&2; echo "FAIL: npm install" >&2; exit 1; }
+fi
+
+env -u NODE_ENV npm run dev -- -p "$PORT" >"$TMP/dev.log" 2>&1 &
+SERVER_PID=$!
+
+for _ in $(seq 1 60); do
+  code="$(curl -s -o "$TMP/home.html" -w '%{http_code}' --max-time 30 "http://localhost:$PORT/" || true)"
+  if [ "$code" = "200" ]; then
+    bytes="$(wc -c <"$TMP/home.html" | tr -d ' ')"
+    if [ "$bytes" -ge "$MIN_BYTES" ]; then
+      echo "PASS: / returned 200 with $bytes bytes"
+      exit 0
+    fi
+    echo "FAIL: / returned 200 but only $bytes bytes (need $MIN_BYTES)" >&2
+    exit 1
+  fi
+  sleep 1
+done
+
+tail -30 "$TMP/dev.log" >&2
+echo "FAIL: / never returned 200 within 60 s (last status: ${code:-none})" >&2
+exit 1
