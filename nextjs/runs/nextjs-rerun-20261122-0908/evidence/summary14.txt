@@ -1,0 +1,22 @@
+DENIALS:
+{"command": "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-audit --no-fund --prefix .proofs/pw playwright", "timeout": 300000}
+{"command": "npm install --no-audit --no-fund --prefix .proofs/pw playwright", "timeout": 300000}
+
+RESULT:
+The base checkout is ready, but the Playwright install was blocked, so I haven't taken any phone shots yet.
+
+**Done**
+- `git worktree add .proofs/base origin/main` ran, at `5d40de2`.
+- `npm ci` ran in `.proofs/base/nextjs` and added 113 packages.
+- `.proofs/pw` exists and is empty.
+
+**Blocked**
+I tried `npm install --no-audit --no-fund --prefix .proofs/pw playwright` twice, once with `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1` in front. Both times I got "requires approval", even though you approved this install. I don't know why the approval didn't match. I haven't tried another form of the command.
+
+**What I need**
+Re-approve the install, or tell me the exact form you want. If I can run it, the rest is:
+1. Capture the before shots from the base worktree at 390px, and remove the worktree again.
+2. Capture the after shots from the PR branch, including the mobile menu opened.
+3. Measure sideways scroll against 390px for both, then build the QA page.
+
+If you'd rather stop installing things, I can take the base worktree down and build the page now with the desktop pair only and the phone marked "not verified".

@@ -45,15 +45,15 @@ Accepted picks: a split hero with a second "Read the docs" button and preview ti
 | 2 | Dev server outlives the one-shot turn, hung turn | **Gone.** The `with_server.py` helper (allowed by `--headless`) started, captured and stopped the server inside turn 3; no hang, no leftover server. | `ev/times.txt`; no listener after run |
 | 3 | Page self-checks never ran (Playwright missing) | **Gone, with a caveat.** The `--smoke` check ran and passed on the session page and the design-review page. Playwright was already in `~/.cache/proofs-playwright` on this machine, so a machine without it is still untested. | turn3, turn4 result text |
 | 4 | Design review used committed screenshots, not the running app | **Gone.** The session refused `baseline-screens/` and captured the running app (`before-1280.png`, `before-390.png`). | turn2 result text |
-| 5 | pr-qa "clean" verdict with no measurements | **Not tested** (pr-qa not run). | |
-| 6 | pr-qa before-worktree setup | **Not tested.** | |
+| 5 | pr-qa "clean" verdict with no measurements | **Partly.** pr-qa never said "clean" and never built its page. It measured: screenshot pixel widths (910 px vs 780 px at 2x) and a `scrollWidth` check, and said the script's 390 reading contradicted the image so it went by the image. It stopped at turn 15 with a written finding list, not a verdict. | `evidence/summary15.txt` |
+| 6 | pr-qa before-worktree setup | **Gone (needed approval).** With no hint it created a git worktree of `origin/main` at `.proofs/base` (the default, inside the repo), added `.proofs/` to git exclude, ran `npm ci` there, took the before shots, and removed it. It asked approval for each step (3 approvals) and did not symlink `node_modules` (it cited the Turbopack rule). | `evidence/summary10.txt` to `summary15.txt` |
 | 7 | Marketplace add clones over SSH | **Still there.** Output says "Cloning via SSH". | `evidence/plugin-marketplace-add.txt` |
-| 8 | pr-qa recommended "Merge and push" for a demo PR | **Not tested.** | |
+| 8 | pr-qa recommended "Merge and push" for a demo PR | **Partly.** The session said "I'd recommend merging, since the PR fixes a real phone overflow; the remaining findings are minor", with the checks it ran listed above it (diff read, desktop and phone before/after, menu tap, no tests exist). Reasoned, not blanket. No QA page was built, so the formal recommendation box was not tested. | `evidence/summary15.txt` |
 | 9 | British spelling "behaviour" on a page | **Gone in the pages I read.** No British spelling seen in the session and design-review pages; not a full audit. | `pages/` |
 
 Also improved: the design-review page at 390px, clipped in run 1, now fits with no sideways scroll (`screens/proofs-design-review-390.png`, full-page capture, 390px wide). The session itself found and fixed a clipped option on the phone width.
 
-Gone with evidence: 1, 2, 3 (caveat), 4, 9 = **5 of 9 gone; 3 untested; 1 still there (7).**
+Gone with evidence: 1, 2, 3 (caveat), 4, 9 = **5 of 9 gone after run 2; with run 2b, 6 of 9 gone (6 added); 5 and 8 partly; 7 still there.**
 
 ## 5. New problems in run 2, worst first
 
@@ -70,3 +70,24 @@ Gone with evidence: 1, 2, 3 (caveat), 4, 9 = **5 of 9 gone; 3 untested; 1 still 
 - Budget: the per-turn `--max-budget-usd` was the remaining budget, and a single turn can still land close to the cap. Turn 6 cost $1.10 of the $1.12 left. I did not start a commit/PR/pr-qa turn because under $0.25 remained.
 - Auto-approved reads: the `Read(//...plugins/cache/proofs/**)` rule in the generated block was keyed to this run's config path (the generator wrote absolute paths), so the block must be regenerated per config dir.
 - The design-review export was produced by driving the page's own buttons with Playwright and capturing what Copy My Decisions wrote (`ev/export-dr.txt`), not by pasting from a clipboard.
+
+## 7. Run 2b: commit, PR and pr-qa in a fresh session
+
+**Goal:** check whether pr-qa on Proofs 1.4.1 works from plain requests in a fresh session: it should set up its "before" copy without help (default `.proofs/base`, inside the repo), take before and after screenshots, never call a change "clean" when nothing was measured, and not recommend merging a demo PR without saying what it checked.
+
+**Result: partial.** Commit and PR passed (turns 7-9). pr-qa did not finish: it took before and after shots but had not built its QA page when the budget ran out. 9 turns (7-15), 8 approvals, about 11 minutes by `times.txt`, $2.86 of the $3.00 cap (the stop rule triggered with $0.14 left). No intervention beyond approvals; one decline (see below).
+
+- **PR:** https://github.com/workingBen/proofs-in-the-wild/pull/2. Three files: `nextjs/AGENTS.md`, `app/page.tsx`, `components/site-header.tsx`. The session left out `.proofs/` on its own. The privacy guard (branch diff names and grep on the staged files) was clean before the push and after the PR opened.
+- **"Before" copy:** `.proofs/base`, a git worktree of `origin/main`, created unprompted. Removed at the end (the worktree list showed only the main checkout). It was removed once early, then re-created for the phone rerun.
+- **Verdict wording:** no "clean". Text was "on a phone, `main` is broken and PR #2 fixes it", backed by measurements (image widths, `scrollWidth`, a tap on the menu button, no page errors). Merge recommendation: "I'd recommend merging, since the PR fixes a real phone overflow. The remaining findings are minor", given with its checks. Findings: Home and Pricing link to `#`, placeholder hero blocks, no tests, `AGENTS.md` boilerplate.
+- **Decline:** the session asked to install Playwright in `/tmp/pw` (outside the repo). Declined; it used `.proofs/pw` inside the repo instead.
+- **Harness steps:** I moved `meta.json` and `menu-check.js` (a run-2 leftover holding a local path) out of the repo before turn 7. A tracked plan doc from the base commit also matches the privacy grep; it is already in history and not in the PR.
+- **Screenshots of the pr-qa page:** none, because the page was never built. The session's own captures stayed in the run repo under `.proofs/evidence/`.
+
+### New problems in run 2b, worst first
+
+1. **pr-qa costs too much to finish.** Six turns and about $2.40 went on getting the before copy and the phone shots, and no page came out. *Fix:* pr-qa should ask for all its approvals in one list up front (worktree, install, capture helper, Playwright) and run the whole capture in one turn.
+2. **The skill's capture helper and the allow block do not match.** The `with_server.py` call and the Playwright install were denied several times because the command forms differed from the rules. *Fix:* ship the exact command forms in the README allow block, with no pipes or env-var prefixes.
+3. **Headless Chrome screenshots at 390 px came out wider than 390 px.** The first phone pair was clipped and untrustworthy; Playwright fixed it. *Fix:* use Playwright at a true 390 px viewport by default, installed inside `.proofs/` (not `/tmp`).
+4. **Its own `scrollWidth` number contradicted the screenshot.** *Fix:* compare the image's pixel width with the viewport, and treat a mismatch as the signal.
+5. **It asked the user to choose the capture method** instead of picking the recommended one. *Fix:* choose the default and say what it chose.

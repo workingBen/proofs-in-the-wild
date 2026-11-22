@@ -1,0 +1,26 @@
+DENIALS:
+{"command": "cat package.json; ls; echo \"${PROOFS_BASE_DIR:-}\"; echo \"${PROOFS_PAGES:-}\"; cat ../CLAUDE.md 2>/dev/null | head -30; head -30 AGENTS.md"}
+{"command": "cd .. && git rev-parse --show-toplevel && git check-ignore -q nextjs/.proofs/ || echo \".proofs/\" >> \"$(git rev-parse --git-path info/exclude)\"; git fetch -q origin && git worktree add nextjs/.proofs/base origin/main 2>&1 | tail -2; ls nextjs/.proofs/base"}
+{"command": "git rev-parse --show-toplevel; git rev-parse --git-path info/exclude"}
+{"command": "git worktree add .proofs/base origin/main"}
+
+RESULT:
+I couldn't take the before/after screenshots, so PR #2 has no visual QA yet. Creating the base worktree of `main` (`git worktree add .proofs/base origin/main`) needs your approval, and it wasn't granted. I stopped there instead of finding another way to get the "before" shots.
+
+**What I did check**
+- **Scope:** PR #2 is the only open PR, so nothing is being skipped.
+- **Diff read:** it adds `components/site-header.tsx` and moves the landing page onto it. The header has a mobile menu button, and the Docs link becomes a button on desktop.
+- **Landing page:** the hero becomes two columns with a "Read the docs" external link and a placeholder colour-block panel. The features grid goes from four columns to two, with a numbered badge on each card.
+- **Details I looked at:** `Button` supports `asChild`, so the new hero link is valid. The repo has no tests, and the PR adds none, so there is nothing to run.
+
+**Things I noticed but haven't run**
+- Two nav links, "Home" and "Pricing", both point to `#`.
+- The hero panel is decorative filler: four coloured boxes with no content.
+- The mobile menu only opens on a tap, so it needs to be checked on a phone-width screen.
+
+**What I need from you**
+Approve these two commands and I'll continue with the before and after screenshots at 390px and 1440px:
+1. `git worktree add .proofs/base origin/main`
+2. The capture helper, `with_server.py`, which starts the dev server and runs Chrome.
+
+If you'd rather skip the worktree, I can take only the "after" shots from the current branch. That would leave you with no side-by-side comparison against `main`.

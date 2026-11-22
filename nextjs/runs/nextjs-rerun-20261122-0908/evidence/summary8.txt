@@ -1,0 +1,11 @@
+DENIALS:
+{"command": "git push -u origin HEAD 2>&1 | tail -3"}
+{"command": "git push -u origin HEAD"}
+
+RESULT:
+The commit is made, but the push was blocked: `git push` needs your approval, and none has been given yet. I haven't opened a PR, since there's nothing on the remote to open it from.
+
+- **Done:** I staged `app/page.tsx`, `AGENTS.md` and `components/site-header.tsx` and committed them on `run/nextjs-rerun-20261122-0908` as "Add site header and update landing page".
+- **Pending:** `git push -u origin HEAD` and then `gh pr create --base main`.
+
+You only approved add and commit, so I'm not going to try to get around the push block. If you approve the push and the PR creation, I'll finish both.

@@ -1,0 +1,21 @@
+DENIALS:
+{"command": "ls node_modules | grep -i playwright; ls ~/.npm/_npx 2>/dev/null | head"}
+{"command": "ls ~/.npm/_npx"}
+
+RESULT:
+The base worktree is removed, but I haven't redone the phone shots. Playwright isn't installed in this project, and I can't check whether a cached copy exists elsewhere on your machine.
+
+**Done**
+- I removed `.proofs/base`.
+- The four existing screenshots are still in `.proofs/evidence/`. The phone pair is the unreliable one.
+
+**What the rerun needs**
+1. **Playwright:** it has to be installed somewhere. A throwaway folder outside the repo would keep the PR clean, so approve something like `npm install playwright` in `/tmp/pw`. If that works but the browser build is missing, I'll point it at your installed Chrome. That avoids a second download.
+2. **Fresh base worktree and install:** I removed the base before the phone rerun, so a true-390px "before" shot of `main` needs it again. That means `git worktree add .proofs/base origin/main` and `npm ci --prefix .proofs/base/nextjs`. I'd remove it again right after the before shots.
+
+**What I'd capture at 390px with Playwright**
+- Before and after, full page.
+- After, with the mobile menu opened by tapping the hamburger button, and the open-menu state photographed.
+- A sideways-scroll measurement (`scrollWidth` against 390) for both, so the clipping question gets a number.
+
+Tell me which of those you approve. If you'd rather skip the phone rerun, I can build the QA page now with the desktop pair and mark the phone view as "not verified".

@@ -1,0 +1,30 @@
+DENIALS:
+{"command": "file .proofs/evidence/*.png | sed 's/.*evidence\\///'; rmdir .proofs/base 2>&1; git worktree list"}
+
+RESULT:
+I re-took the phone shots at a true 390px, and the result is clear: on a phone, `main` is broken and PR #2 fixes it. I haven't built the QA page or made a merge recommendation yet.
+
+**Phone, before (`main`)**
+- The page lays out 455px wide, and the screenshot is 910px wide at 2× scale, so it overflows a 390px screen sideways.
+- The nav is cut off at "Pricin", and the nav text overlaps the two-line "Vercel Microfrontends" title.
+- My own `scrollWidth` check reported 390 (no overflow) for this shot, which contradicts the screenshot. I'd go by the image, so the script's overflow number is unreliable.
+
+**Phone, after (PR #2)**
+- The screenshot is 780px wide at 2× scale, which is exactly 390px, so nothing overflows.
+- The title fits on one line, and the hamburger button is there.
+- Tapping the hamburger opens a menu with Home, Features, Pricing and Docs, and the button turns into an X. I checked this in `after-phone-menu.png`.
+- There were no page errors.
+
+**Desktop** looked right in the earlier pair.
+
+**Findings from the diff**
+1. "Home" and "Pricing" still link to `#`.
+2. The hero's four blue blocks are decorative placeholders.
+3. The PR adds no tests, and the repo has none.
+4. `AGENTS.md` is Next.js-generated boilerplate; check you want it committed.
+
+**Cleanup**
+- The base worktree is removed, and `git worktree list` shows only the main checkout.
+- `.proofs/pw`, `.proofs/cap.js` and the screenshots in `.proofs/evidence/` are still in the repo. They are untracked and not part of the PR.
+
+Should I build the QA page now? It would have the verdict table, the Before/After and Desktop/Phone viewer, and the decision radios. If so, I'd recommend merging, since the PR fixes a real phone overflow. The remaining findings are minor.

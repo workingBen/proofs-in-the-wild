@@ -1,0 +1,30 @@
+DENIALS:
+{"command": "mkdir -p .proofs/evidence; R=$(pwd); python3 ~/.piw-configs/nextjs-rerun-20261122-0908/plugins/cache/proofs/proofs/1.4.1/shared/capture/with_server.py --cwd $R/.proofs/base/nextjs --start \"npm run dev -- -p 3411\" --url http://localhost:3411/ -- sh -c 'CHROME=\"/Appli
+{"command": "mkdir -p $SCRATCH/runs/nextjs-rerun-20261122-0908/repo/.proofs/evidence"}
+{"command": "git worktree remove --force .proofs/base"}
+
+RESULT:
+I've captured and read all four shots, but the phone pair isn't reliable, so I haven't built the QA page or made a merge recommendation.
+
+**Desktop (1440px): looks right**
+- The header has the logo on the left and Home, Features and Pricing links on the right, with Docs as a dark button.
+- The hero is two columns, with "Get Started" and "Read the docs" buttons beside a panel of four blue blocks.
+- The features are a 2×2 grid of cards with numbered badges.
+
+**Phone (390px): not trustworthy**
+- In both the before and after shots, the right edge of the page is cut off. The "after" hero text, the blue blocks and the feature text are clipped.
+- The mobile menu button isn't visible in the after shot. Chrome headless appears to lay the page out wider than 390px and then crop the screenshot. The same clipping on `main` points to the capture, not the PR.
+- So I can't confirm that the hamburger button appears or that the menu opens. The only phone result I'm sure of is that the logo and title fit on one line, where `main` wrapped them.
+
+**Other findings**
+1. "Home" and "Pricing" still link to `#`.
+2. The hero blocks are decorative placeholders with no content.
+3. The PR adds no tests, and the repo has none.
+4. `AGENTS.md` is Next.js-generated boilerplate, so check whether you want it committed.
+5. The dev-server badge in the corner of the shots is `next dev` and isn't part of the page.
+
+**Needed from you**
+- Approve `git worktree remove --force .proofs/base`. I haven't removed the base worktree. I ran the after shots with it still in place, which the skill advises against, but the project has no test or lint step it could have affected.
+- Choose how to redo the phone shots: with Playwright at a true 390px width, which also lets me tap the menu button and photograph the open menu, or with a different capture method. Tell me if you'd rather check the phone layout on a real device and skip this.
+
+The four screenshots are in `.proofs/evidence/`.

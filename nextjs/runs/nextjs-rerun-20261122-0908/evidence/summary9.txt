@@ -1,0 +1,9 @@
+DENIALS:
+
+
+RESULT:
+The branch is pushed and the PR is open: https://github.com/workingBen/proofs-in-the-wild/pull/2
+
+It adds `components/site-header.tsx`, updates `app/page.tsx` to use it, and adds `AGENTS.md`.
+
+`.proofs/` and `../meta.json` are still uncommitted, as I left them out on purpose.
