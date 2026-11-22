@@ -15,6 +15,9 @@
 # process only (a `claude setup-token` token). It is never printed or written to
 # meta.json. ANTHROPIC_API_KEY, ANTHROPIC_AUTH_TOKEN and ANTHROPIC_BASE_URL are
 # unset so only the token (or a login stored in the run's config dir) counts.
+# Every PROOFS_* variable (PROOFS_BASE_DIR, PROOFS_PAGES, PROOFS_SPELLING,
+# PROOFS_PR_REMINDER, any other) is unset too, so the owner's shell settings for
+# the Proofs plugin cannot steer a test session.
 # With a token, the `claude auth status` pre-check is skipped; a bad token shows
 # up on the first real call. The script never touches ~/.claude or the keychain.
 #
@@ -71,6 +74,8 @@ if [ -f "$token_file" ]; then
 fi
 
 unset ANTHROPIC_API_KEY ANTHROPIC_AUTH_TOKEN ANTHROPIC_BASE_URL
+unset PROOFS_BASE_DIR PROOFS_PAGES PROOFS_SPELLING PROOFS_PR_REMINDER
+for v in $(compgen -v PROOFS_); do unset "$v"; done
 
 # `claude auth status` exits non-zero when not logged in; also check the JSON.
 # Skipped with a token: it may only reflect stored logins.

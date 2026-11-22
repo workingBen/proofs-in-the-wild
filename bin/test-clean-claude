@@ -87,7 +87,14 @@ token_perm_test() {
   out=$(PIW_TOKEN_FILE=$f PIW_CONFIG_ROOT=$TMP/permroot "$cc" "$TMP/permwork" permtest -p hi 2>&1); rc=$?
   if [ "$rc" -eq 4 ] && printf '%s' "$out" | grep -q 'group or world' && ! printf '%s' "$out" | grep -q dummy-not; then pass token_perm_test; else fail token_perm_test "rc=$rc out=$out"; fi
 }
-for t in ${*:-leak_test plugin_test memory_test auth_test token_perm_test ancestor_test}; do "$t"; done
+proofs_env_test() {
+  local bin=$TMP/fakebin tok=$TMP/ptok out
+  mkdir -p "$bin"; printf '#!/bin/sh\nenv | grep "^PROOFS_" || echo NONE\n' > "$bin/claude"; chmod +x "$bin/claude"
+  echo dummy > "$tok"; chmod 600 "$tok"
+  out=$(PATH=$bin:$PATH PIW_TOKEN_FILE=$tok PIW_CONFIG_ROOT=$TMP/penvroot PROOFS_BASE_DIR=/x PROOFS_PAGES=/y PROOFS_OTHER=1 "$cc" "$TMP/penvwork" penvtest 2>&1)
+  if [ "$out" = NONE ]; then pass proofs_env_test; else fail proofs_env_test "PROOFS_* leaked: $out"; fi
+}
+for t in ${*:-leak_test plugin_test memory_test auth_test token_perm_test ancestor_test proofs_env_test}; do "$t"; done
 [ "$blocked" -gt 0 ] && echo "BLOCKED: $blocked test(s) need a one-time login"
 [ "$fails" -eq 0 ] || exit 1
 [ "$blocked" -eq 0 ] || exit 3
