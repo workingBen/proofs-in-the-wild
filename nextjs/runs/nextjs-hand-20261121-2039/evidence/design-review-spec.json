@@ -1,0 +1,98 @@
+{
+ "mode": "review",
+ "decisions": "design-review",
+ "title": "nextjs-hand-20261121-2039 \u00b7 Home page design review",
+ "header": "[Home page \u2014 Design Review]",
+ "project": {
+  "name": "Next.js landing page",
+  "session": "nextjs-hand-20261121-2039",
+  "repo": "workingBen/proofs-in-the-wild"
+ },
+ "heading": "Home page: design review",
+ "intro_html": "<p>Three open items, each with the current page and three options. Nothing in the app has been changed. Pick one per item (or Keep Original), then <b>Copy my decisions</b> and paste it into chat.</p><p>Mockups use the site's own Tailwind colors and sizes. Inter is not embedded here, so they use the system font; desktop mockups are shown at about 85% size (smaller on narrow windows).</p>",
+ "assets": {
+  "before-d": "$SCRATCH/runs/nextjs-hand-20261121-2039/repo/nextjs/baseline-screens/home-1440.png",
+  "before-m": "$SCRATCH/runs/nextjs-hand-20261121-2039/repo/nextjs/baseline-screens/home-390.png"
+ },
+ "css": "/* Mockups use the site's own Tailwind values (gray-900 #111827, gray-500 #6b7280, blue-50 #eff6ff, blue-600 #2563eb, primary button #0f172a). Inter is not embedded, so the system sans stands in. */\n.mk, .mk * { box-sizing: border-box; margin: 0; padding: 0; }\n.mk { font-family: Inter, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif; background: #fff; color: #111827; line-height: 1.5; border: 1px solid #d1d5db; border-radius: 6px; overflow: hidden; }\n.mk a { color: inherit; text-decoration: none; }\n.mkd-wrap { overflow-x: auto; max-width: 100%; }\n.mkd { width: 1200px; zoom: .85; }\n@media (max-width: 1150px) { .mkd { zoom: .5; } }\n.mkm { width: 390px; max-width: none; }\n/* desktop mockups get a full-width card; phone mockups get cards wide enough for a real 390px screen */\n.rp-item[data-id=\"hero\"] .rp-gallery, .rp-item[data-id=\"features\"] .rp-gallery { grid-template-columns: 1fr; }\n.rp-item[data-id=\"header-mobile\"] .rp-gallery { grid-template-columns: repeat(auto-fit, minmax(430px, 1fr)); }\n.crop { position: relative; width: 100%; overflow: hidden; border: 1px solid #d1d5db; background: #fff; border-radius: 6px; }\n.crop.m { max-width: 390px; }\n.crop .in { position: absolute; inset: 0; overflow: hidden; }\n.crop img { display: block; width: 100%; height: auto; max-width: none; }\n.cap { font-size: 13px; color: #6b7280; margin: 6px 0 14px; }\n.btn { display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 32px; border-radius: 6px; font-size: 14px; font-weight: 500; }\n.mk .btn-p { background: #0f172a; color: #f8fafc; }\n.mk .btn-o { background: #fff; color: #0f172a; border: 1px solid #cbd5e1; }\n.mk .btn-w { background: #fff; color: #0f172a; }\n.mk .btn-ow { background: transparent; color: #fff; border: 1px solid #94a3b8; }\n/* header */\n.hd { background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.08); padding: 16px; }\n.hd .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }\n.hd .logo { display: flex; align-items: center; gap: 8px; font-weight: 700; color: #111827; }\n.hd .ic { width: 32px; height: 32px; border-radius: 4px; background: #333; flex: none; }\n.hd nav { display: flex; gap: 16px; font-size: 14px; color: #4b5563; }\n.hd nav .docs { color: #2563eb; }\n.hd .stack nav { margin-top: 10px; justify-content: space-between; }\n.menu-b { display: inline-flex; align-items: center; gap: 8px; border: 1px solid #d1d5db; border-radius: 6px; height: 36px; padding: 0 12px; font-size: 14px; color: #111827; background: #fff; }\n.menu-b i { display: block; width: 16px; height: 2px; background: #111827; box-shadow: 0 5px #111827, 0 -5px #111827; }\n.mpage { background: #eff6ff; padding: 40px 16px; text-align: center; }\n.mpage h2 { font-size: 36px; line-height: 40px; font-weight: 800; letter-spacing: -.02em; }\n.mpage p { margin-top: 16px; color: #6b7280; font-size: 18px; }\n/* hero */\n.hero { padding: 80px 32px; text-align: center; background: #eff6ff; }\n.hero h2 { font-size: 60px; line-height: 1; font-weight: 800; letter-spacing: -.025em; color: #111827; }\n.hero p { margin: 20px auto 0; max-width: 576px; font-size: 20px; color: #6b7280; }\n.hero .acts { margin-top: 32px; display: flex; gap: 12px; justify-content: center; }\n.hero.split { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center; text-align: left; padding: 72px 64px; }\n.hero.split h2 { font-size: 56px; }\n.hero.split p { margin-left: 0; }\n.hero.split .acts { justify-content: flex-start; }\n.diag { background: #fff; border: 1px solid #bfdbfe; border-radius: 12px; padding: 16px; box-shadow: 0 4px 14px rgba(37,99,235,.12); }\n.diag .shell { background: #0f172a; color: #f8fafc; border-radius: 6px; padding: 8px 12px; font-size: 13px; font-weight: 600; }\n.diag .apps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }\n.diag .app { border: 1px dashed #93c5fd; background: #eff6ff; border-radius: 6px; padding: 28px 8px; text-align: center; font-size: 13px; color: #1d4ed8; font-weight: 500; }\n.diag .note { margin-top: 10px; font-size: 12px; color: #6b7280; }\n.hero.dark { background: #0f172a; }\n.hero.dark h2 { color: #fff; }\n.hero.dark p { color: #cbd5e1; }\n/* features */\n.feat { padding: 80px 32px; background: #fff; }\n.feat h2 { font-size: 30px; line-height: 36px; font-weight: 800; text-align: center; margin-bottom: 48px; }\n.grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }\n.grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; max-width: 880px; margin: 0 auto; }\n.card { background: #fff; border-radius: 8px; padding: 24px; box-shadow: 0 1px 3px rgba(0,0,0,.1), 0 1px 2px rgba(0,0,0,.06); }\n.card h3 { font-size: 18px; font-weight: 500; margin-bottom: 8px; }\n.card p { color: #6b7280; }\n.card .ico { width: 40px; height: 40px; border-radius: 8px; background: #dbeafe; color: #1d4ed8; display: flex; align-items: center; justify-content: center; margin-bottom: 16px; }\n.card .ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }\n.card.acc { border-left: 4px solid #2563eb; border-radius: 6px; padding: 24px 28px; }\n.card.acc h3 { font-size: 20px; font-weight: 600; }\n.feat.tint { background: #f9fafb; border-top: 1px solid #e5e7eb; border-bottom: 1px solid #e5e7eb; }\n.card.flat { box-shadow: none; border: 1px solid #e5e7eb; }\n",
+ "items": [
+  {
+   "id": "header-mobile",
+   "label": "Header on phones",
+   "location": "app/page.tsx header",
+   "recommended": true,
+   "body_html": "<p><b>Today at 390px wide.</b> The baseline screenshot shows Pricing and Docs cut off. Caution: the screenshot tool cannot render below about 500px, so it crops a wider layout and the whole picture, hero included, is cut at the right edge. Treat it as a hint, not proof.</p><div class=\"crop m\" style=\"padding-bottom:76.9%\"><div class=\"in\"><img alt=\"Current page\" src=\"{{asset:before-m}}\" style=\"margin-top:-0%\"></div></div><div class=\"cap\">Current page, phone width (top 300px).</div>",
+   "variants": [
+    {
+     "name": "Stacked rows",
+     "recommended": true,
+     "html": "<div class=\"mkd-wrap\"><div class=\"mk mkm\"><div class=\"hd\"><div class=\"stack\"><div class=\"logo\"><span class=\"ic\"></span><span style=\"font-size:20px\">Vercel Microfrontends</span></div><nav><a>Home</a><a>Features</a><a>Pricing</a><a class=\"docs\">Docs</a></nav></div></div><div class=\"mpage\"><h2>Revolutionize Your Frontend</h2><p>Build scalable and maintainable web applications.</p></div></div></div>",
+     "note_html": "Logo on its own row, all four links on a second row. No JavaScript."
+    },
+    {
+     "name": "Short name, drop Home",
+     "html": "<div class=\"mkd-wrap\"><div class=\"mk mkm\"><div class=\"hd\"><div class=\"row\"><div class=\"logo\"><span class=\"ic\"></span><span style=\"font-size:18px\">Microfrontends</span></div><nav style=\"gap:12px\"><a>Features</a><a>Pricing</a><a class=\"docs\">Docs</a></nav></div></div><div class=\"mpage\"><h2>Revolutionize Your Frontend</h2><p>Build scalable and maintainable web applications.</p></div></div></div>",
+     "note_html": "One row. Shortens the title to \u201cMicrofrontends\u201d and hides Home on phones."
+    },
+    {
+     "name": "Menu button",
+     "html": "<div class=\"mkd-wrap\"><div class=\"mk mkm\"><div class=\"hd\"><div class=\"row\"><div class=\"logo\"><span class=\"ic\"></span><span style=\"font-size:18px\">Vercel Microfrontends</span></div><span class=\"menu-b\"><i></i>Menu</span></div></div><div class=\"mpage\"><h2>Revolutionize Your Frontend</h2><p>Build scalable and maintainable web applications.</p></div></div></div>",
+     "note_html": "Logo plus a Menu button. Cleanest, but needs a client component for the open/close state."
+    }
+   ],
+   "reason_html": "<p>By my arithmetic the header needs roughly 400px or more (logo, icon and four links plus padding, with the nav unable to wrap), so it likely overflows a 390px phone by a little. I have not confirmed this at a true 390px, and the clipped hero in the baseline is probably just the screenshot artifact. Stacked rows is CSS only and keeps every link visible; I would check it at 390px when I apply it.</p>"
+  },
+  {
+   "id": "hero",
+   "label": "Hero section",
+   "location": "HeroSection in app/page.tsx",
+   "recommended": true,
+   "body_html": "<p><b>Today.</b> One heading, one line of copy and a single dark button on pale blue. It is clear but plain, and the only action goes to /docs.</p><div class=\"crop \" style=\"padding-bottom:25.83%\"><div class=\"in\"><img alt=\"Current page\" src=\"{{asset:before-d}}\" style=\"margin-top:-4.44%\"></div></div><div class=\"cap\">Current page, desktop width (hero only).</div>",
+   "variants": [
+    {
+     "name": "Add a second button",
+     "recommended": true,
+     "html": "<div class=\"mkd-wrap\"><div class=\"mk mkd\"><div class=\"hero\"><h2>Revolutionize Your Frontend</h2><p>Build scalable and maintainable web applications with our microfrontend architecture.</p><div class=\"acts\"><a class=\"btn btn-p\">Get Started</a><a class=\"btn btn-o\">Read the docs</a></div></div></div></div>",
+     "note_html": "Same layout, plus an outline \u201cRead the docs\u201d button next to Get Started."
+    },
+    {
+     "name": "Split with diagram",
+     "html": "<div class=\"mkd-wrap\"><div class=\"mk mkd\"><div class=\"hero split\"><div><h2>Revolutionize Your Frontend</h2><p>Build scalable and maintainable web applications with our microfrontend architecture.</p><div class=\"acts\"><a class=\"btn btn-p\">Get Started</a><a class=\"btn btn-o\">Read the docs</a></div></div><div class=\"diag\"><div class=\"shell\">Shell app</div><div class=\"apps\"><div class=\"app\">Marketing</div><div class=\"app\">Docs</div><div class=\"app\">Dashboard</div></div><div class=\"note\">Placeholder illustration: each box ships on its own</div></div></div></div></div>",
+     "note_html": "Text left, a simple shell-plus-apps sketch right. The sketch is a placeholder to approve or replace."
+    },
+    {
+     "name": "Dark hero",
+     "html": "<div class=\"mkd-wrap\"><div class=\"mk mkd\"><div class=\"hero dark\"><h2>Revolutionize Your Frontend</h2><p>Build scalable and maintainable web applications with our microfrontend architecture.</p><div class=\"acts\"><a class=\"btn btn-w\">Get Started</a><a class=\"btn btn-ow\">Read the docs</a></div></div></div></div>",
+     "note_html": "Slate background with white text. Stronger contrast against the white features section."
+    }
+   ],
+   "reason_html": "<p>The second button is the smallest change that gives visitors a lower-commitment action. The split layout says more about what the product is, but it needs a real illustration. The dark hero is a mood change only. All three keep the current headline and copy.</p>"
+  },
+  {
+   "id": "features",
+   "label": "Feature cards",
+   "location": "FeaturesSection in app/page.tsx",
+   "recommended": false,
+   "body_html": "<p><b>Today.</b> Four white cards with a faint shadow on a white section, so they barely separate from the page. Text only.</p><div class=\"crop \" style=\"padding-bottom:27.78%\"><div class=\"in\"><img alt=\"Current page\" src=\"{{asset:before-d}}\" style=\"margin-top:-30.28%\"></div></div><div class=\"cap\">Current page, desktop width (features only).</div>",
+   "variants": [
+    {
+     "name": "Icon tiles",
+     "html": "<div class=\"mkd-wrap\"><div class=\"mk mkd\"><div class=\"feat\"><h2>Features</h2><div class=\"grid4\"><div class=\"card\"><div class=\"ico\"><svg viewBox=\"0 0 24 24\"><path d=\"M12 16V4M7 9l5-5 5 5M5 20h14\"/></svg></div><h3>Independent Deployment</h3><p>Deploy each microfrontend separately for faster iterations.</p></div><div class=\"card\"><div class=\"ico\"><svg viewBox=\"0 0 24 24\"><path d=\"M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5\"/></svg></div><h3>Technology Agnostic</h3><p>Use different frameworks or libraries for each microfrontend.</p></div><div class=\"card\"><div class=\"ico\"><svg viewBox=\"0 0 24 24\"><circle cx=\"9\" cy=\"8\" r=\"3\"/><path d=\"M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 5a3 3 0 010 6M18 14c1.8.8 3 2.6 3 5\"/></svg></div><h3>Scalable Teams</h3><p>Enable multiple teams to work on different parts of the application simultaneously.</p></div><div class=\"card\"><div class=\"ico\"><svg viewBox=\"0 0 24 24\"><path d=\"M13 2L4 14h7l-1 8 9-12h-7l1-8z\"/></svg></div><h3>Improved Performance</h3><p>Load only the necessary parts of your application for better performance.</p></div></div></div></div></div>",
+     "note_html": "A blue icon tile above each title. Icons are generic stand-ins."
+    },
+    {
+     "name": "Two by two, accent edge",
+     "html": "<div class=\"mkd-wrap\"><div class=\"mk mkd\"><div class=\"feat\"><h2>Features</h2><div class=\"grid2\"><div class=\"card acc\"><h3>Independent Deployment</h3><p>Deploy each microfrontend separately for faster iterations.</p></div><div class=\"card acc\"><h3>Technology Agnostic</h3><p>Use different frameworks or libraries for each microfrontend.</p></div><div class=\"card acc\"><h3>Scalable Teams</h3><p>Enable multiple teams to work on different parts of the application simultaneously.</p></div><div class=\"card acc\"><h3>Improved Performance</h3><p>Load only the necessary parts of your application for better performance.</p></div></div></div></div></div>",
+     "note_html": "Larger cards in two columns with a blue left edge. Fewer, bigger targets."
+    },
+    {
+     "name": "Tinted section",
+     "html": "<div class=\"mkd-wrap\"><div class=\"mk mkd\"><div class=\"feat tint\"><h2>Features</h2><div class=\"grid4\"><div class=\"card flat\"><h3>Independent Deployment</h3><p>Deploy each microfrontend separately for faster iterations.</p></div><div class=\"card flat\"><h3>Technology Agnostic</h3><p>Use different frameworks or libraries for each microfrontend.</p></div><div class=\"card flat\"><h3>Scalable Teams</h3><p>Enable multiple teams to work on different parts of the application simultaneously.</p></div><div class=\"card flat\"><h3>Improved Performance</h3><p>Load only the necessary parts of your application for better performance.</p></div></div></div></div></div>",
+     "note_html": "Gray section background and bordered white cards. Layout unchanged."
+    }
+   ],
+   "reason_html": "<p>Not recommended as a must-do: the cards are readable now and this is polish. If you want one, I would pick Tinted section, since it fixes the weak separation without adding anything to maintain. Icon tiles add decoration that carries no information.</p>"
+  }
+ ],
+ "after_html": "<h3>Seen but not itemized</h3><ul><li>Home and Pricing both link to <code>#</code>, so Pricing goes nowhere.</li><li>Footer reads \u201cVercel Microfrontends All rights reserved.\u201d with no punctuation between them (copy, not layout).</li><li>The large blank area above the footer in the baseline screenshots is the 2200px capture window, not a page bug.</li></ul>"
+}

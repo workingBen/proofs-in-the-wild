@@ -1,0 +1,26 @@
+[
+  {
+    "number": 1,
+    "title": "Stack header on phones and add second hero button",
+    "branch": "run/nextjs-hand-20261121-2039",
+    "dir": ".proofs/pr-qa/pr-1",
+    "cost": "n/a (interactive session)",
+    "tests": "The project has no test or lint scripts, and the PR adds none. tsc --noEmit is clean. next build was not run.",
+    "narrative": "The header stacks into two rows below the sm breakpoint so all four nav links fit on a phone, and the hero gets an outline 'Read the docs' button next to Get Started. Desktop header is unchanged. Chosen from a design review; feature cards were deliberately left alone.",
+    "recommendation": "merge-and-push",
+    "human_findings": [
+      {"severity": "good", "title": "The phone bug is real on main, and this fixes it",
+       "detail": "At a true 390px, main's header cuts the nav off at 'Pricin' (Docs is unreachable) and wraps the logo onto two lines. After the PR all four links sit on one row below the logo. Checked by running both branches (main in a worktree on port 3312, the PR on 3311) and loading each in a 390px frame."},
+      {"severity": "good", "title": "Desktop header is unchanged",
+       "detail": "At 1440px the header is identical before and after; the only desktop difference is the new hero button."},
+      {"severity": "warning", "title": "Nothing exercises the new button",
+       "detail": "There is no test suite, so a green check says nothing here. I did not click the new link or run next build. It uses the same URL and new-tab pattern as the existing call-to-action button, which lowers the risk but is not a test."},
+      {"severity": "warning", "title": "The same docs link now appears twice on the page",
+       "detail": "The hero's 'Read the docs' and the blue call-to-action section's 'Read the docs' go to the same URL. That is a content choice you approved in the design review, but the page now repeats itself."},
+      {"severity": "warning", "title": "The PR also edits .gitignore",
+       "detail": "It adds a .proofs/ ignore line for generated review pages. That is unrelated to the UI change and harmless, but it rides along in the diff."},
+      {"severity": "good", "title": "The earlier clipped-hero worry was a screenshot artifact",
+       "detail": "On main at a true 390px the hero is not clipped. Only the header overflows. The dev-mode 'N' badge in the corner of every shot is the Next.js dev overlay, not part of the page."}
+    ]
+  }
+]

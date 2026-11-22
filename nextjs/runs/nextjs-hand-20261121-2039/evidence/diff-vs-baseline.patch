@@ -1,0 +1,55 @@
+diff --git a/nextjs/.gitignore b/nextjs/.gitignore
+index 6a5b5b7..dbee98d 100644
+--- a/nextjs/.gitignore
++++ b/nextjs/.gitignore
+@@ -2,3 +2,6 @@ node_modules
+ .next
+ .env*
+ *.tsbuildinfo
++
++# proofs pages
++.proofs/
+diff --git a/nextjs/app/page.tsx b/nextjs/app/page.tsx
+index 5fdffe4..269fab9 100644
+--- a/nextjs/app/page.tsx
++++ b/nextjs/app/page.tsx
+@@ -8,7 +8,7 @@ export default function Home() {
+   return (
+     <div className="flex flex-col min-h-screen">
+       <header className="bg-white shadow-sm">
+-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
++        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col gap-3 sm:flex-row sm:justify-between sm:items-center">
+           <h1 className="flex flex-row gap-2 text-2xl font-bold text-gray-900">
+             <Image
+               alt="MFE Icon"
+@@ -20,7 +20,7 @@ export default function Home() {
+             Vercel Microfrontends
+           </h1>
+           <nav>
+-            <ul className="flex space-x-4">
++            <ul className="flex justify-between sm:justify-start sm:space-x-4">
+               <li>
+                 <Link className="text-gray-600 hover:text-gray-900" href="#">
+                   Home
+@@ -80,10 +80,20 @@ function HeroSection() {
+           Build scalable and maintainable web applications with our
+           microfrontend architecture.
+         </p>
+-        <div className="mt-8">
++        <div className="mt-8 flex flex-wrap justify-center gap-3">
+           <Link href="/docs">
+             <Button size="lg">Get Started</Button>
+           </Link>
++          <Button asChild size="lg" variant="outline">
++            <a
++              href="https://vercel.com/docs/microfrontends"
++              rel="noopener noreferrer"
++              target="_blank"
++            >
++              Read the docs
++              <span className="sr-only">(opens in a new tab)</span>
++            </a>
++          </Button>
+         </div>
+       </div>
+     </section>

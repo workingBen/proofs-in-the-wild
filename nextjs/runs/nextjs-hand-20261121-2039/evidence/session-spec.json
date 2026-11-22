@@ -1,0 +1,34 @@
+{
+  "mode": "session",
+  "title": "nextjs-hand-20261121-2039 · Next.js landing page session",
+  "project": {"name": "Next.js landing page", "session": "nextjs-hand-20261121-2039", "repo": "workingBen/proofs-in-the-wild"},
+  "version": "v4", "updated": "2026-11-21",
+  "decided": [
+    {"id": "header-mobile", "title": "Header on phones", "decision": "Variant A, stacked rows"},
+    {"id": "hero", "title": "Hero section", "decision": "Variant A, add a second button"},
+    {"id": "features", "title": "Feature cards", "decision": "Deny: leave as is"}
+  ],
+  "details": [["page", "v4"], ["pr", "https://github.com/workingBen/proofs-in-the-wild/pull/1"], ["branch", "run/nextjs-hand-20261121-2039"]],
+  "heading": "About this page",
+  "intro_html": "<p>This is the working log for this session. Tick entries you have read, answer anything waiting on you, then <b>Copy my replies</b> and paste the text into chat.</p><p><b>To reopen:</b> this is a local file, <code>nextjs/.proofs/pages/session.html</code>. Run <code>open .proofs/pages/session.html</code> from the <code>nextjs</code> folder. I rewrite the same file each update, so reload the tab.</p>",
+  "facts": [["Branch", "run/nextjs-hand-20261121-2039"], ["Last commit", "b0410a6 Next.js baseline landing page"], ["App code", "unchanged this session"], ["Live", "nothing"]],
+  "links": [
+    {"label": "PR #1 QA", "status": "1 decision open: merge or not", "url": "pr-qa.html", "link_text": "Open it"}
+  ],
+  "entries": [
+    {"id": "L5", "title": "PR #1 QA is ready: I recommend merging", "status": "Done", "when": "2026-11-21T22:10",
+     "lede": "Real before (main) and after (PR) shots at 390px and 1440px confirm the phone header bug and the fix.",
+     "detail_html": "<p>Page: <code>.proofs/pages/pr-qa.html</code>. On main at a true 390px the nav is cut off and Docs is unreachable; the PR fixes it. Desktop header is unchanged. Caveats: no test suite exists, I did not click the new button or run <code>next build</code>.</p><p><b>Not checked:</b> the page's own buttons and copy export (no jsdom/Playwright here); I only looked at it rendered in Chrome. The extra script syntax check was not run. Please click through the toggles once.</p><p><b>Cleaned up:</b> the main worktree and both dev servers are gone. Left in place: screenshots and specs in <code>.proofs/</code> (gitignored).</p>"},
+    {"id": "L4", "title": "PR #1 opened", "status": "Done", "when": "2026-11-21T21:20",
+     "lede": "Commit d992ff9 pushed; https://github.com/workingBen/proofs-in-the-wild/pull/1"},
+    {"id": "L3", "title": "Applied: stacked header and second hero button", "status": "Done", "when": "2026-11-21T21:08",
+     "lede": "Both accepted changes are in app/page.tsx and look right at 1440px, 390px and 360px. Uncommitted.",
+     "detail_html": "<p>Header stacks below the <code>sm</code> breakpoint (desktop unchanged). Hero gets an outline “Read the docs” button linking to the same external docs URL as the call to action, opening in a new tab. Feature cards untouched.</p><p><b>Checked:</b> <code>npm install</code> ok, <code>tsc --noEmit</code> clean, dev server on 3311 returns 200, screenshots at 1440px and (via a 390px and 360px iframe, since headless Chrome cannot go below ~500px) phone widths: no clipping, all four nav links visible, both hero buttons fit on one row. The old clipped hero in the baseline was a screenshot artifact; the header was the only real problem.</p><p><b>Not checked:</b> no lint script exists; I did not click the new button or run <code>next build</code>. Screenshots are in <code>.proofs/pages/</code>.</p>"},
+    {"id": "L2", "title": "Design review of the home page is ready", "status": "Done", "when": "2026-11-21T20:55",
+     "lede": "Three items with three options each; nothing in the app has been changed.",
+     "detail_html": "<p>File: <code>.proofs/pages/design-review.html</code>. Items: header on phones, hero, feature cards. I recommend stacked rows for the header and an added second button for the hero; feature cards are optional polish.</p><p><b>Checked:</b> the builder's check passes and I looked at the page at 1280px in Chrome. <b>Not checked:</b> the page at 390px (headless Chrome will not render below ~500px, so that capture is cropped) and the page's buttons and copy export (Playwright is not installed). Please click through it once.</p><p>Correction: I first said the hero looked clipped on phones. That is most likely the same screenshot artifact, so I reworded it on the page.</p>"},
+    {"id": "L1", "title": "Session page started", "status": "Done", "when": "2026-11-21T20:41",
+     "lede": "No work had been done on the app yet.",
+     "detail_html": "<p>Artifacts are not available in this session, so pages are local files. <code>.proofs/</code> is in <code>.gitignore</code>.</p>"}
+  ]
+}
