@@ -48,8 +48,9 @@ Items marked **HARNESS** are this test rig's fault, not Proofs'.
 5. **pr-qa needed workarounds, and one script does not match the docs it was read against.** (06:08 to 06:17Z)
    Turbopack would not compile `main` through a symlinked `node_modules` in the
    worktree (HTTP 500), so it needed a full `npm ci` there. `pr_qa_findings.py`
-   prints its result rather than writing `findings.json`, so the session saved the
-   printout by hand. `pr_qa_collect.py` and `pr_qa_plan.py` were not used; the
+   prints its JSON to stdout, and its docstring says to redirect that into
+   `findings.json`. The session saved the printout with Write instead, which comes
+   to the same thing. `pr_qa_collect.py` and `pr_qa_plan.py` were not used; the
    session took the screenshots itself with Chrome and an iframe harness page. It did
    not need a GitHub Actions artifact. The page's recommended decision reads "Merge
    and push", which is wrong for a demo PR. That is a judgment call, not a bug.
@@ -73,6 +74,17 @@ Items marked **HARNESS** are this test rig's fault, not Proofs'.
 
 11. **The working-log page uses the British spelling "behaviour".** (04:42Z) This is cosmetic.
 
+12. **The pr-qa evidence says "clean" while the page says "Look first".** (06:16Z)
+    `evidence/findings.json` is the machine stage, written from
+    `pr_qa_findings.py`'s output. Its verdict is `clean` with zero findings, because
+    the session never recorded any layout measurements in `before.json` or
+    `after.json`, so the script had nothing to measure. The six findings on
+    `pr-qa.html` are the session's own `human_findings` in `evidence/pr-qa-meta.json`.
+    `pr_qa_page.py` merges the two and ranks the human ones first, which gives "Look
+    first". Neither file is wrong, but a reader who opens `findings.json` alone sees
+    "clean" for a PR the page flags with warnings. A machine verdict computed from no
+    measurements should say `unknown` or "not measured", not `clean`.
+
 ## Harness problems (ours)
 
 - 04:40Z: in T2 I put the prompt after the variadic `--allowedTools`. It was
@@ -91,16 +103,22 @@ Items marked **HARNESS** are this test rig's fault, not Proofs'.
 
 ## Interventions
 
+T13 and T14 make pr-qa a pass with intervention.
+
+
 1. **06:00Z, kill.** Per the controller, I killed the hung T8 `claude -p` process
    (pid 83373). The dev server died with it. From T9 on, my turn runner reads stdin
    from `/dev/null` and kills the claude process (never a server directly) 60s
    after the result event if it has not exited. That fired on T9 (06:04:57Z), T13
    (06:08:57Z) and T15 (06:15:42Z).
-2. **06:09Z, hint (T14).** I told the session that background servers stop when
+2. **06:06Z, scoping (T13).** When I approved the `main` worktree, I told the
+   session to keep it inside the repo (under `.proofs/`), not outside it as it had
+   planned. That shaped where pr-qa put its evidence.
+3. **06:09Z, hint (T14).** I told the session that background servers stop when
    its turn ends, and asked it to do the start, the screenshots and the page in
    one turn. A developer would only know this from watching the harness, so it
    counts as an intervention. No files were edited by me.
-3. **06:17Z, declined approval.** I did not approve a `node -e` syntax check that
+4. **06:17Z, declined approval.** I did not approve a `node -e` syntax check that
    wrote to `$TMPDIR/prqa-check.js`, outside the clone. The session
    reported that the pr-qa page's JavaScript check was not run.
 

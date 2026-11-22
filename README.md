@@ -6,7 +6,9 @@ Proofs (github.com/workingBen/proofs) is a Claude Code plugin of 12 skills. This
 
 | Run | Stack | Mode | working-log | design-review | pr-qa | Time | Cost | Proofs | Claude Code | Model | Report |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| nextjs-hand-20261121-2039 | Next.js 16 | hand, file pages | pass | pass | pass | 98 min (about 55 of them a hung turn) | $2.70 | b53e27e (1.1.2) | 2.1.330 | claude-sonnet-5-5 | [friction](nextjs/runs/nextjs-hand-20261121-2039/friction.md), [result](nextjs/runs/nextjs-hand-20261121-2039/result.json) |
+| nextjs-hand-20261121-2039 | Next.js 16 | hand, file pages | pass | pass | [pass (with intervention)](nextjs/runs/nextjs-hand-20261121-2039/friction.md#interventions) | 98 min (about 55 of them a hung turn) | $2.70 | b53e27e (1.1.2) | 2.1.330 | claude-sonnet-5-5 | [friction](nextjs/runs/nextjs-hand-20261121-2039/friction.md), [result](nextjs/runs/nextjs-hand-20261121-2039/result.json) |
+
+with intervention = the developer gave the session a hint a real user would not know; see friction.md.
 
 ## How runs work
 

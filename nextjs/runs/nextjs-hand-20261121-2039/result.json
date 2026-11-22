@@ -3,14 +3,29 @@
   "stack": "nextjs",
   "mode": "hand",
   "skills": {
-    "working-log": {"pass": true, "notes": "File-mode session page built and opened (screens/01, session-final-*). Needed 3 turns and 2 approvals: the plugin could not read its own files in -p mode. Playwright smoke check skipped."},
-    "design-review": {"pass": true, "notes": "Page rendered with 3 items x 3 options (screens/02, 03). Export from the page's own exportText round-tripped. Built change matches the picks: phone header stacked, second hero button, feature cards untouched (diff-vs-baseline.patch). Verified by the session at 1440/390/360. Phone layout of the review page itself unverified; mockups based on committed baseline-screens."},
-    "pr-qa": {"pass": true, "notes": "Before (main worktree :3312) and after (branch :3311) of the home page at 1440 and 390, the only page the diff touches. No Actions artifact needed. Needed npm ci in the worktree and a hint that servers die between turns (intervention). findings.json saved by hand from the script's printout. Page JS smoke check not run."}
+    "working-log": {
+      "pass": true,
+      "notes": "File-mode session page built and opened (screens/01, session-final-*). Needed 3 turns and 2 approvals: the plugin could not read its own files in -p mode. Playwright smoke check skipped."
+    },
+    "design-review": {
+      "pass": true,
+      "notes": "Page rendered with 3 items x 3 options (screens/02, 03). Export from the page's own exportText round-tripped. Built change matches the picks: phone header stacked, second hero button, feature cards untouched (diff-vs-baseline.patch). Verified by the session at 1440/390/360. Phone layout of the review page itself unverified; mockups based on committed baseline-screens."
+    },
+    "pr-qa": {
+      "pass": true,
+      "intervention": true,
+      "notes": "Pass with intervention. Before (main worktree :3312) and after (branch :3311) of the home page at 1440 and 390, the only page the diff touches; no Actions artifact needed. Outside help a real user would not have: T13 scoped the approval and told the session to keep the main worktree inside the repo; T14 told it that background servers die between turns and to finish in one turn. Also needed npm ci in the worktree. Page JS smoke check not run."
+    }
   },
   "minutes": 98,
   "cost_usd": 2.7032,
   "tokens": 13405003,
-  "tokens_detail": {"input": 302, "cache_creation": 175934, "cache_read": 13160487, "output": 68280},
+  "tokens_detail": {
+    "input": 302,
+    "cache_creation": 175934,
+    "cache_read": 13160487,
+    "output": 68280
+  },
   "proofs_commit": "b53e27efef31f525093ea6002f2a7cb442c01ab4",
   "claude_code": "2.1.330",
   "model": "claude-sonnet-5-5",
