@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(/~/.piw-configs/nextjs-rerun-20261122-0908/plugins/cache/proofs/**)",
+      "Skill(proofs:*)",
+      "Bash(node ~/.piw-configs/nextjs-rerun-20261122-0908/plugins/cache/proofs/proofs/*/skills/visual-qa/scripts/capture.cjs *)",
+      "Bash(python3 ~/.piw-configs/nextjs-rerun-20261122-0908/plugins/cache/proofs/proofs/*/shared/review_page/review_page.py *)",
+      "Bash(python3 ~/.piw-configs/nextjs-rerun-20261122-0908/plugins/cache/proofs/proofs/*/skills/pr-qa/scripts/pr_qa_findings.py *)",
+      "Bash(python3 ~/.piw-configs/nextjs-rerun-20261122-0908/plugins/cache/proofs/proofs/*/skills/pr-qa/scripts/pr_qa_page.py *)",
+      "Bash(python3 ~/.piw-configs/nextjs-rerun-20261122-0908/plugins/cache/proofs/proofs/*/skills/pr-qa/scripts/pr_qa_plan.py *)",
+      "Bash(python3 ~/.piw-configs/nextjs-rerun-20261122-0908/plugins/cache/proofs/proofs/*/skills/todos/scripts/todos_page.py *)",
+      "Bash(python3 ~/.piw-configs/nextjs-rerun-20261122-0908/plugins/cache/proofs/proofs/*/shared/capture/with_server.py *)"
+    ]
+  }
+}

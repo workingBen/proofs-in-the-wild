@@ -1,0 +1,18 @@
+DENIALS:
+{"command": "\"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" --headless --disable-features=MacAppCodeSignClone --hide-scrollbars --virtual-time-budget=5000 --window-size=500,7600 --screenshot=shot-500.png \"file://$PWD/design-review.html\" 2>&1 | tail -1", "timeout": 120000}
+
+RESULT:
+The design review page is ready to use. I checked it in headless Chrome at 1280px and 500px, and the smoke check is clean. I haven't changed any app code.
+
+**Open it:** `open $SCRATCH/runs/nextjs-rerun-20261122-0908/repo/nextjs/.proofs/pages/design-review.html`
+
+- **Fixed:** the Features option C ("Feature-led grid") was squashed and clipped at phone width. It now shows the large blue card full-width with the other three below it. I rebuilt the page and re-ran the smoke check after the fix.
+- **Looked fine:** the hero options, the other two Features options, and both call-to-action options rendered cleanly with no sideways scroll or overlap. On desktop the options sit three across in narrow columns, so the text is small but legible.
+- **Not checked closely:**
+  - The narrowest width I captured was 500px, not 390px.
+  - I only saw item 4's phone mockup (the header) at thumbnail size.
+  - The "before" phone image in item 4 is still the one that looks cropped, so please check that on a real phone.
+
+Pick a decision for each of the four items, click Copy My Decisions, and paste it back here. I'll apply only what you approved.
+
+The working log (`session.html`) is updated to v3 with these results.

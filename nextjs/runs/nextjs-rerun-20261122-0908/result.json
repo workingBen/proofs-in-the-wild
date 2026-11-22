@@ -1,0 +1,28 @@
+{
+  "run": "nextjs-rerun-20261122-0908",
+  "stack": "nextjs",
+  "mode": "hand-rerun",
+  "skills": {
+    "working-log": {
+      "pass": true,
+      "notes": "1 turn, 0 approvals, smoke check ran"
+    },
+    "design-review": {
+      "pass": true,
+      "notes": "4 items, 3 accepted, built and verified; 2 approval rounds"
+    },
+    "pr-qa": {
+      "pass": false,
+      "notes": "not run, spend cap reached"
+    }
+  },
+  "minutes": 10,
+  "cost_usd": 3.98,
+  "tokens": 3546085,
+  "proofs_commit": "db900c0b2af29f645eb6084929978904f36d2232",
+  "claude_code": "2.1.330",
+  "model": "claude-sonnet-5-5",
+  "page_mode": "file",
+  "pr": null,
+  "other_open_prs": []
+}

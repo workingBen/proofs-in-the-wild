@@ -1,0 +1,20 @@
+DENIALS:
+
+
+RESULT:
+The type check and the menu check both pass.
+
+- **Type check:** `tsc --noEmit` finished with no errors.
+- **Real 390px browser (Playwright):**
+  - The page has no sideways scroll (scrollWidth equals the 390px viewport width).
+  - The desktop nav is hidden and the menu button is visible.
+  - Clicking the menu button opens the mobile nav with Home, Features, Pricing and Docs, and it sets `aria-expanded` to true.
+  - Clicking the close button removes the mobile nav.
+  - At 1280px the desktop nav shows again and the menu button is hidden.
+  - I also looked at a screenshot of the open menu at 390px, and it renders cleanly.
+
+I only measured the new page at 390px, not the old one. The cropping in my first capture was probably a headless-Chrome quirk rather than a real overflow, but I can't say that for certain.
+
+I added `.proofs/pages/menu-check.js` as a one-off test script, and the working log is at v5.
+
+Nothing is committed. The changes are `app/page.tsx` (modified) and `components/site-header.tsx` (new). Do you want me to commit just those two files, and add `.proofs/` to `.gitignore` so the review pages and screenshots stay out of git?

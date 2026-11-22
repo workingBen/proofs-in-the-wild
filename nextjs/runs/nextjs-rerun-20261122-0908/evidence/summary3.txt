@@ -1,0 +1,28 @@
+DENIALS:
+{"command": "ls ~/.cache/proofs-playwright/node_modules 2>&1 | head -3"}
+{"command": "ls ~/.cache/proofs-playwright/node_modules"}
+{"command": "CHROME=\"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\"; \"$CHROME\" --headless --disable-features=MacAppCodeSignClone --hide-scrollbars --virtual-time-budget=5000 --window-size=1280,3400 --screenshot=shot-1280.png \"file://$PWD/design-review.html\" >/dev/null 2>&1; \"$C
+
+RESULT:
+The design review page is built and passed the build check and the click-through smoke check. I haven't looked at it rendered, so I can't yet vouch that the mockups look right. The screenshots I need for that were waiting on your approval, and I hadn't run them when I stopped. I haven't changed any app code.
+
+**Open it:** `open $SCRATCH/runs/nextjs-rerun-20261122-0908/repo/nextjs/.proofs/pages/design-review.html`
+
+The "before" images come from the running app: I installed dependencies, started the dev server on port 3311, captured it and stopped it.
+
+| # | Item | Options | My lean |
+|---|---|---|---|
+| 1 | Hero | A split layout with an app preview, B dark hero, C same layout with small refinements | A |
+| 2 | Features cards | A numbered icon tiles, B ruled list, C feature-led grid | A |
+| 3 | Call-to-action band | A inset dark card, B side-by-side band | Keep Original |
+| 4 | Header on phones | A menu button on phones, Docs as a button on desktop | A, if the problem is real |
+
+- **Phone problem unconfirmed:** in my 390px capture the nav and hero text run off the right edge. I couldn't tell whether that's a real overflow or a quirk of headless Chrome. Please check the live page on a real phone, and answer item 4 accordingly. If it looks fine, choose Keep Original.
+- **Placeholders:** the hero pill text and preview tiles are placeholders I made up.
+- **Font:** the mockups use a system font rather than Inter, so text widths differ slightly.
+
+**Waiting on you:** approve the two headless-Chrome screenshots of the review page at desktop and phone widths, and I'll check the mockups for overlap and sideways scroll. Then choose a decision per item, click Copy my decisions, and paste it back here.
+
+I also updated the working log (`session.html`) with this entry and a link to the review.
+
+The `.proofs/` folder and `node_modules` are untracked in the repo, and I haven't touched `.gitignore`.

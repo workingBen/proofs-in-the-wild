@@ -1,0 +1,5 @@
+[Home page — Design Review]
+1. Hero section — ACCEPT (Use Selected: Variant A, Split with app preview)
+2. Features cards — ACCEPT (Use Selected: Variant A, Numbered icon tiles)
+3. Call-to-action band — DENY
+4. Header and navigation on phones — ACCEPT (Use Selected: Variant A, Menu button on phones, Docs as a button on desktop)

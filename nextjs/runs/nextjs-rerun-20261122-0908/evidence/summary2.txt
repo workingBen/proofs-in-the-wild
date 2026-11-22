@@ -1,0 +1,28 @@
+DENIALS:
+{"command": "npm install --no-audit --no-fund 2>&1 | tail -5", "timeout": 300000}
+{"command": "curl -s -o /dev/null http://localhost:3311/ && echo BUSY || echo FREE"}
+
+RESULT:
+I haven't built the review yet, because the commands I need are waiting on your approval and so far haven't run:
+
+- `npm install` — the repo has no `node_modules`, so the app can't start without it.
+- Checking that port 3311 is free, then starting the dev server and capturing the "before" screenshots with the capture helper. The skill requires a screenshot of the running app, not the committed `baseline-screens/` images, which may be out of date.
+
+If you approve those, I'll capture the home page at desktop and phone widths. Then I'll build the review page with 2–3 coded options per section and publish it to the same `.proofs/pages/` folder as the working log. I won't change any app code until you've picked.
+
+What I've read from `app/page.tsx` so far:
+
+- **Header:** logo, title and a four-link nav.
+- **Hero:** blue-50 background with a centered headline and one button.
+- **Features:** four plain white cards.
+- **Call to action:** a solid blue band.
+- **Footer:** a gray strip.
+
+Sections I'd likely make into review items:
+
+- Hero
+- Features cards
+- Call to action
+- Header and nav
+
+Tell me if you'd rather limit it to one section, or add anything else you want covered.
