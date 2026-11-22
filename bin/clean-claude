@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+# bin/clean-claude <workdir> <run-id> [claude args...]
+#
+# Starts Claude Code with an isolated config directory so a test session knows
+# nothing of the machine owner's personal CLAUDE.md, memories or plugins.
+#
+#   CLAUDE_CONFIG_DIR = $PIW_CONFIG_ROOT/<run-id>   (default root: $HOME/.piw-configs)
+#
+# The config dir is created empty on first use and kept for that run id, so
+# `--resume` works. <workdir>/../meta.json is written once with the claude
+# version, run id and start time.
+#
+# Auth: a brand-new config dir is not logged in, so the script exits 3 with the
+# login command to run once per run id. If a new empty config dir turns out to
+# be authenticated anyway (e.g. via the macOS keychain or an API key in the
+# environment), the script simply proceeds; the auth test in
+# bin/test-clean-claude then records SKIP with that reason. The script never
+# touches ~/.claude or the keychain.
+set -u
+
+if [ "$#" -lt 2 ]; then
+  echo "Usage: $0 <workdir> <run-id> [claude args...]" >&2
+  exit 2
+fi
+
+workdir=$1
+run_id=$2
+shift 2
+
+root=${PIW_CONFIG_ROOT:-$HOME/.piw-configs}
+config_dir=$root/$run_id
+
+mkdir -p "$config_dir" "$workdir" || exit 1
+export CLAUDE_CONFIG_DIR=$config_dir
+
+# `claude auth status` exits non-zero when not logged in; also check the JSON.
+status=$(timeout 25 claude auth status 2>/dev/null)
+rc=$?
+if [ "$rc" -ne 0 ] || ! printf '%s' "$status" | grep -q '"loggedIn": *true'; then
+  echo "Not logged in. Run: CLAUDE_CONFIG_DIR=$config_dir claude /login" >&2
+  exit 3
+fi
+
+cd "$workdir" || exit 1
+meta=$(cd .. && pwd)/meta.json
+if [ ! -f "$meta" ]; then
+  printf '{"claude_version": "%s", "run_id": "%s", "started_at": "%s"}\n' \
+    "$(claude --version 2>/dev/null | head -1)" "$run_id" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > "$meta"
+fi
+
+exec claude "$@"

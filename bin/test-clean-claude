@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+# Tests for bin/clean-claude. Prompts are minimal and use the cheapest model.
+# Results: PASS / FAIL / SKIP. leak_test needs a logged-in "leaktest" config:
+#   CLAUDE_CONFIG_DIR=$PIW_CONFIG_ROOT/leaktest claude /login
+# auth_test records SKIP if a brand-new empty config is authenticated anyway.
+set -u
+here=$(cd "$(dirname "$0")" && pwd)
+cc=$here/clean-claude
+TMP=$(mktemp -d)
+export PIW_CONFIG_ROOT=${PIW_CONFIG_ROOT:-$HOME/.piw-configs}
+fails=0; blocked=0
+cleanup() { rm -rf "$TMP" "$PIW_CONFIG_ROOT/leaktest" "$PIW_CONFIG_ROOT/plugintest" "$PIW_CONFIG_ROOT/memorytest"; }
+trap cleanup EXIT
+
+pass() { echo "PASS $1"; }
+fail() { echo "FAIL $1: $2"; fails=$((fails+1)); }
+
+leak_test() {
+  local out rc
+  out=$("$cc" "$TMP/work" leaktest --model haiku -p "Reply with only the name the user calls you, or NONE if you have not been given one." 2>&1); rc=$?
+  if [ "$rc" -eq 3 ]; then echo "BLOCKED leak_test: $out"; blocked=$((blocked+1)); return; fi
+  if printf '%s' "$out" | grep -qi '[redacted]'; then fail leak_test "output mentions the owner's nickname"; else pass leak_test; fi
+}
+
+plugin_test() {
+  local d=$TMP/plugincfg out
+  mkdir -p "$d"
+  out=$(CLAUDE_CONFIG_DIR=$d claude plugin list 2>&1)
+  if printf '%s' "$out" | grep -qiE 'proofs|superpowers'; then fail plugin_test "plugins present"; else pass plugin_test; fi
+}
+
+memory_test() {
+  local d=$PIW_CONFIG_ROOT/memorytest
+  rm -rf "$d"; mkdir -p "$d"
+  if compgen -G "$d/projects/*/memory" >/dev/null; then fail memory_test "memory dir present"; else pass memory_test; fi
+}
+
+auth_test() {
+  local root=$TMP/emptyroot out rc start elapsed
+  mkdir -p "$root"
+  start=$(date +%s)
+  out=$(PIW_CONFIG_ROOT=$root "$cc" "$TMP/authwork" authtest -p "hi" --model haiku 2>&1); rc=$?
+  elapsed=$(( $(date +%s) - start ))
+  if [ "$rc" -eq 3 ] && [ "$elapsed" -le 30 ] && printf '%s' "$out" | grep -q '^Not logged in. Run: CLAUDE_CONFIG_DIR='; then pass auth_test
+  elif claude_auth_empty_is_logged_in "$root/authtest"; then echo "SKIP auth_test: a brand-new empty config is authenticated anyway (keychain or env key)"
+  else fail auth_test "rc=$rc elapsed=${elapsed}s out=$out"; fi
+}
+claude_auth_empty_is_logged_in() {
+  CLAUDE_CONFIG_DIR=$1 claude auth status 2>/dev/null | grep -q '"loggedIn": *true'
+}
+
+for t in ${*:-leak_test plugin_test memory_test auth_test}; do "$t"; done
+[ "$blocked" -gt 0 ] && echo "BLOCKED: $blocked test(s) need a one-time login"
+[ "$fails" -eq 0 ] || exit 1
+[ "$blocked" -eq 0 ] || exit 3
