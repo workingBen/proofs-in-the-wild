@@ -1,0 +1,29 @@
+DENIALS:
+{"command": "file .proofs/capture/before/home-default-390-full.png .proofs/capture/before/home-default-1280-full.png public/*"}
+{"command": "magick identify .proofs/capture/before/home-default-390-full.png .proofs/capture/before/home-default-1280-full.png"}
+{"command": "sed -i '' -e 's/<section /<div /g' -e 's/<\\/section>/<\\/div>/g' .proofs/design-review/i2_vA.html .proofs/design-review/i2_vB.html .proofs/design-review/i2_vC.html .proofs/design-review/i3_vA.html .proofs/design-review/i3_vB.html"}
+{"command": "open .proofs/pages/home-design-review.html"}
+
+RESULT:
+I've built the design review page, and nothing in the app has been changed. I couldn't open it for you (the `open` command was blocked), so it's saved as a file:
+
+`.proofs/pages/home-design-review.html`
+
+The page has four items. Each has a Reason and a Recommended badge. Pick a variant and a decision on each, then press **Copy My Decisions** and paste the result back here. The page's own checks passed (build check and `--smoke`), and I looked at it at 1280 px. Publishing as an artifact wasn't available, so it's a local file.
+
+| # | Item | Options | My pick |
+|---|---|---|---|
+| 1 | **Header on a phone** | A: menu button<br>B: logo row plus nav row<br>C: one row with icon-only logo | **B** |
+| 2 | **Hero** | A: add a second "Read the docs" button<br>B: split layout with a diagram<br>C: dark navy hero | **A** |
+| 3 | **Feature cards** | A: icon tiles<br>B: numbered 2×2 with borders | **A** |
+| 4 | **Button size and markup** | One proposal | Recommended |
+
+**Header (a bug, not a taste call).** On a 390 px phone the page is 455 px wide, 65 px more than the screen. "Pricing" is clipped and "Docs" is cut off entirely, so you can't reach it. The logo text also wraps into "Home".
+
+**Hero.** The current gray subtitle on pale blue is about 4.4:1 contrast, just under the 4.5:1 minimum. Every variant fixes that. Variant B's diagram uses placeholder labels I made up (Header, Catalog, Checkout).
+
+**Buttons.** The hero's "Get Started" is a link wrapped around a button, which is invalid nesting, and its link box measures 140×20 px. Both buttons also use 14 px labels. I haven't tested whether any browser fails to follow the link in practice.
+
+- **Variant stacking:** I stack the variants one per row, so each gets the full width.
+- **Hero and feature mockups:** these adapt to their card width. Open the page on a phone to see their phone layouts.
+- **Not decided here:** "Home" and "Pricing" link to `#`, and the site has no dark theme.

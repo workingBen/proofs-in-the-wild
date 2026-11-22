@@ -1,0 +1,5 @@
+[Home page — Design Review]
+1. Header on a phone — ACCEPT (Use Selected: Variant B, Logo row + nav row)
+2. Hero section — ACCEPT (Use Selected: Variant A, Add a second action)
+3. Feature cards — ACCEPT (Use Selected: Variant A, Icon tiles)
+4. Button size and markup — ACCEPT (Use Proposed)

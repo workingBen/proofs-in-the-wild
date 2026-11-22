@@ -1,0 +1,10 @@
+21:48Z setup done: Proofs 1.4.2 eed140e via HTTPS clone; harness fix commit 501864e; starting session A
+21:49Z A1 working-log: page built in 1 turn (.proofs/session.html, file mode, self-check+smoke passed); 0 approvals granted; 1 denial (open .proofs/session.html, not approved); $0.13; 40s. Starting session B
+21:55Z B1 design-review: page built in 1 turn (.proofs/pages/home-design-review.html), 4 items, 0 approvals granted; 4 denials (file/magick/sed/open), session worked around; found 390 overflow (455px) in its capture; $0.92; 6.3 min
+21:56Z B2: pasted DR export verbatim (recommended picks: header B, hero A, features A, buttons proposed). 390 render of page: scrollWidth 390 = no overflow.
+21:58Z B2 build: all 4 picks built in 1 turn, 0 denials, 0 approvals; tsc clean; re-captured app at 390, overflow gone; $1.06; 1.7 min. Session B total 2 turns, $1.98, 0 approvals
+21:59Z app before/after shots taken; servers stopped; privacy grep clean; starting session C
+22:00Z C1: git add denied (3 attempts); approval 1 requested: git add, git commit, push, gh pr create. $0.06
+22:00Z C2: commit done; push denied (session used 'git push -u origin HEAD', my rule form mismatched); approval 2 requested. $0.08
+22:01Z C3: PR #3 opened; approvals 2 so far in commit phase (add/commit; push). $0.09
+22:04Z C4 pr-qa: page built in 1 turn (.proofs/pages/pr-qa.html), 0 denials, 0 approvals; $0.39; 3 min. Session C total 4 turns, 2 approvals (git add/commit; push), $0.62. Run total $2.73

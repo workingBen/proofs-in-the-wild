@@ -1,0 +1,16 @@
+{
+  "mode": "session",
+  "title": "nextjs-run3 · Next.js landing page session",
+  "project": {"name": "Next.js landing page", "session": "nextjs-run3", "repo": "workingBen/proofs-in-the-wild", "round": 1,
+              "artifact": "(the published URL of this page)"},
+  "version": "v1", "updated": "2026-11-22",
+  "details": [["page", "v1"], ["branch", "run/nextjs-run3-20261122-1350"]],
+  "heading": "About this page",
+  "intro_html": "<p>This is the working log for the session. Nothing is waiting on you yet. Entries appear below, newest first; tick them as you read them, then <b>Copy my replies</b> and paste the text into chat if you want to answer anything.</p><p><b>To reopen:</b> the link in your artifact list titled <i>nextjs-run3 · Next.js landing page session</i>.</p>",
+  "facts": [["Branch", "run/nextjs-run3-20261122-1350"], ["Tree", "clean, no changes yet"], ["Stack", "Next.js 16, React 19, Tailwind 3"]],
+  "entries": [
+    {"id": "M1", "title": "Session started; working log opened", "status": "Done", "when": "2026-11-22T13:50",
+     "lede": "No code has changed yet; I am waiting for your first task.",
+     "detail_html": "<p>The repo is a Next.js marketing landing page (<code>app/page.tsx</code>). Git tree is clean on branch <code>run/nextjs-run3-20261122-1350</code>.</p><p>Created by this session: <code>.proofs/spec.json</code> and <code>.proofs/session.html</code>, plus this published page.</p>"}
+  ]
+}

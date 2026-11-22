@@ -1,0 +1,152 @@
+diff --git a/nextjs/AGENTS.md b/nextjs/AGENTS.md
+new file mode 100644
+index 0000000..af3b7c8
+--- /dev/null
++++ b/nextjs/AGENTS.md
+@@ -0,0 +1,9 @@
++<!-- BEGIN:nextjs-agent-rules -->
++
++## This is NOT the Next.js you know
++
++This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
++
++This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
++
++<!-- END:nextjs-agent-rules -->
+diff --git a/nextjs/app/page.tsx b/nextjs/app/page.tsx
+index 5fdffe4..14afd3f 100644
+--- a/nextjs/app/page.tsx
++++ b/nextjs/app/page.tsx
+@@ -1,6 +1,6 @@
+ import Image from 'next/image';
+ import Link from 'next/link';
+-import { ExternalLink } from 'lucide-react';
++import { ExternalLink, GitBranch, Layers, Users, Zap } from 'lucide-react';
+ import { Button } from '@/components/ui/button';
+ import mfeIcon from '../public/mfe-icon-dark.png';
+ 
+@@ -8,8 +8,8 @@ export default function Home() {
+   return (
+     <div className="flex flex-col min-h-screen">
+       <header className="bg-white shadow-sm">
+-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+-          <h1 className="flex flex-row gap-2 text-2xl font-bold text-gray-900">
++        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 sm:py-4 flex flex-col sm:flex-row sm:justify-between sm:items-center">
++          <h1 className="flex flex-row items-center gap-2 text-lg sm:text-2xl font-bold text-gray-900 whitespace-nowrap">
+             <Image
+               alt="MFE Icon"
+               className="inline-block"
+@@ -19,29 +19,35 @@ export default function Home() {
+             />
+             Vercel Microfrontends
+           </h1>
+-          <nav>
+-            <ul className="flex space-x-4">
++          <nav className="mt-2 -mx-4 border-t border-gray-100 sm:mt-0 sm:mx-0 sm:border-0">
++            <ul className="flex justify-around sm:justify-start sm:space-x-4 text-sm sm:text-base">
+               <li>
+-                <Link className="text-gray-600 hover:text-gray-900" href="#">
++                <Link
++                  className="flex min-h-11 items-center px-3 sm:min-h-0 sm:px-0 text-gray-600 hover:text-gray-900"
++                  href="#"
++                >
+                   Home
+                 </Link>
+               </li>
+               <li>
+                 <Link
+-                  className="text-gray-600 hover:text-gray-900"
++                  className="flex min-h-11 items-center px-3 sm:min-h-0 sm:px-0 text-gray-600 hover:text-gray-900"
+                   href="#features"
+                 >
+                   Features
+                 </Link>
+               </li>
+               <li>
+-                <Link className="text-gray-600 hover:text-gray-900" href="#">
++                <Link
++                  className="flex min-h-11 items-center px-3 sm:min-h-0 sm:px-0 text-gray-600 hover:text-gray-900"
++                  href="#"
++                >
+                   Pricing
+                 </Link>
+               </li>
+               <li>
+                 <Link
+-                  className="text-blue-600 hover:text-blue-800"
++                  className="flex min-h-11 items-center px-3 sm:min-h-0 sm:px-0 text-blue-600 hover:text-blue-800"
+                   href="/docs"
+                 >
+                   Docs
+@@ -76,14 +82,17 @@ function HeroSection() {
+         <h2 className="text-4xl font-extrabold text-gray-900 sm:text-5xl sm:tracking-tight lg:text-6xl">
+           Revolutionize Your Frontend
+         </h2>
+-        <p className="mt-5 max-w-xl mx-auto text-xl text-gray-500">
++        <p className="mt-5 max-w-xl mx-auto text-xl text-gray-600">
+           Build scalable and maintainable web applications with our
+           microfrontend architecture.
+         </p>
+-        <div className="mt-8">
+-          <Link href="/docs">
+-            <Button size="lg">Get Started</Button>
+-          </Link>
++        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
++          <Button asChild size="lg">
++            <Link href="/docs">Get Started</Link>
++          </Button>
++          <Button asChild size="lg" variant="outline">
++            <a href="https://vercel.com/docs/microfrontends">Read the docs</a>
++          </Button>
+         </div>
+       </div>
+     </section>
+@@ -93,21 +102,25 @@ function HeroSection() {
+ function FeaturesSection() {
+   const features = [
+     {
++      icon: GitBranch,
+       title: 'Independent Deployment',
+       description:
+         'Deploy each microfrontend separately for faster iterations.',
+     },
+     {
++      icon: Layers,
+       title: 'Technology Agnostic',
+       description:
+         'Use different frameworks or libraries for each microfrontend.',
+     },
+     {
++      icon: Users,
+       title: 'Scalable Teams',
+       description:
+         'Enable multiple teams to work on different parts of the application simultaneously.',
+     },
+     {
++      icon: Zap,
+       title: 'Improved Performance',
+       description:
+         'Load only the necessary parts of your application for better performance.',
+@@ -123,6 +136,9 @@ function FeaturesSection() {
+         <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+           {features.map((feature) => (
+             <div className="bg-white shadow rounded-lg p-6" key={feature.title}>
++              <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
++                <feature.icon aria-hidden="true" className="h-5 w-5" />
++              </div>
+               <h3 className="text-lg font-medium text-gray-900 mb-2">
+                 {feature.title}
+               </h3>
+diff --git a/nextjs/components/ui/button.tsx b/nextjs/components/ui/button.tsx
+index 5bc0d3d..9f13e9d 100644
+--- a/nextjs/components/ui/button.tsx
++++ b/nextjs/components/ui/button.tsx
+@@ -21,7 +21,7 @@ const buttonVariants = cva(
+       size: {
+         default: 'h-10 px-4 py-2',
+         sm: 'h-9 rounded-md px-3',
+-        lg: 'h-11 rounded-md px-8',
++        lg: 'h-11 rounded-md px-8 text-base',
+         icon: 'h-10 w-10',
+       },
+     },

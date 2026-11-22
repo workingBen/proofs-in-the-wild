@@ -1,0 +1,20 @@
+DENIALS:
+
+
+RESULT:
+All four accepted items are now applied in the app. I haven't committed anything.
+
+- **Header:** On a phone, the logo has its own row and the four links sit in a row beneath it. Every link is visible, with 44 px tap targets. At `sm` and up the header is the original single row.
+- **Hero:** I added a "Read the docs" outline button next to "Get Started" and darkened the subtitle to gray-600 for contrast. The new button links to `https://vercel.com/docs/microfrontends`, the same URL as the blue call-to-action band, so tell me if you want it elsewhere.
+- **Features:** Each card now has a blue icon tile (branch, layers, users and zap icons from `lucide-react`).
+- **Buttons:** "Get Started" is now a single link styled as a button, `<Button asChild>` wrapping `<Link>`, instead of a link around a button. The large button's label is 16 px (`text-base`), which covers both page buttons.
+
+**Verified**
+- `npx tsc --noEmit` is clean.
+- I re-captured the running app at 390 px and 1280 px. The 65 px sideways overflow at 390 is gone, and "Docs" is visible and tappable.
+
+**Still flagged by the capture tool**
+- **Phone nav labels:** They are 14 px, as in the approved mockup, which is under the 16 px floor the check uses. Changing them to `text-base` would likely still fit, if you want it.
+- **Desktop nav links:** They now measure 24 px tall instead of being skipped. The desktop design is unchanged.
+
+The changes are in `app/page.tsx` and `components/ui/button.tsx`. Want me to commit them?

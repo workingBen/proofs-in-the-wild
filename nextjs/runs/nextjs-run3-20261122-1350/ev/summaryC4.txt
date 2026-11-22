@@ -1,0 +1,20 @@
+DENIALS:
+
+
+RESULT:
+PR #3 is the only open PR I covered, and I built a page for it at `.proofs/pages/pr-qa.html` (about 1 MB, screenshots embedded). I haven't opened it or checked it in a browser.
+
+**Recommendation: merge and push.** I'm recommending this on the screenshots and measurements alone, since I didn't run any tests. The PR adds none.
+
+**What the screenshots show (390px and 1440px, main vs. the PR branch):**
+- **Phone header:** Before, the title and nav overlapped and the Pricing and Docs links were cut off. The page also scrolled sideways by 65px. After, the title sits on its own row with all four nav links below it, and the sideways scroll is gone.
+- **Hero buttons:** On the phone, "Get Started" and "Read the docs" stack at full width. On desktop they sit side by side.
+- **Feature cards:** The four cards each show an icon in a blue tile, and they stay aligned at both sizes.
+
+**Things to look at (not blockers):**
+- The capture flagged more small-text and small-tap-target elements after the change. At 390px there are 4 text elements below the size floor, up from 2. At 1440px there are 4 small tap targets, up from 1. I didn't identify which elements they are.
+- Home and Pricing still link to `#`. That matches the main branch.
+- The "Read the docs" button in the hero goes to an external Vercel page, while "Get Started" goes to `/docs`.
+- The cost of the agent run wasn't available, so the page says "not recorded".
+
+The base worktree is removed, and the branch is checked out as before. The page has Before/After and Phone/Desktop toggles and a decision selector with a copy-back export. I haven't acted on any decision.

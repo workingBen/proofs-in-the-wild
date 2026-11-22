@@ -8,6 +8,7 @@ Proofs (github.com/workingBen/proofs) is a Claude Code plugin of 12 skills. This
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | nextjs-hand-20261121-2039 | Next.js 16 | hand, file pages | pass | pass | [pass (with intervention)](nextjs/runs/nextjs-hand-20261121-2039/friction.md#interventions) | 98 min (about 55 of them a hung turn) | $2.70 | b53e27e (1.1.2) | 2.1.330 | claude-sonnet-5-5 | [friction](nextjs/runs/nextjs-hand-20261121-2039/friction.md), [result](nextjs/runs/nextjs-hand-20261121-2039/result.json) |
 | nextjs-rerun-20261122-0908 | Next.js 16 | rerun, file pages | pass | pass | not run (spend cap) | 9.5 min | $3.98 | db900c0 (1.4.1) | 2.1.330 | claude-sonnet-5-5 | [report](nextjs/runs/nextjs-rerun-20261122-0908/REPORT.md), [result](nextjs/runs/nextjs-rerun-20261122-0908/result.json) |
+| nextjs-run3-20261122-1350 | Next.js 16 | run 3, fresh session per skill | pass | pass | pass | 12.7 min | $2.73 | eed140e (1.4.2) | 2.1.330 | claude-sonnet-5-5 | [report](nextjs/runs/nextjs-run3-20261122-1350/REPORT.md), [result](nextjs/runs/nextjs-run3-20261122-1350/result.json) |
 with intervention = the developer gave the session a hint a real user would not know; see friction.md.
 
 ## How runs work
