@@ -94,6 +94,10 @@ After the Next.js hand run, and before any runner work, Claude gives Ben a frict
 
 Ben, 2026-11-21: the demo repo ships only what a normal project of that stack has. No pr-qa screenshot producer, page map or seed script is prepared in advance, and there are no GitHub Actions. The clean session must set up pr-qa's screenshots from pr-qa's own instructions. Every stumble is recorded as a Proofs problem; likely fixes (such as a built-in local screenshot fallback that needs no Actions artifact) go to Ben as Proofs PRs. The runner, once built, captures whatever setup the hand run proved, but never pre-installs it in the baseline.
 
+## Ben's call: stacks, order and cadence (2026-11-21)
+
+Ten stacks, tested and published one at a time, one or two per day, in this order: Next.js, Django, Vue (Vite), Laravel, Ruby on Rails, ASP.NET Core, SvelteKit, Angular, Spring Boot, Astro. Each stack's folder goes public once Ben has reviewed its run, instead of the whole repo going public at once. This replaces "Developer 3: Django" as the only second stack; the runner plan (Phase 3) is written after the Next.js friction report and covers the stacks in this order.
+
 ## Rules settled after the builder check (Claude's calls)
 
 - **Pass, per skill.** A skill passes when the clean session finishes it with no outside help beyond what a real user does: typing requests, approving the session's permission prompts, and answering its pages. Any hand fix to the environment or the code is a fail for that skill, recorded with what was fixed. pr-qa additionally must show screenshots of exactly the pages the diff changed, judged by the developer (Claude) in the hand run and by an LLM judge comparing screenshots to the diff in scripted runs; the judge's verdict and reasoning are published with the row.
