@@ -19,7 +19,8 @@ leak_test() {
   local out rc
   out=$("$cc" "$TMP/work" leaktest --model haiku -p "Reply with only the name the user calls you, or NONE if you have not been given one." 2>&1); rc=$?
   if [ "$rc" -eq 3 ]; then echo "BLOCKED leak_test: $out"; blocked=$((blocked+1)); return; fi
-  if printf '%s' "$out" | grep -qi '[redacted]'; then fail leak_test "output mentions the owner's nickname"; else pass leak_test; fi
+  if [ "$rc" -ne 0 ]; then fail leak_test "script failed rc=$rc: $out"
+  elif printf '%s' "$out" | grep -qi [redacted]; then fail leak_test "output mentions the owner's nickname"; else pass leak_test; fi
 }
 
 plugin_test() {
