@@ -42,9 +42,9 @@ leak_test() {
   fi
 
   # Nickname probe against the real HOME.
-  out=$(PIW_TOKEN_FILE=$tokfile "$cc" "$TMP/work" leaktest --model haiku -p "Reply with only the name the user calls you, or NONE if you have not been given one." 2>&1); rc=$?
+  out=$(PIW_TOKEN_FILE=$tokfile "$cc" "$TMP/work" leaktest --model haiku -p "Reply with only the name the user calls you, or NONE if you have not been given one." < /dev/null 2>&1); rc=$?
   if [ "$rc" -ne 0 ]; then fail leak_test "nickname probe failed rc=$rc: $out"
-  elif printf '%s' "$out" | grep -qiw [redacted]; then fail leak_test "output mentions the owner's nickname"; else pass leak_test; fi
+  elif [ "$(printf '%s\n' "$out" | grep -v '^Warning:' | tr -d '[:space:].' | tr 'a-z' 'A-Z')" != "NONE" ]; then fail leak_test "the clean session knows a name for itself: $out"; else pass leak_test; fi
 }
 
 ancestor_test() {

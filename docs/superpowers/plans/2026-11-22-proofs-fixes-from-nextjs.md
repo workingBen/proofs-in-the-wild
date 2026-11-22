@@ -8,9 +8,9 @@
 
 **Tech Stack:** Python 3 stdlib (`unittest`, `subprocess`, `signal`, `urllib`), Node 22, Playwright 1.61.1 (npm package only, `channel: "chrome"`), Claude Code 2.1.330 plugin skills.
 
-**Spec:** `$SCRATCH_ROOT/scratchpad/piw/nextjs/runs/nextjs-hand-20261121-2039/REPORT.md` (problems 1–6, 9; the "Fix:" line of each is the approved direction). Evidence: `friction.md` beside it. Problems 7 (ssh) and 8 (merge-rec) are LATER and are not in this plan.
+**Spec:** (`$SCRATCH` is the local working folder) `$SCRATCH/piw/nextjs/runs/nextjs-hand-20261121-2039/REPORT.md` (problems 1–6, 9; the "Fix:" line of each is the approved direction). Evidence: `friction.md` beside it. Problems 7 (ssh) and 8 (merge-rec) are LATER and are not in this plan.
 
-**Repo:** clone at `$SCRATCH_ROOT/scratchpad/gh/proofs` (below: `$PROOFS`). Planned against `origin/main` = `9d8dadb` **plus PR #28** (merged 2026-11-22; main's history was then rewritten for author emails, so today's main is `7060819` with the same content) (`origin/fix/chrome-code-sign-clone`, `627361b`: plugin 1.1.3, design-review 1.6.2, pr-qa 1.5.1, the `MacAppCodeSignClone` flag in both SKILL.md files). Do not start PR A until #28 is merged.
+**Repo:** clone at `$SCRATCH/gh/proofs` (below: `$PROOFS`). Planned against `origin/main` = `9d8dadb` **plus PR #28** (merged 2026-11-22; main's history was then rewritten for author emails, so today's main is `7060819` with the same content) (`origin/fix/chrome-code-sign-clone`, `627361b`: plugin 1.1.3, design-review 1.6.2, pr-qa 1.5.1, the `MacAppCodeSignClone` flag in both SKILL.md files). Do not start PR A until #28 is merged.
 
 ## Friction lines each PR closes
 
@@ -40,7 +40,7 @@
 
 ## Global Constraints
 
-- **Spend cap: $3.00 total for every real `claude -p` run in this plan (Ben, 2026-11-21).** Keep a running total in `$SCRATCH_ROOT/scratchpad/claude-spend.txt` (one line per run: date, task, `total_cost_usd` from the run's stream-json `result` event). Pass `--max-budget-usd <remaining>` on every run, where remaining = 3.00 minus the file's total. If remaining is under $0.25, do not start the run: record the check as not run (budget) in your report and stop. Use `--model sonnet` for these runs. The cap covers only these test runs; building and reviewing are not in it.
+- **Spend cap: $3.00 total for every real `claude -p` run in this plan (Ben, 2026-11-21).** Keep a running total in `$SCRATCH/claude-spend.txt` (one line per run: date, task, `total_cost_usd` from the run's stream-json `result` event). Pass `--max-budget-usd <remaining>` on every run, where remaining = 3.00 minus the file's total. If remaining is under $0.25, do not start the run: record the check as not run (budget) in your report and stop. Use `--model sonnet` for these runs. The cap covers only these test runs; building and reviewing are not in it.
 
 - American English in every line written: code, comments, docs, test names, changelogs, commit messages.
 - Every Chrome command line in new code or docs carries `--disable-features=MacAppCodeSignClone` (Playwright launches included: pass it in `args`).

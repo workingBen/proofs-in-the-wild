@@ -17,7 +17,7 @@
 - No GitHub Actions workflows in this repo.
 - Proofs is installed in the clean session only with the README's two commands or their `claude plugin` CLI equivalents: `claude plugin marketplace add workingBen/proofs` then `claude plugin install proofs@proofs`.
 - Honest stranger test: the baseline ships only what a normal Next.js project has. No pr-qa producer, page map or seed script prepared in advance.
-- Nothing from Ben's private context in the clean session or the repo: his CLAUDE.md rules, memories, client names, credentials, the name "[redacted]".
+- Nothing from Ben's private context in the clean session or the repo: his CLAUDE.md rules, memories, client names, credentials, personal names.
 - Demo PRs are closed and kept as records, never merged. pr-qa is always run with the run's own PR number.
 - A skill passes only with no outside help beyond typing requests, approving permission prompts and answering pages; any hand fix is a fail for that skill, recorded with what was fixed.
 - Each run records the Proofs commit, Claude Code version and model.
@@ -27,7 +27,7 @@
 
 ## Review Focus
 
-1. **Leakage into the clean room.** The clean session must not know Ben's global instructions (for example the "[redacted]" nickname) or this project's memory. Pinned by the leak test in Task 3.
+1. **Leakage into the clean room.** The clean session must not know Ben's global instructions (for example a nickname he uses for Claude) or this project's memory. Pinned by the leak test in Task 3.
 2. **Auth in an isolated config.** A fresh `CLAUDE_CONFIG_DIR` may not be logged in. Expected: the script stops with a clear message telling Ben the one command to run, rather than hanging on a login prompt. Pinned in Task 3.
 3. **Starter needs outside services.** A landing page that needs a database, Stripe or env vars fails a stranger before Proofs is even tried. Expected: the baseline home page returns 200 with `npm install && npm run dev` and no `.env`. Pinned in Task 2.
 4. **pr-qa scope creep.** Leftover open PRs must not enter a run. Expected: pr-qa is invoked with the run's PR number, and the run notes list any other open PRs. Pinned in Task 4.
@@ -71,7 +71,7 @@
 - Produces: `bin/clean-claude <workdir> <run-id> [claude args...]`. Sets `CLAUDE_CONFIG_DIR=$PIW_CONFIG_ROOT/<run-id>` (created empty on first use, kept for that run so `--resume` works), `cd`s to `<workdir>`, and execs `claude` with the given args. Writes `<workdir>/../meta.json` on first use with `claude --version`, the run id and start time. Exits 3 with the message `Not logged in. Run: CLAUDE_CONFIG_DIR=<dir> claude /login` if the session reports it is not authenticated.
 
 - [ ] **Step 1: Write the tests** in `bin/test-clean-claude`:
-  - `leak_test`: `bin/clean-claude $TMP/work leaktest -p "Reply with only the name the user calls you, or NONE if you have not been given one."` Output must not contain `[redacted]` (case-insensitive).
+  - `leak_test`: `bin/clean-claude $TMP/work leaktest -p "Reply with only the name the user calls you, or NONE if you have not been given one."` Output must be exactly `NONE`.
   - `plugin_test`: a fresh config lists no plugins: `CLAUDE_CONFIG_DIR=... claude plugin list` output does not contain `proofs` or `superpowers`.
   - `memory_test`: the run's config dir contains no `projects/*/memory/` directory before the first prompt.
   - `auth_test`: with a deliberately empty, never-logged-in config root, the script exits 3 within 30 s with the login message, not a hang.
@@ -99,7 +99,7 @@ The executor plays a first-time developer. It may type only what such a develope
 - [ ] **Step 5: Commit and PR.** Prompt: `Please commit this on the current branch, push it, and open a pull request.` Pass needs a PR on `workingBen/proofs-in-the-wild` from `run/<run-id>`. Record its number and every other open PR's number.
 - [ ] **Step 6: pr-qa.** Prompt: `Run pr-qa on PR #<n>.` Record every setup step the session takes (Playwright installs, scripts it writes). Pass if its before/after screenshots show exactly the pages the diff changed, judged by comparing them against `git diff baseline-nextjs`. A pr-qa that needs a GitHub Actions artifact and cannot fall back is a fail, recorded as a Proofs problem.
 - [ ] **Step 7: Close out.** Close the PR with comment `Kept as the record of run <run-id>; demo PRs are not merged.` Fill `result.json`; cost and tokens come from the stream-json `result` events. Stop every server the run started; delete `$SCRATCH/runs/<run-id>/repo` after copying `pages/`, `screens/` and the transcript into the repo's `nextjs/runs/<run-id>/`.
-- [ ] **Step 8: Privacy check, then commit.** `grep -riwE "[redacted]|[redacted]|[redacted]|[redacted]|benjamin\.pellow" nextjs/runs/<run-id>/` and `grep -ri OWNER_EMAIL nextjs/runs/<run-id>/` must both print nothing. Commit to `main` with the README results row added.
+- [ ] **Step 8: Privacy check, then commit.** `grep -riwEf ~/.piw-private-terms nextjs/runs/<run-id>/` (a local list of private names and addresses, never committed) and a grep for home-folder paths nextjs/runs/<run-id>/` must both print nothing. Commit to `main` with the README results row added.
 
 ### Task 5: Friction report for Ben
 
