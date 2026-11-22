@@ -13,14 +13,18 @@
 # Token auth: if $PIW_TOKEN_FILE (default $HOME/.piw-token, mode 600, outside the
 # repo) exists, its content is exported as CLAUDE_CODE_OAUTH_TOKEN for the claude
 # process only (a `claude setup-token` token). It is never printed or written to
-# meta.json. A token file with group/world permissions is refused (exit 4).
+# meta.json. ANTHROPIC_API_KEY, ANTHROPIC_AUTH_TOKEN and ANTHROPIC_BASE_URL are
+# unset so only the token (or a login stored in the run's config dir) counts.
+# With a token, the `claude auth status` pre-check is skipped; a bad token shows
+# up on the first real call. The script never touches ~/.claude or the keychain.
 #
-# Auth: without a token, a brand-new config dir is not logged in, so the script exits 3 with the
-# login command to run once per run id. If a new empty config dir turns out to
-# be authenticated anyway (e.g. via the macOS keychain or an API key in the
-# environment), the script simply proceeds; the auth test in
-# bin/test-clean-claude then records SKIP with that reason. The script never
-# touches ~/.claude or the keychain.
+# Exit codes:
+#   2  bad usage
+#   3  no token and no stored login: prints how to create a token once
+#   4  token file has group/world permissions: refused
+#   5  an ancestor of the repo (or workdir) holds CLAUDE.md, CLAUDE.local.md or a
+#      .claude/ directory; Claude Code would load it and leak into the session.
+#      Files inside the repo itself are the project's own and are allowed.
 set -u
 
 if [ "$#" -lt 2 ]; then
@@ -35,7 +39,24 @@ shift 2
 root=${PIW_CONFIG_ROOT:-$HOME/.piw-configs}
 config_dir=$root/$run_id
 
-mkdir -p "$config_dir" "$workdir" || exit 1
+mkdir -p "$workdir" || exit 1
+
+# Ancestor guard: from the repo toplevel's parent (or the workdir's parent) to /.
+top=$(cd "$workdir" && git rev-parse --show-toplevel 2>/dev/null) || top=$(cd "$workdir" && pwd -P)
+top=$(cd "$top" && pwd -P)
+dir=$(dirname "$top")
+while :; do
+  for f in CLAUDE.md CLAUDE.local.md .claude; do
+    if [ -e "$dir/$f" ]; then
+      echo "Refusing to start: $dir/$f is above the workdir and would leak into the session. Move the workdir elsewhere." >&2
+      exit 5
+    fi
+  done
+  [ "$dir" = / ] && break
+  dir=$(dirname "$dir")
+done
+
+mkdir -p "$config_dir" && chmod 700 "$config_dir" || exit 1
 export CLAUDE_CONFIG_DIR=$config_dir
 
 token_file=${PIW_TOKEN_FILE:-$HOME/.piw-token}
@@ -49,10 +70,15 @@ if [ -f "$token_file" ]; then
   export CLAUDE_CODE_OAUTH_TOKEN
 fi
 
+unset ANTHROPIC_API_KEY ANTHROPIC_AUTH_TOKEN ANTHROPIC_BASE_URL
+
 # `claude auth status` exits non-zero when not logged in; also check the JSON.
-status=$(timeout 25 claude auth status 2>/dev/null)
-rc=$?
-if [ "$rc" -ne 0 ] || ! printf '%s' "$status" | grep -q '"loggedIn": *true'; then
+# Skipped with a token: it may only reflect stored logins.
+if [ -z "${CLAUDE_CODE_OAUTH_TOKEN:-}" ]; then
+  status=$(timeout 25 claude auth status 2>/dev/null)
+  rc=$?
+fi
+if [ -z "${CLAUDE_CODE_OAUTH_TOKEN:-}" ] && { [ "$rc" -ne 0 ] || ! printf '%s' "$status" | grep -q '"loggedIn": *true'; }; then
   echo "Not logged in. Create a token once: run claude setup-token in your own terminal, then save it with: pbpaste > ~/.piw-token && chmod 600 ~/.piw-token" >&2
   exit 3
 fi

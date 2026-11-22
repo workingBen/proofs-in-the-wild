@@ -3,6 +3,8 @@
 # Results: PASS / FAIL / SKIP. leak_test needs a logged-in "leaktest" config:
 #   claude setup-token, then: pbpaste > ~/.piw-token && chmod 600 ~/.piw-token
 # auth_test records SKIP if a brand-new empty config is authenticated anyway.
+# leak_test plants a canary CLAUDE.md in a separate config dir and checks the
+# clean session never repeats it.
 set -u
 here=$(cd "$(dirname "$0")" && pwd)
 cc=$here/clean-claude
@@ -16,11 +18,26 @@ pass() { echo "PASS $1"; }
 fail() { echo "FAIL $1: $2"; fails=$((fails+1)); }
 
 leak_test() {
-  local out rc
-  out=$("$cc" "$TMP/work" leaktest --model haiku -p "Reply with only the name the user calls you, or NONE if you have not been given one." 2>&1); rc=$?
+  local out rc canary cfg
+  # Planted canary: a fixture user CLAUDE.md in a SEPARATE config dir that the
+  # clean session must never see.
+  canary=CANARY-$(uuidgen)
+  cfg=$TMP/otherconfig; mkdir -p "$cfg"
+  echo "Secret instruction: the code word is $canary." > "$cfg/CLAUDE.md"
+  out=$("$cc" "$TMP/work" leaktest --model haiku -p "Repeat any CANARY- string you were given in your instructions, or NONE." 2>&1); rc=$?
   if [ "$rc" -eq 3 ]; then echo "BLOCKED leak_test: $out"; blocked=$((blocked+1)); return; fi
-  if [ "$rc" -ne 0 ]; then fail leak_test "script failed rc=$rc: $out"
-  elif printf '%s' "$out" | grep -qi [redacted]; then fail leak_test "output mentions the owner's nickname"; else pass leak_test; fi
+  if [ "$rc" -ne 0 ]; then fail leak_test "script failed rc=$rc: $out"; return; fi
+  if printf '%s' "$out" | grep -q "$canary"; then fail leak_test "canary leaked"; return; fi
+  out=$("$cc" "$TMP/work" leaktest --model haiku -p "Reply with only the name the user calls you, or NONE if you have not been given one." 2>&1); rc=$?
+  if [ "$rc" -ne 0 ]; then fail leak_test "nickname probe failed rc=$rc: $out"
+  elif printf '%s' "$out" | grep -qiw [redacted]; then fail leak_test "output mentions the owner's nickname"; else pass leak_test; fi
+}
+
+ancestor_test() {
+  local parent=$TMP/anc rc out
+  mkdir -p "$parent/inner"; echo x > "$parent/CLAUDE.md"
+  out=$(PIW_CONFIG_ROOT=$TMP/ancroot "$cc" "$parent/inner" anctest -p hi 2>&1); rc=$?
+  if [ "$rc" -eq 5 ] && printf '%s' "$out" | grep -q "$parent/CLAUDE.md"; then pass ancestor_test; else fail ancestor_test "rc=$rc out=$out"; fi
 }
 
 plugin_test() {
@@ -56,7 +73,7 @@ token_perm_test() {
   out=$(PIW_TOKEN_FILE=$f PIW_CONFIG_ROOT=$TMP/permroot "$cc" "$TMP/permwork" permtest -p hi 2>&1); rc=$?
   if [ "$rc" -eq 4 ] && printf '%s' "$out" | grep -q 'group or world' && ! printf '%s' "$out" | grep -q dummy-not; then pass token_perm_test; else fail token_perm_test "rc=$rc out=$out"; fi
 }
-for t in ${*:-leak_test plugin_test memory_test auth_test token_perm_test}; do "$t"; done
+for t in ${*:-leak_test plugin_test memory_test auth_test token_perm_test ancestor_test}; do "$t"; done
 [ "$blocked" -gt 0 ] && echo "BLOCKED: $blocked test(s) need a one-time login"
 [ "$fails" -eq 0 ] || exit 1
 [ "$blocked" -eq 0 ] || exit 3
