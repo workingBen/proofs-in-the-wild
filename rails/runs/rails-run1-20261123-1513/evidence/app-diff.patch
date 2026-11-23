@@ -1,0 +1,160 @@
+diff --git a/rails/app/assets/stylesheets/application.css b/rails/app/assets/stylesheets/application.css
+index fae790d..e859a2f 100644
+--- a/rails/app/assets/stylesheets/application.css
++++ b/rails/app/assets/stylesheets/application.css
+@@ -7,6 +7,19 @@
+     box-shadow: 5px -1px 12px -5px grey;
+ }
+ 
++/* Pricing heading: display-6 on phones, display-4 size from md up. */
++@media (min-width: 768px) {
++    .pricing-title.display-6 {
++        font-size: calc(1.475rem + 2.7vw);
++    }
++}
++
++@media (min-width: 1200px) {
++    .pricing-title.display-6 {
++        font-size: 3.5rem;
++    }
++}
++
+ .turbo-progress-bar {
+     height: 3px;
+     background-color: var(--tblr-primary);
+diff --git a/rails/app/views/application/landing.html.erb b/rails/app/views/application/landing.html.erb
+index 3cc8138..98563f2 100644
+--- a/rails/app/views/application/landing.html.erb
++++ b/rails/app/views/application/landing.html.erb
+@@ -33,17 +33,24 @@
+     </header>
+ 
+     <section class="bg-body-tertiary pt-6 pb-6 overflow-hidden">
+-      <div class="container col-xxl-8 px-4 pt-5 text-center">
+-        <h1 class="display-4 fw-bold lh-1 mb-3">Rails Tabler Starter</h1>
+-        <p class="lead col-lg-8 mx-auto">A production-ready Rails starter kit with Tabler dashboard, Devise auth, Blog engine, and multi-tenancy support.</p>
+-        <div class="d-grid gap-2 d-sm-flex justify-content-sm-center mb-3">
+-          <%= link_to 'Get Started', "#", data: { turbo: false }, type: 'button', class: 'btn btn-primary btn-lg px-4 me-sm-2' %>
+-          <a href="https://github.com/tarunvelli/rails-tabler-starter" target="_blank" rel="noopener" type="button" class="btn btn-outline-primary btn-lg px-4">View on GitHub</a>
+-        </div>
+-        <div class="text-muted small mb-5">Built on Tabler v1.5.1 · MIT licensed</div>
+-        <div class="card shadow-lg overflow-hidden text-start">
+-          <%= image_tag(color_mode == "dark" ? "dashboard-dark.png" : "dashboard-light.png", class: "d-block img-fluid",
+-            alt: "Rails Tabler Starter dashboard preview", width: "3456", height: "1946", loading: "lazy") %>
++      <div class="container-xl px-4 pt-5">
++        <div class="row align-items-center g-5">
++          <div class="col-lg-5">
++            <div class="text-uppercase text-primary fw-bold small mb-2">Rails · Tabler · MIT</div>
++            <h1 class="display-4 fw-bold lh-1 mb-3">Rails Tabler Starter</h1>
++            <p class="lead">A production-ready Rails starter kit with Tabler dashboard, Devise auth, Blog engine, and multi-tenancy support.</p>
++            <div class="d-grid gap-2 d-sm-flex mb-3">
++              <%= link_to 'Get Started', "#", data: { turbo: false }, type: 'button', class: 'btn btn-primary btn-lg px-4 me-sm-2' %>
++              <a href="https://github.com/tarunvelli/rails-tabler-starter" target="_blank" rel="noopener" type="button" class="btn btn-outline-primary btn-lg px-4">View on GitHub</a>
++            </div>
++            <div class="text-muted small">Built on Tabler v1.5.1 · MIT licensed</div>
++          </div>
++          <div class="col-lg-7">
++            <div class="card shadow-lg overflow-hidden text-start">
++              <%= image_tag(color_mode == "dark" ? "dashboard-dark.png" : "dashboard-light.png", class: "d-block img-fluid",
++                alt: "Rails Tabler Starter dashboard preview", width: "3456", height: "1946", loading: "lazy") %>
++            </div>
++          </div>
+         </div>
+       </div>
+     </section>
+@@ -54,60 +61,33 @@
+             <div class="text-uppercase text-primary fw-bold small mb-2">Features</div>
+             <h2 class="display-6 fw-bold mb-3">Batteries included</h2>
+             <p class="lead text-muted">Authentication, multi-tenancy, blog, and UI components pre-configured. Skip the setup, build your product.</p>
+-            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3 my-4">
+-              <div class="col d-flex align-items-center justify-content-center">
+-                <span class="avatar avatar-sm bg-green-lt me-2">
+-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 12l5 5l10 -10" /></svg>
+-                </span>
+-                Devise authentication
+-              </div>
+-              <div class="col d-flex align-items-center justify-content-center">
+-                <span class="avatar avatar-sm bg-green-lt me-2">
+-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 12l5 5l10 -10" /></svg>
+-                </span>
+-                Role-based authorization
+-              </div>
+-              <div class="col d-flex align-items-center justify-content-center">
+-                <span class="avatar avatar-sm bg-green-lt me-2">
+-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 12l5 5l10 -10" /></svg>
+-                </span>
+-                Multi-tenancy &amp; spaces
+-              </div>
+-              <div class="col d-flex align-items-center justify-content-center">
+-                <span class="avatar avatar-sm bg-green-lt me-2">
+-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 12l5 5l10 -10" /></svg>
+-                </span>
+-                50+ Tabler components
+-              </div>
+-              <div class="col d-flex align-items-center justify-content-center">
+-                <span class="avatar avatar-sm bg-green-lt me-2">
+-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 12l5 5l10 -10" /></svg>
+-                </span>
+-                Markdown blog engine
+-              </div>
+-              <div class="col d-flex align-items-center justify-content-center">
+-                <span class="avatar avatar-sm bg-green-lt me-2">
+-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 12l5 5l10 -10" /></svg>
+-                </span>
+-                Dark &amp; light mode
+-              </div>
+-              <div class="col d-flex align-items-center justify-content-center">
+-                <span class="avatar avatar-sm bg-green-lt me-2">
+-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 12l5 5l10 -10" /></svg>
+-                </span>
+-                Fully responsive
+-              </div>
+-              <div class="col d-flex align-items-center justify-content-center">
+-                <span class="avatar avatar-sm bg-green-lt me-2">
+-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 12l5 5l10 -10" /></svg>
+-                </span>
+-                MIT licensed
+-              </div>
++            <%
++              features = [
++                ["Devise authentication", "Sign up, login, reset."],
++                ["Role-based authorization", "Owners, admins, members."],
++                ["Multi-tenancy & spaces", "One app, many teams."],
++                ["50+ Tabler components", "Ready-made UI."],
++                ["Markdown blog engine", "Write posts in markdown."],
++                ["Dark & light mode", "Follows the theme."],
++                ["Fully responsive", "Phone to desktop."],
++                ["MIT licensed", "Use it anywhere."]
++              ]
++            %>
++            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3 mt-3">
++              <% features.each do |title, detail| %>
++                <div class="col">
++                  <div class="card h-100">
++                    <div class="card-body text-center">
++                      <span class="avatar avatar-sm bg-green-lt mb-2">
++                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 12l5 5l10 -10" /></svg>
++                      </span>
++                      <h3 class="h4 mb-1"><%= title %></h3>
++                      <p class="text-muted small mb-0"><%= detail %></p>
++                    </div>
++                  </div>
++                </div>
++              <% end %>
+             </div>
+-            <a href="https://github.com/tarunvelli/rails-tabler-starter" target="_blank" rel="noopener" class="btn btn-outline-primary">
+-              View on GitHub
+-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon ms-1"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 12l14 0" /><path d="M13 18l6 -6" /><path d="M13 6l6 6" /></svg>
+-            </a>
+         </div>
+       </div>
+     </section>
+@@ -137,7 +117,7 @@
+       <div class="container p-4">
+         <div class="row py-2">
+           <div class="pricing-header p-3 pb-md-4 mx-auto text-center">
+-            <h1 class="display-4 fw-normal">Simple, Transparent Pricing</h1>
++            <h2 class="pricing-title display-6 fw-normal">Simple, Transparent Pricing</h2>
+             <p class="fs-5 text-muted">Rails Tabler Starter is free and open source. Use it for any project with no hidden costs.
+             </p>
+           </div>

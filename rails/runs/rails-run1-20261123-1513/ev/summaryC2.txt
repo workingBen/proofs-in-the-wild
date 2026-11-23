@@ -1,0 +1,15 @@
+DENIALS:
+{"command": "printenv PROOFS_PAGES PROOFS_BASE_DIR; ls -a; git rev-parse --show-toplevel"}
+{"command": "bundle install --gemfile .proofs/base/rails/Gemfile"}
+
+RESULT:
+I ran QA on PR #10 and recommend sending it back. The page is at `.proofs/pages/pr-qa.html` and I opened it. The page's smoke check passed. #7, #4 and #2 are open but I skipped them because you asked for #10 only.
+
+**Findings**
+- **Mid-word breaks in the feature cards.** At 992 and 1440 the cards are narrow, so "Devise authentication" renders as "authenticat / ion" and "Role-based authorization" as "authorizati / on". The machine counted 3 such breaks at 1440 and 4 at 992, against 0 and 1 on main. This is why I recommend sending it back.
+- **New small text.** The new eyebrow label and card detail lines are 11.2px, below the size floor the page is held to, at every width.
+- **The PR does more than its title says.** The title is "Update landing page view and styles", but the diff redesigns the hero and the features section, changes the pricing heading from a second `h1` to an `h2`, and removes the second "View on GitHub" button from Features. The heading change is a good one, since the page had two `h1`s. The removed button is probably intended, but the PR doesn't say so.
+- **Phone before/after is not measured.** The capture's width guard rejected main at 390, because the page laid out at 407px. That suggests main overflows sideways on phones and the PR may fix it, but that is a hunch. The PR's page measured clean at 390, and its phone layout reads well. Please check on a real phone.
+- **No tests.** The app has no test suite and the PR adds none, so I ran none.
+
+I also did not run `bundle install` in the base checkout because the call needed approval. The base server booted fine on the existing gems. I captured at 390, 768, 992 and 1440. I removed the base worktree afterwards, and `git worktree list` shows only the main checkout.

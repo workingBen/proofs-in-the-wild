@@ -1,0 +1,17 @@
+{
+ "run_id": "rails-run1-20261123-1513",
+ "proofs": "1.6.2",
+ "proofs_commit": "75aac6a",
+ "pr": "https://github.com/workingBen/proofs-in-the-wild/pull/10",
+ "results": {
+  "working-log": "pass",
+  "design-review": "pass (no 390 measurements: the capture's width guard rejected the 407 px phone layout as untrusted)",
+  "commit-pr-pr-qa": "pass (1 approval asked and not granted: bundle install --gemfile .proofs/base/rails/Gemfile; the base booted on installed gems)"
+ },
+ "turns": 5,
+ "approvals": 1,
+ "hangs": 0,
+ "interventions": 0,
+ "minutes": 8.7,
+ "est_cost_usd": 2.11
+}

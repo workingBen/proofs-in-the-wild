@@ -1,0 +1,7 @@
+DENIALS:
+
+
+RESULT:
+I committed the landing page changes, pushed the branch `run/rails-run1-20261123-1513`, and opened a pull request against `main`: https://github.com/workingBen/proofs-in-the-wild/pull/10
+
+The commit covers the two modified files, `landing.html.erb` and `application.css`. I didn't run the app or any tests.

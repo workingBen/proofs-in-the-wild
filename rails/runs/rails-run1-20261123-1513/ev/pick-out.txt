@@ -1,0 +1,7 @@
+width 1440 scrollWidth/innerWidth [ 1440, 1440 ]
+width 390 scrollWidth/innerWidth [ 390, 390 ]
+[Home page — Design Review]
+1. Hero: first screen — ACCEPT (Use Selected: Variant A, Split hero)
+2. Features: the checklist — ACCEPT (Use Selected: Variant A, Card grid with one-line detail)
+3. Pricing heading overflows on phones — ACCEPT (Use Selected: Variant A, Smaller phone heading, same words)
+4. Pricing cards: which plan to pick — DENY

@@ -1,0 +1,20 @@
+DENIALS:
+
+
+RESULT:
+I've built a design review page for the home page with four items, each with options to compare against the live page. I haven't changed anything in the app. The page is saved at `.proofs/pages/home-design-review.html` and I opened it in your browser (artifact publishing wasn't used, so it's a local file). The page's build check and click-through test both passed.
+
+The page's "before" images are screenshots of the running app. I had to run `bundle install` first, because the gems weren't installed.
+
+**Findings**
+- **Phone overflow:** At 390 px the browser widened the layout to 407 px, so the page is 17 px wider than the screen. The "Simple, Transparent Pricing" heading is visibly cut off, and I think it's the cause, but I didn't isolate it by measurement.
+- **Not measured:** The phone capture stopped at that width check, so I have no phone numbers for text size or tap targets. At 1280 px there is no sideways scroll.
+- **Missing image:** `dashboard-dark.png` is referenced in the template but isn't in `app/assets/images/`. It's harmless today because the theme is light-only.
+
+**Items and options** (recommended one first)
+1. **Hero:** A is a split layout with the dashboard preview beside the headline. B keeps the centered layout and makes "Get Started" the single clear action.
+2. **Features:** A is a card grid with a one-line description on each. I wrote placeholder descriptions, and they need your approval as copy. B is an aligned two-column list that uses no new wording.
+3. **Pricing heading on phones:** A is a smaller heading size with the same words, as an `h2`. B shortens it to "Simple pricing". Recommended: A.
+4. **Pricing cards:** A highlights Premium as the one featured plan with a "Most popular" tag, and the other plans get outline buttons. B is a comparison table.
+
+I didn't cover the About section, the Get Started section, the footer or dark mode. Pick a decision per item on the page, click "Copy My Decisions", and paste it back here. I'll apply what you accept, and any "Revise" items go into a follow-up round.
