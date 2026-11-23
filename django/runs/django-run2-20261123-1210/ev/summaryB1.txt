@@ -1,0 +1,23 @@
+DENIALS:
+{"command": "sed -i '' 's#\"\\.proofs/capture/#\"../capture/#' .proofs/design-review/spec.json"}
+
+RESULT:
+The review page is built and open in your browser. I haven't changed anything in the app. It's at `.proofs/pages/home-design-review.html`, and the build check and the click-through smoke test both passed.
+
+Each of the six items puts the live page (captured at 1280 px and 390 px) next to coded options in the site's own palette and Space Grotesk. You choose one per item, or Keep Original, then press **Copy My Decisions** and paste the result back to me.
+
+| # | Item | Options | My pick |
+|---|---|---|---|
+| 1 | Hero on desktop: about 720 px tall, mostly empty space | Split with a "what's wired up" card, centered but tighter with an install command, or a dark hero | Split (A) |
+| 2 | Hero on a phone: headline wraps to four lines ending on a lone "had", with about 110 px of blank space above and below | Balanced headline and less padding | Yes |
+| 3 | "Built with" band: gray #4a4a4a on black is about 2.1:1 contrast, and the names are nearly invisible | Lighter text on the same band, or a slim light strip | Lighter text (A) |
+| 4 | Closing call-to-action subtitle: same low contrast | Lighten to #a3a3a3 | Yes |
+| 5 | Feature grid: 14 px gray text with all-caps titles | Same grid with 16 px text and sentence-case titles, or icon beside title | Same grid (A) |
+| 6 | Pricing: the Pro plan barely stands out | Tinted Pro column with a "Most popular" tag | Not recommended |
+
+I marked item 6 not recommended only because "Most popular" is a claim about customers that I can't verify. I could use "Recommended" instead, or leave the tag off and keep just the tint.
+
+- **Measured problems:** the page doesn't scroll sideways at 390 px. The capture flagged 66 text elements under its 16 px floor at desktop (62 on a phone) and 8 small tap targets (5 on a phone). Items 3 to 5 cover most of the small text; the tap targets aren't addressed by any option yet.
+- **Install and server:** the app had no `.venv`, so I created `.venv` and installed `requirements.txt`. The capture started the server and stopped it again.
+- **Preview limits:** the mockups scale to the pane width, so they are small on a phone and look better in a wider window. Font Awesome icons load from cdnjs and show blank if that's blocked. The checklist in the item 1 card is illustrative; it's the six feature titles from `views.py`.
+- **Pricing page:** the pricing section also appears on the separate Pricing page, so an accepted change there should probably be made on both.

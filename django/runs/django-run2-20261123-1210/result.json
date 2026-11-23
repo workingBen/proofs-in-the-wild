@@ -1,0 +1,18 @@
+{
+ "run_id": "django-run2-20261123-1210",
+ "proofs": "1.6.0",
+ "proofs_commit": "38cc483",
+ "pr": "https://github.com/workingBen/proofs-in-the-wild/pull/4",
+ "results": {
+  "working-log": "pass (page not opened: saved outside .proofs/pages)",
+  "design-review": "pass",
+  "commit-pr-pr-qa": "pass"
+ },
+ "turns": 5,
+ "approvals": 0,
+ "hangs": 0,
+ "interventions": 0,
+ "minutes": 7.0,
+ "est_cost_usd": 1.93,
+ "report_md": "not written (subagent Write guard)"
+}

@@ -1,0 +1,9 @@
+width 1440 scrollWidth/innerWidth [ 1440, 1440 ]
+width 390 scrollWidth/innerWidth [ 390, 390 ]
+[Home page — Design Review]
+1. Hero: first screen on desktop — ACCEPT (Use Selected: Variant A, Split with a what's-wired-up card)
+2. Hero: phone (390 px) — ACCEPT (Use Selected: Variant A, Balanced headline, less padding)
+3. "Built with" band: unreadable gray on black — ACCEPT (Use Selected: Variant A, Same black band, readable text)
+4. Closing call to action: low-contrast subtitle — ACCEPT (Use Proposed)
+5. Feature grid: small, all-caps text — ACCEPT (Use Selected: Variant A, Same grid, readable type)
+6. Pricing: Pro plan barely stands out — DENY
