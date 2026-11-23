@@ -22,3 +22,6 @@ nextjs/AGENTS.md
 # django
 db.sqlite3
 django/staticfiles/
+
+# vue
+vue/dist/
