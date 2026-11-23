@@ -1,0 +1,9 @@
+DENIALS:
+
+
+RESULT:
+I committed the landing page changes, pushed the branch, and opened a pull request: https://github.com/workingBen/proofs-in-the-wild/pull/4
+
+The commit only touches `templates/landing/home.html`. It has a two-column hero with a feature checklist panel on large screens, larger feature card text, and lighter grays on the dark sections.
+
+I left the untracked `../meta.json` out because it sits outside the Django app and isn't part of this change. That is the "1 uncommitted change" warning you may see from git.

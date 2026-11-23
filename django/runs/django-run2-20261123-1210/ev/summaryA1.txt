@@ -1,0 +1,16 @@
+DENIALS:
+{"command": "open .proofs/session.html"}
+
+RESULT:
+The working log is built, but I couldn't publish it as an artifact or open it in your browser.
+
+- **Artifact:** the tool is disabled in this session, so I fell back to saving a file, as the skill allows.
+- **Opening it:** `open` needed your approval and wasn't allowed through. To read it, run `open .proofs/session.html` from the `django` folder.
+- **Page:** it is titled "django-run2 · SaaS Boilerplate session". Nothing is waiting on you yet. It has one log entry saying the log has started, and no code has changed.
+- **Checks:** the build check and browser smoke check both passed with no problems. I didn't take desktop and phone screenshots, so the layout hasn't been looked at.
+
+I'll update the same file as the session goes on. The session name and project name are my guesses from the branch and git status, since `CLAUDE.md` has neither. Tell me if you want different ones.
+
+Files are in `django/.proofs/`:
+- `session.json`
+- `session.html`

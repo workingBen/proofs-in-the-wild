@@ -1,0 +1,17 @@
+DENIALS:
+{"command": "gh pr diff 2 --name-only"}
+
+RESULT:
+The QA page for PR #4 is built and open at `.proofs/pages/pr-qa.html`. The page's browser check passed, and the base worktree is removed.
+
+**My recommendation is merge, hold the push.** That's my pick; the page leaves the decision radios unselected for you.
+
+- **Desktop (1440):** the hero is two columns, with the headline and buttons on the left and a dark checklist panel on the right. The feature cards now start on the first screen.
+- **Phone (390):** the checklist panel is hidden, the hero is one column with full-width buttons, and there is no sideways scroll.
+- **Text size:** items below the page's size floor fell from 66 to 55 on desktop and from 62 to 50 on phone. The new 14px items are the `$ make install` line and the tech-stack labels, which the PR raised from 12px.
+- **Mid-word break:** the desktop capture reports one. The screenshot shows `django-allauth` wrapping at its hyphen, which is cosmetic.
+- **Tests:** the 4 existing tests pass. The PR adds none.
+
+**Not checked:**
+- I did not capture 1280, so the width where the checklist panel appears (the `lg` breakpoint) is untested.
+- I did not QA PR #2, "Polish landing page layout and contrast". I tried to check which files it changes, but `gh pr diff 2` needed approval, so a merge conflict with this PR is unconfirmed.

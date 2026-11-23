@@ -1,0 +1,15 @@
+DENIALS:
+
+
+RESULT:
+Items 1 to 5 are applied in `templates/landing/home.html`, and item 6 (Pricing) is untouched as you decided. I rendered the page at 1280 px and 390 px to check it, and the four Django tests pass. I haven't committed anything.
+
+- **Hero on desktop (Variant A):** the hero is now split on large screens, with left-aligned copy and a black "$ make install" card on the right. The card's checklist is built from the `features` list, so it stays in sync with the grid below. On phones the hero is centered and the card is hidden, as in the phone mockup.
+- **Hero on phone (Variant A):** the headline is 40 px and balanced, so "had" no longer sits alone on the last line. Padding is trimmed, the intro is 18 px, and the buttons sit closer together. Both buttons and the start of the features grid now show in the first screen.
+- **"Built with" band (Variant A):** the label is `#a3a3a3` and the names are `#d4d4d4` at 14 px, up from 12 px.
+- **Closing call-to-action subtitle:** now `#a3a3a3`.
+- **Feature grid (Variant A):** titles are 18 px sentence case and descriptions 16 px.
+
+The text-under-16px count dropped from 66 to 55 at desktop and from 62 to 50 on a phone, and the tap-target counts are unchanged at 8 and 5. The capture flagged one mid-word break at 1280 px; I believe it's the "django-allauth" description wrapping at its hyphen, though I didn't confirm that in the measures file. The Pricing page's own pricing section is unchanged.
+
+The review page and capture files are in `.proofs/` and `.venv` is new. Check your git ignore rules before committing so they aren't included.
