@@ -1,0 +1,31 @@
+DENIALS:
+{"command": "sed -i '' 's#@file:.proofs/design-review/#@file:#g' .proofs/design-review/spec.json"}
+{"command": "grep -o -E \"\\.rp-(gallery|variants?|vgrid)[a-z-]*[^{]{0,40}\\{[^}]*\\}\" .proofs/pages/home-design-review.html"}
+
+RESULT:
+I built the home page design review and opened it in your browser. I haven't changed the app. The page is at `.proofs/pages/home-design-review.html`, and the builder's smoke check passed.
+
+I reviewed the top of the page in three items. Each has the live "before" screenshots at 1280 and 390 px wide, mockups with a light/dark switch, and a reason with a recommended or not-recommended badge:
+
+1. **Hero headline and buttons** (3 variants):
+   - **A, recommended:** same centered layout with less empty space above, bigger buttons, and an outline for the secondary one.
+   - **B:** text on the left and the dashboard image on the right.
+   - **C:** one main button plus a GitHub text link, with the "New" badge moved below the buttons.
+2. **Product image** (3 variants):
+   - **A:** calm window frame, no animation.
+   - **B, recommended:** static glow, cropped zoom on phones.
+   - **C:** slight 3D tilt on desktop, same phone crop as B.
+   - All three drop the infinite pulsing glow and border, which can't be turned off for reduced motion.
+3. **Nav bar** (one proposal, recommended): adds a "Get Started" button to the desktop bar and gives the phone menu icon a 44 px tap area.
+
+Some things I found on the live page:
+- At 390 px, content runs 811 px past the right edge (152 px at 1280). It comes from the sponsors strip, which is clipped, so visitors can't scroll sideways.
+- On a phone the dashboard screenshot shrinks until its text is unreadable.
+- The "Github respository" button label has a typo. The mockups use "GitHub repository", and the page says so.
+
+Things I didn't check or fix:
+- The capture shows the app in light theme, so "before" is light only.
+- The builder's own header and the sticky bar look cramped at 390 px. I didn't fix that, since it's the builder's chrome, not the app.
+- The capture helper reported 117 px of clipped overflow on the review page at 390 px that I didn't track down. I didn't see it in the screenshot.
+
+Use "Copy My Decisions" on the page and paste the result back here. I'll then apply only what you approved to `Hero.vue` and `Navbar.vue`, run `npx vue-tsc --noEmit`, and check the result in the running app.

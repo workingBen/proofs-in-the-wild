@@ -1,0 +1,6 @@
+width 1440 scrollWidth/innerWidth [ 1440, 1440 ]
+width 390 scrollWidth/innerWidth [ 390, 390 ]
+[Home page — Design Review]
+1. Hero headline and buttons — ACCEPT (Use Selected: Variant A, Tighter, bigger buttons)
+2. Product image treatment — ACCEPT (Use Selected: Variant B, Static, zoomed on phone)
+3. Nav bar: call to action and menu button — DENY

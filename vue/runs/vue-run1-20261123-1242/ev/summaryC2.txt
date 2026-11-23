@@ -1,0 +1,22 @@
+DENIALS:
+
+
+RESULT:
+I ran PR QA on #7. The page is built at `.proofs/pages/pr-qa.html` and open in your browser, and its smoke check passed. My recommendation is **merge, hold the push**.
+
+The PR was captured before and after at 390, 784 and 1440 wide. I read the 390 and 784 after-shots and the 390 and 1440 before-shots, plus the 1440 after-shot. The 784 width sits just above the `md:` breakpoint the PR uses.
+
+**What I found**
+- **Phone screenshot:** the problem reproduces on `main`, where the dashboard image is too small to read at 390. After the PR its menu and sidebar labels are legible.
+- **Hero layout:** the "GitHub repository" typo is fixed. The two buttons are the same height and sit side by side at equal width at 784 and 1440.
+- **Design call:** on phones only the top-left of the dashboard shows, so it no longer pictures the whole product. Look at the after-shot before merging.
+- **Machine warnings:** the tool flagged six new small-tap-target and small-text warnings. They are in sections below the hero that this PR doesn't touch, and they appear only because the shorter hero shifted them. The totals fell at every width (1440: 35 to 33, 784: 30 to 28, 390: 30 to 28). I wrote this up on the page as the reason for merging anyway.
+- **Existing overflow:** the page scrolls sideways at every width (12px, 586px and 811px at 1440, 784 and 390), identical before and after. It isn't from this PR, but it deserves a separate look.
+- **Other typo:** "Get starterd" appears lower on the page, outside this PR.
+
+**What I couldn't check**
+- **Animations:** removal of the looping animations is confirmed from the diff only, since stills can't show motion.
+- **Tests:** none were run. The project has no test script and the PR adds none.
+- **Cost:** the agent run cost wasn't recorded.
+
+The page lists #4 and #2 as skipped because you asked for #7 only. I removed the base worktree after the before-shots, so `git worktree list` shows only the main checkout.

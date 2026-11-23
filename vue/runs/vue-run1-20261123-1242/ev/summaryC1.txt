@@ -1,0 +1,13 @@
+DENIALS:
+
+
+RESULT:
+I committed the `Hero.vue` change on `run/vue-run1-20261123-1242`, pushed it, and opened a pull request against `main`: https://github.com/workingBen/proofs-in-the-wild/pull/7
+
+I didn't run the app or any checks. The PR's test plan asks for a look at the Hero at phone and desktop widths, in light and dark mode.
+
+The change:
+- **Layout:** less vertical padding in the Hero, and both buttons sized consistently.
+- **Secondary button:** it now uses the outline variant, and its "Github respository" typo is fixed.
+- **Phone screenshot:** the hero image is cropped to its top-left corner so the interface stays legible.
+- **Animations:** the looping border and shadow animations are removed.
