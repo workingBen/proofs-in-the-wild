@@ -1,0 +1,15 @@
+DENIALS:
+{"command": "npx vue-tsc --noEmit", "timeout": 180000}
+
+RESULT:
+I applied your first two choices to `src/components/Hero.vue` and left the nav bar alone, as you denied it. I checked the result in the running app at 1280 and 390 px wide, and both renders look right. I did not run the type check: `npx vue-tsc --noEmit` needed approval and I couldn't get it, so that is unchecked.
+
+- **Hero headline and buttons (Variant A):**
+  - The hero's top padding is cut from 80–128 px to 40–64 px, so more of the dashboard image is visible on the first screen.
+  - Both buttons are now 48 px tall with 16 px text. "Get Started" stays orange and "GitHub repository" is an outline button.
+  - The button label now reads "GitHub repository" instead of "Github respository".
+- **Product image (Variant B):**
+  - The pulsing glow and border animation are gone, along with their CSS. The glow is now static.
+  - On phones the screenshot is cropped to its top-left at a fixed height, so the interface text is readable. Desktop shows the whole image as before.
+
+The sideways-overflow warning at 390 px (811 px) is still there. It's the sponsors strip, which is clipped on purpose, so it's unchanged from before. I haven't committed anything. Say if you want a commit.

@@ -1,0 +1,12 @@
+DENIALS:
+
+
+RESULT:
+Your working log is built and open in your browser. It's a local file, not a published link, because I don't have an Artifact tool in this session.
+
+- **Page:** `.proofs/pages/session.html` in the `vue` folder. The source is `.proofs/session.json`, and `.proofs/` stays out of git.
+- **Session name:** `vue-run1`, my guess, since the session has no name of its own. Tell me if it should be called something else.
+- **Contents:** one entry so far (L1, "Session started; log page created"). Nothing is waiting on you and no code has changed.
+- **Checks:** the build check and the smoke test passed (tick, note, copy, reload, no sideways scroll). I did not take desktop and phone screenshots of it.
+
+The page has a **Read this** tick and a note box per entry, and a **Copy my replies** button that exports your ticks and notes as text to paste back here. I'll add an entry and bump the version number as the work goes on. Reload the page to see updates. What's the first task?

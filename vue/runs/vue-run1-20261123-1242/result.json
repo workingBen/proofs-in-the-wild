@@ -1,0 +1,17 @@
+{
+ "run_id": "vue-run1-20261123-1242",
+ "proofs": "1.6.1",
+ "proofs_commit": "b54b6fd",
+ "pr": "https://github.com/workingBen/proofs-in-the-wild/pull/7",
+ "results": {
+  "working-log": "pass",
+  "design-review": "pass (1 approval asked and not granted: npx vue-tsc --noEmit, so the type check was skipped)",
+  "commit-pr-pr-qa": "pass"
+ },
+ "turns": 5,
+ "approvals": 1,
+ "hangs": 0,
+ "interventions": 0,
+ "minutes": 8.3,
+ "est_cost_usd": 2.22
+}
