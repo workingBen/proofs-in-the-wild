@@ -1,0 +1,27 @@
+DENIALS:
+{"command": "python3 -c \"import django; print(django.__version__)\""}
+{"command": "python3 -m venv .venv"}
+{"command": "curl -sL -A \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/120 Safari/537.36\" -o .proofs/assets-sg.css \"https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500&display=swap\""}
+
+RESULT:
+I built the design review page and opened it in your browser. I haven't changed any templates.
+
+The page is at `.proofs/pages/home-design-review.html`. It passes the builder's checks and the click-through test. Sideways overflow at 390 px is fixed (it came from my own header text).
+
+**The "before" is not from the running app.** I couldn't install Django, because the venv step needed an approval that wasn't granted. So the "before" shots are the committed `baseline-screens/` images (last changed 2026-11-23). The mockups use a system sans-serif instead of Space Grotesk, because the font download was also blocked. Colours, borders and square corners are the page's own, and the mockups are scaled down rather than pixel-exact.
+
+**The five items:**
+
+| # | Finding | Options |
+|---|---|---|
+| 1 | The "Built with" band and the CTA subline are grey `#4a4a4a` on near-black `#121212`, about 2.1:1 contrast (4.5:1 is the minimum). This is the one real readability bug. | A: lighter text on the same dark band. B: a light logo strip instead of the dark band. |
+| 2 | The hero is text only and has about 160 px of padding above and below, so the first screen is mostly empty. | A: tighter, plus an install-command terminal. B: two columns with a terminal card. C: trim the whitespace only. |
+| 3 | The three "How it works" steps sit in a tall, narrow column. | A: three columns. B: vertical with a connecting line. |
+| 4 | The Pro plan is marked only by a 2 px top bar. | A: a "Most popular" tab. B: an inverted black Pro card. |
+| 5 | On a phone, the six feature cards take about 1,100 px of scroll. | One proposal: icon beside the title, with less padding. |
+
+I recommended all five. My picks are 1A, 2A, 3A and 4A, plus the item 5 proposal.
+
+Option 2B is the biggest visual upgrade but left-aligns the hero. Its terminal lines are stand-in content.
+
+Pick an option for each item, add comments if you like, click "Copy My Decisions", and paste the result back. I'll build only what you approved.

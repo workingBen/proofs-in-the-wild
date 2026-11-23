@@ -1,0 +1,7 @@
+DENIALS:
+
+
+RESULT:
+I committed the landing page change, pushed `run/django-run1-20261123-0937` to origin, and opened the pull request against `main`: https://github.com/workingBen/proofs-in-the-wild/pull/2
+
+I haven't loaded the landing page in a browser, so the layout changes are unchecked. The PR's test plan has an unticked item for viewing it at mobile and desktop widths.

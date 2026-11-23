@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//~/.piw-configs/django-run1-20261123-0937/plugins/cache/proofs/**)",
+      "Skill(proofs:*)",
+      "Bash(node ~/.piw-configs/django-run1-20261123-0937/plugins/cache/proofs/proofs/*/skills/visual-qa/scripts/capture.cjs *)",
+      "Bash(python3 ~/.piw-configs/django-run1-20261123-0937/plugins/cache/proofs/proofs/*/shared/review_page/review_page.py *)",
+      "Bash(python3 ~/.piw-configs/django-run1-20261123-0937/plugins/cache/proofs/proofs/*/skills/pr-qa/scripts/pr_qa_findings.py *)",
+      "Bash(python3 ~/.piw-configs/django-run1-20261123-0937/plugins/cache/proofs/proofs/*/skills/pr-qa/scripts/pr_qa_page.py *)",
+      "Bash(python3 ~/.piw-configs/django-run1-20261123-0937/plugins/cache/proofs/proofs/*/skills/pr-qa/scripts/pr_qa_plan.py *)",
+      "Bash(python3 ~/.piw-configs/django-run1-20261123-0937/plugins/cache/proofs/proofs/*/skills/todos/scripts/todos_page.py *)",
+      "Bash(python3 ~/.piw-configs/django-run1-20261123-0937/plugins/cache/proofs/proofs/*/shared/capture/with_server.py *)",
+      "Bash(npm install)",
+      "Bash(npm ci)",
+      "Bash(npm ci --prefix .proofs/base/*)",
+      "Bash(npx tsc --noEmit)",
+      "Bash(printenv PROOFS_BASE_DIR)",
+      "Bash(gh pr list *)",
+      "Bash(gh pr checkout *)",
+      "Bash(cp .env .proofs/base/*)",
+      "Bash(git fetch origin)",
+      "Bash(git worktree add --detach .proofs/base *)",
+      "Bash(git worktree remove --force .proofs/base)",
+      "Bash(npm install --prefix ~/.cache/proofs-playwright playwright@1.61.1)",
+      "Bash(open .proofs/pages/*)",
+      "Bash(xdg-open .proofs/pages/*)"
+    ]
+  }
+}

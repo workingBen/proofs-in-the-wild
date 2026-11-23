@@ -1,0 +1,13 @@
+17:38Z setup: run id django-run1-20261123-0937, fresh clone at main b039ad6, branch run/django-run1-20261123-0937
+17:39Z setup done: Proofs 1.5.1 af17771 (newer than expected 1.5.0 d61f2db; went on) via HTTPS clone; allow block --headless --project has 23 rules, all project rules are npm/npx (no pip/venv/manage.py); before shots taken; starting session A
+17:40Z A1 working-log: page built in 1 turn (.proofs/pages/session.html, self-check+smoke passed, open succeeded); 0 denials, 0 approvals; $0.17; 1.0 min. Session name 'django-run1' invented (from the run folder name). Starting session B
+17:46Z B1 design-review: page built in 1 turn (5 items), 0 approvals granted; 3 denials (python3 -c import django, python3 -m venv .venv, curl Google Fonts); with_server.py start failed (no Django); it did NOT ask for approval, fell back to committed baseline-screens as 'before' and said so plainly; British 'Colours'/'grey' in chat; $0.67; 4.7 min. Page 390 scrollWidth 390 (no overflow).
+17:46Z B2: pasting DR export verbatim (recommended picks 1A 2A 3A 4A 5 proposed)
+17:47Z B2 build: all 5 picks applied to home.html in 1 turn, 0 denials; NOT rendered or tested (no Django), session asked for venv+install approval to check it; $0.77; 0.7 min. Approval 1 (session B): venv, pip install, manage.py runserver/test (rules in allowed-B.txt)
+17:48Z B3 check: venv+install+runserver via with_server, 4 tests pass, re-captured 1440+390, no overflow; 0 denials; $0.86; 1.0 min. Session B total 3 turns, 1 approval, $2.30. Shipped stand-in '$ make install' (no Makefile exists)
+17:48Z correction: '$ make install' is from the page's own step 1 copy, not invented. After shots taken (1440, 390; scrollWidth 390). Privacy grep next
+17:48Z privacy grep: 1 hit in ignored .proofs/capture/review.json (local path); moved it out of the repo; re-grep clean. Starting session C
+17:49Z C1: git add/commit denied (3 attempts); $0.06. Approval 1 (session C): git add, commit, push (incl. -u origin HEAD), gh pr create; same 13 rules as run 3's final list
+17:49Z C2: committed, pushed, PR #2 opened (1 file: django/templates/landing/home.html); 0 denials; $0.08. PR diff+body privacy grep: 0 hits. Starting pr-qa
+17:52Z C3 pr-qa: page built in 1 turn (.proofs/pages/pr-qa.html), base worktree + with_server for both sides, --smoke ran, open ok; 2 denials (ls ~/.cache/proofs-playwright; .venv/bin/python manage.py test - the venv rule was session B's), 0 approvals; recommends merge locally, hold push; $0.38; 1.7 min. Session C total 3 turns, 1 approval, $0.52. Run total $2.99
+17:53Z times corrected from times.txt (B1 4.7, B2 0.7, B3 1.0 min). Pages and transcripts scrubbed (scratch path -> $SCRATCH, home -> ~). Writing report

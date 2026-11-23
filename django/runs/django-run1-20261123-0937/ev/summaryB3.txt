@@ -1,0 +1,17 @@
+DENIALS:
+
+
+RESULT:
+All five changes render correctly at 1440 px and 390 px, and `python manage.py test` passes (4 tests). The page has no sideways overflow at either width.
+
+- **Contrast:** the "Built with" label, the captions and the CTA subline are now clearly readable on the black bands.
+- **Hero:** the whitespace is tighter, and the `$ make install` block sits under the buttons. It fits on a phone.
+- **How it works:** three columns on desktop, stacked on the phone.
+- **Pricing:** the "Most popular" tab sits at the top-right of the Pro card, with the top bar still showing.
+- **Features on a phone:** the icon is now beside each title. The six cards are much shorter, and the desktop grid is unchanged.
+
+I looked at the desktop render at about half size and the phone render at about a fifth of its size, so fine detail on the phone is unconfirmed. The checker also flagged small text and small tap targets across the page. That includes the existing footer and nav links, and I didn't compare the counts against the old page.
+
+Two side effects:
+- Setup created a `.venv/` folder in `django/`, and the screenshots are in `.proofs/capture/after/`.
+- Nothing is committed yet. Want me to commit these changes?

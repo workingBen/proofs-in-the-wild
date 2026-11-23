@@ -1,0 +1,6 @@
+[Home page — Design Review]
+1. Built with band and CTA subline: text is too faint — ACCEPT (Use Selected: Variant A, Lighter text, same dark band)
+2. Hero: lots of empty space, nothing to show the product — ACCEPT (Use Selected: Variant A, Tighter, plus install command)
+3. How it works: three steps spread over a tall column — ACCEPT (Use Selected: Variant A, Three columns)
+4. Pricing: the Pro plan is only marked by a 2 px line — ACCEPT (Use Selected: Variant A, Most popular label)
+5. Features on a phone: six tall cards in a single stack — ACCEPT (Use Proposed)
