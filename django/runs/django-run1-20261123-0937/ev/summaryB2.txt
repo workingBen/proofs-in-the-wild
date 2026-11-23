@@ -1,0 +1,15 @@
+DENIALS:
+
+
+RESULT:
+All five accepted changes are now in `templates/landing/home.html`. I haven't been able to render the result, because Django isn't installed here and the venv setup needs an approval I didn't get. I haven't run `python manage.py test` either.
+
+1. **Contrast:** the "Built with" label, the six captions and the CTA subline are now `#a3a3a3` on the black band, about 7:1.
+2. **Hero:** padding is down to `py-20 lg:py-28`, and there's a small black terminal block under the buttons showing `$ make install`.
+3. **How it works:** the three steps sit in three columns from the `md` breakpoint up, each with a thin black rule on top. They stack on phones.
+4. **Pricing:** the Pro card has a "Most popular" tab in the top-right, on top of the existing top bar.
+5. **Features on a phone:** below `sm`, the icon sits beside the title with `p-5` padding. Tablet and desktop layouts are unchanged.
+
+If you start it with `python manage.py runserver 3312`, I can screenshot it at 1440 and 390 px to check the result. Or I can do that myself if you approve the venv and install step.
+
+I haven't committed anything.

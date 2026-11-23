@@ -1,0 +1,17 @@
+DENIALS:
+{"command": "ls .proofs ~/.cache/proofs-playwright"}
+{"command": ".venv/bin/python manage.py test"}
+
+RESULT:
+The QA page for PR #2 is built and open in your browser. It loads cleanly. I recommend merging it locally and holding the push.
+
+The page is at `.proofs/pages/pr-qa.html`. It shows the landing page on `main` and on the PR branch at 390 and 1440 wide, with findings and a decision picker.
+
+- **Contrast fix:** it works. On the black sections, the "Built with" row and the closing line were dim gray on near-black and are now readable, at both widths.
+- **New layouts:** they render correctly. The three steps sit side by side on desktop and the "Most popular" badge doesn't cover any text. On a phone the feature cards are compact and nothing scrolls sideways.
+- **One finding went up:** the new `make install` snippet is 14px, under the 16px text floor. I judged it acceptable and said why on the page.
+- **A border problem that was already on `main`:** at 1440 only the top row of the feature grid has a right-hand border line. The PR didn't cause it but left it in place.
+- **Not run:** `manage.py test` needed an approval you haven't given, so I didn't run it. The PR adds no tests.
+- **Phone view:** I only checked it in headless Chromium at 390 wide, not in iOS Safari.
+
+I didn't touch your checkout, and the temporary `main` worktree is removed. The only other open PR was this one, so nothing was skipped.

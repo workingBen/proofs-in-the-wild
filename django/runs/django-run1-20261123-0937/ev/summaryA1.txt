@@ -1,0 +1,15 @@
+DENIALS:
+
+
+RESULT:
+The working log is open in your browser. It's a local file, not a published page, because I have no publish tool in this session.
+
+- **Page:** `.proofs/pages/session.html`. To reopen it, run `open .proofs/pages/session.html` from the project folder.
+- **Session name:** `django-run1`. You didn't name the session, so I made this up. Tell me if it should be something else.
+- **Project name:** "Django Landing Page". `CLAUDE.md` doesn't give a name, so this is my label too.
+- **Repo:** `workingBen/proofs-in-the-wild`, from `git remote`.
+- **Contents:** one log entry saying the session has started, the tree is clean, and nothing is waiting on you. There are no questions or checks yet.
+- **Checks:** the page build passed its own check. The smoke test also passed: ticking, a note, copy-out and the export all worked. I didn't take desktop or phone screenshots, so I haven't looked at how it renders.
+- **Updates:** I'll add a newest-first entry for each step as the work goes on, and reload the same file each time. Questions will go at the top of the page and in chat.
+
+What would you like me to work on first?

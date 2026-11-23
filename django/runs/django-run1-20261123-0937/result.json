@@ -1,0 +1,16 @@
+{
+ "run_id": "django-run1-20261123-0937",
+ "proofs": "1.5.1",
+ "proofs_commit": "af17771",
+ "pr": "https://github.com/workingBen/proofs-in-the-wild/pull/2",
+ "results": {
+  "working-log": "pass",
+  "design-review": "partial",
+  "commit-pr-pr-qa": "pass"
+ },
+ "turns": 7,
+ "approvals": 2,
+ "hangs": 0,
+ "interventions": 0,
+ "est_cost_usd": 2.99
+}
