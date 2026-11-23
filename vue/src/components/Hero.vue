@@ -10,7 +10,7 @@ import { ArrowRight } from "lucide-vue-next";
 <template>
   <section class="container">
     <div
-      class="grid place-items-center lg:max-w-screen-xl gap-8 mx-auto py-20 md:py-32"
+      class="grid place-items-center lg:max-w-screen-xl gap-8 mx-auto py-10 md:py-16"
     >
       <div class="text-center space-y-8">
         <Badge
@@ -42,7 +42,7 @@ import { ArrowRight } from "lucide-vue-next";
         </p>
 
         <div class="space-y-4 md:space-y-0 md:space-x-4">
-          <Button class="w-5/6 md:w-1/4 font-bold group/arrow">
+          <Button class="w-5/6 md:w-auto md:px-12 h-12 text-base font-bold group/arrow">
             Get Started
             <ArrowRight
               class="size-5 ml-2 group-hover/arrow:translate-x-1 transition-transform"
@@ -51,31 +51,36 @@ import { ArrowRight } from "lucide-vue-next";
 
           <Button
             as-child
-            variant="secondary"
-            class="w-5/6 md:w-1/4 font-bold"
+            variant="outline"
+            class="w-5/6 md:w-auto md:px-12 h-12 text-base font-bold"
           >
             <a
               href="https://github.com/leoMirandaa/shadcn-vue-landing-page.git"
               target="_blank"
-              >Github respository</a
+              >GitHub repository</a
             >
           </Button>
         </div>
       </div>
 
-      <div class="relative group mt-14">
+      <div class="relative group mt-8 md:mt-14 w-full md:w-auto">
         <!-- gradient shadow -->
         <div
-          class="absolute -top-6 right-12 w-[90%] h-12 lg:h-[80%] bg-primary/50 blur-3xl rounded-full img-shadow-animation"
+          class="absolute -top-6 right-12 w-[90%] h-12 lg:h-[80%] bg-primary/40 blur-3xl rounded-full"
         ></div>
 
-        <img
-          class="w-full md:w-[1200px] mx-auto rounded-lg relative rouded-lg leading-none flex items-center border border-t-2 border-t-primary/30 img-border-animation"
-          :src="
-            mode == 'light' ? 'hero-image-light.jpg' : 'hero-image-dark.jpg'
-          "
-          alt="dashboard using shadcn-vue"
-        />
+        <!-- on phones the screenshot is cropped to its top-left so the interface stays legible -->
+        <div
+          class="relative overflow-hidden rounded-lg border border-t-2 border-t-primary/40 h-[210px] md:h-auto"
+        >
+          <img
+            class="block w-[190%] max-w-none md:w-[1200px] md:max-w-full mx-auto"
+            :src="
+              mode == 'light' ? 'hero-image-light.jpg' : 'hero-image-dark.jpg'
+            "
+            alt="dashboard using shadcn-vue"
+          />
+        </div>
 
         <!-- gradient effect img -->
         <div
@@ -85,42 +90,3 @@ import { ArrowRight } from "lucide-vue-next";
     </div>
   </section>
 </template>
-
-<style scoped>
-.img-shadow-animation {
-  animation-name: img-shadow-animation;
-  animation-iteration-count: infinite;
-  animation-duration: 2s;
-  animation-timing-function: linear;
-  animation-direction: alternate;
-}
-
-.img-border-animation {
-  animation-name: img-border-animation;
-  animation-iteration-count: infinite;
-  animation-duration: 2s;
-  animation-timing-function: linear;
-  animation-direction: alternate;
-}
-
-@keyframes img-shadow-animation {
-  from {
-    opacity: 0.5;
-    transform: translateY(30px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0px);
-  }
-}
-@keyframes img-border-animation {
-  from {
-    @apply border-t-primary/10;
-  }
-
-  to {
-    @apply border-t-primary/60;
-  }
-}
-</style>
