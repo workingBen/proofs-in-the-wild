@@ -1,0 +1,104 @@
+#!/usr/bin/env bash
+# Baseline check: the rails/ app installs its gems into a fresh temp copy, starts
+# on port 3314 with no master key, .env or database, and serves / with HTTP 200,
+# at least 60 KB of HTML, the landing page's own content, and its stylesheets.
+#
+# Why no browser: Rails renders the whole page on the server, so the HTML that
+# curl gets is the page (unlike the Vue check, where / is an empty shell). The
+# JavaScript only drives the mobile menu toggle and the navbar shadow on scroll.
+#
+# Needs Ruby (3.2 or newer; tested on 3.4.9) and Bundler on PATH.
+set -u
+
+PORT=3314
+MIN_BYTES=61440
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+SRC="$ROOT/rails"
+
+if [ ! -f "$SRC/Gemfile.lock" ] || [ ! -f "$SRC/bin/rails" ]; then
+  echo "FAIL: $SRC/Gemfile.lock or bin/rails does not exist" >&2
+  exit 1
+fi
+
+if ! command -v bundle >/dev/null 2>&1; then
+  echo "FAIL: bundle is not on PATH (install Ruby 3.2+ and Bundler first)" >&2
+  exit 1
+fi
+
+if curl -s -o /dev/null --max-time 2 "http://localhost:$PORT/"; then
+  echo "FAIL: something is already listening on port $PORT; not touching it" >&2
+  exit 1
+fi
+
+TMP="$(mktemp -d "${TMPDIR:-/tmp}/baseline-rails.XXXXXX")"
+SERVER_PID=""
+
+cleanup() {
+  if [ -n "$SERVER_PID" ]; then
+    # Kill the Rails server and anything it started.
+    pkill -P "$SERVER_PID" 2>/dev/null
+    kill "$SERVER_PID" 2>/dev/null
+    sleep 1
+    pkill -9 -P "$SERVER_PID" 2>/dev/null
+    kill -9 "$SERVER_PID" 2>/dev/null
+  fi
+  rm -rf "$TMP"
+}
+trap cleanup EXIT
+
+# Temp copy, without installed gems, logs, tmp, a database, a master key or any .env file.
+mkdir "$TMP/app"
+(cd "$SRC" && tar --exclude=./vendor/bundle --exclude=./.bundle --exclude=./log \
+  --exclude=./tmp --exclude=./storage --exclude='*.sqlite3' --exclude=master.key \
+  --exclude='.env*' --exclude=./baseline-screens -cf - .) | (cd "$TMP/app" && tar -xf -)
+cd "$TMP/app" || exit 1
+
+# Install exactly what Gemfile.lock pins, into the temp copy only.
+export BUNDLE_APP_CONFIG="$TMP/bundle-config" BUNDLE_PATH="$TMP/app/vendor/bundle" BUNDLE_FROZEN=true
+bundle install --jobs 4 >"$TMP/install.log" 2>&1 || { tail -20 "$TMP/install.log" >&2; echo "FAIL: bundle install" >&2; exit 1; }
+
+env -u RAILS_ENV -u RACK_ENV -u RAILS_MASTER_KEY -u SECRET_KEY_BASE -u DATABASE_URL -u PORT \
+  bin/rails server -p "$PORT" -b 127.0.0.1 >"$TMP/dev.log" 2>&1 &
+SERVER_PID=$!
+
+code=""
+for _ in $(seq 1 90); do
+  code="$(curl -s -o "$TMP/home.html" -w '%{http_code}' --max-time 30 "http://localhost:$PORT/" || true)"
+  [ "$code" = "200" ] && break
+  sleep 1
+done
+
+if [ "$code" != "200" ]; then
+  tail -30 "$TMP/dev.log" >&2
+  echo "FAIL: / never returned 200 within 90 s (last status: ${code:-none})" >&2
+  exit 1
+fi
+
+bytes="$(wc -c <"$TMP/home.html" | tr -d ' ')"
+if [ "$bytes" -lt "$MIN_BYTES" ]; then
+  echo "FAIL: / returned 200 but only $bytes bytes (need $MIN_BYTES)" >&2
+  exit 1
+fi
+
+problems=""
+for needle in 'Rails Tabler Starter' 'id="features"' 'id="pricing"' 'Simple, Transparent Pricing' '<footer'; do
+  grep -qF "$needle" "$TMP/home.html" || problems="$problems missing '$needle';"
+done
+
+# The page is only styled if its stylesheets load: check each one is served.
+sheets="$(grep -oE 'href="/assets/[^"]+\.css"' "$TMP/home.html" | sed -e 's/^href="//' -e 's/"$//')"
+nsheets=0
+for sheet in $sheets; do
+  nsheets=$((nsheets + 1))
+  scode="$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "http://localhost:$PORT$sheet" || true)"
+  [ "$scode" = "200" ] || problems="$problems $sheet returned $scode;"
+done
+echo "$sheets" | grep -q '/assets/tabler-' || problems="$problems no Tabler stylesheet linked;"
+
+if [ -n "$problems" ]; then
+  echo "FAIL: / returned 200 with $bytes bytes, but:$problems" >&2
+  exit 1
+fi
+
+echo "PASS: / returned 200 with $bytes bytes; hero, features, pricing and footer present; $nsheets stylesheets served"
+exit 0
