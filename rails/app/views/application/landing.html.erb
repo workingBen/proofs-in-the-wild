@@ -1,0 +1,476 @@
+<body>
+  <div class="wrapper">
+    <header class="landing-navbar bg-body-tertiary navbar navbar-expand-md d-print-none fixed-top">
+      <div class="container-xl px-4">
+        <h1 class="navbar-brand navbar-brand-autodark d-none-navbar-horizontal pe-0 pe-md-3">
+          <a href="/">
+            <%= inline_svg "logo.svg", width: "110", height: "32", alt: "Portal", class: "navbar-brand-image" %>
+          </a>
+        </h1>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar-menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbar-menu">
+          <ul class="navbar-nav ms-auto mb-2 mb-md-0">
+            <li class="nav-item mx-1">
+              <a class="btn btn-ghost-secondary" href="#features">Features</a>
+            </li>
+            <li class="nav-item mx-1">
+              <a class="btn btn-ghost-secondary" href="#pricing">Pricing</a>
+            </li>
+            <li class="nav-item mx-1">
+              <a class="btn btn-ghost-secondary" href="#">Blog</a>
+            </li>
+            <li class="nav-item mx-1">
+              <%= link_to 'Login', "#", data: { turbo: false }, class: 'btn btn-ghost-secondary' %>
+            </li>
+            <li class="nav-item mx-1">
+              <%= link_to 'Sign Up', "#", data: { turbo: false }, class: 'btn btn-primary' %>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <section class="bg-body-tertiary pt-6 pb-6 overflow-hidden">
+      <div class="container col-xxl-8 px-4 pt-5 text-center">
+        <h1 class="display-4 fw-bold lh-1 mb-3">Rails Tabler Starter</h1>
+        <p class="lead col-lg-8 mx-auto">A production-ready Rails starter kit with Tabler dashboard, Devise auth, Blog engine, and multi-tenancy support.</p>
+        <div class="d-grid gap-2 d-sm-flex justify-content-sm-center mb-3">
+          <%= link_to 'Get Started', "#", data: { turbo: false }, type: 'button', class: 'btn btn-primary btn-lg px-4 me-sm-2' %>
+          <a href="https://github.com/tarunvelli/rails-tabler-starter" target="_blank" rel="noopener" type="button" class="btn btn-outline-primary btn-lg px-4">View on GitHub</a>
+        </div>
+        <div class="text-muted small mb-5">Built on Tabler v1.5.1 · MIT licensed</div>
+        <div class="card shadow-lg overflow-hidden text-start">
+          <%= image_tag(color_mode == "dark" ? "dashboard-dark.png" : "dashboard-light.png", class: "d-block img-fluid",
+            alt: "Rails Tabler Starter dashboard preview", width: "3456", height: "1946", loading: "lazy") %>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-body-tertiary py-6" id="features">
+      <div class="container col-xxl-8 p-4">
+        <div class="col-lg-8 mx-auto text-center">
+            <div class="text-uppercase text-primary fw-bold small mb-2">Features</div>
+            <h2 class="display-6 fw-bold mb-3">Batteries included</h2>
+            <p class="lead text-muted">Authentication, multi-tenancy, blog, and UI components pre-configured. Skip the setup, build your product.</p>
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3 my-4">
+              <div class="col d-flex align-items-center justify-content-center">
+                <span class="avatar avatar-sm bg-green-lt me-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 12l5 5l10 -10" /></svg>
+                </span>
+                Devise authentication
+              </div>
+              <div class="col d-flex align-items-center justify-content-center">
+                <span class="avatar avatar-sm bg-green-lt me-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 12l5 5l10 -10" /></svg>
+                </span>
+                Role-based authorization
+              </div>
+              <div class="col d-flex align-items-center justify-content-center">
+                <span class="avatar avatar-sm bg-green-lt me-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 12l5 5l10 -10" /></svg>
+                </span>
+                Multi-tenancy &amp; spaces
+              </div>
+              <div class="col d-flex align-items-center justify-content-center">
+                <span class="avatar avatar-sm bg-green-lt me-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 12l5 5l10 -10" /></svg>
+                </span>
+                50+ Tabler components
+              </div>
+              <div class="col d-flex align-items-center justify-content-center">
+                <span class="avatar avatar-sm bg-green-lt me-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 12l5 5l10 -10" /></svg>
+                </span>
+                Markdown blog engine
+              </div>
+              <div class="col d-flex align-items-center justify-content-center">
+                <span class="avatar avatar-sm bg-green-lt me-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 12l5 5l10 -10" /></svg>
+                </span>
+                Dark &amp; light mode
+              </div>
+              <div class="col d-flex align-items-center justify-content-center">
+                <span class="avatar avatar-sm bg-green-lt me-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 12l5 5l10 -10" /></svg>
+                </span>
+                Fully responsive
+              </div>
+              <div class="col d-flex align-items-center justify-content-center">
+                <span class="avatar avatar-sm bg-green-lt me-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 12l5 5l10 -10" /></svg>
+                </span>
+                MIT licensed
+              </div>
+            </div>
+            <a href="https://github.com/tarunvelli/rails-tabler-starter" target="_blank" rel="noopener" class="btn btn-outline-primary">
+              View on GitHub
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon ms-1"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 12l14 0" /><path d="M13 18l6 -6" /><path d="M13 6l6 6" /></svg>
+            </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-body-tertiary py-6">
+      <div class="container col-xxl-8 p-4">
+        <div class="row p-4 align-items-center rounded-3 shadow-md">
+          <div class="col-lg-4 offset-lg-1 p-0 overflow-hidden">
+            <%= inline_svg "undraw_team_spirit_re_yl1v.svg", class: "d-block mx-lg-auto img-fluid",
+              alt: "Bootstrap Themes", width: "700", height: "500", loading: "lazy" %>
+          </div>
+          <div class="col-lg-7 p-3 p-lg-5 pt-lg-3">
+            <span class="display-4 fw-bold lh-1">About</span><span class="display-4 fw-light lh-1"> Us</span>
+            <p class="lead">
+              Free and open-source MIT licensed project designed to streamline the development of web applications using the Ruby on Rails framework.
+              This starter kit provides a solid foundation for building modern, responsive, and feature-rich web applications by integrating the popular Tabler UI framework.
+            </p>
+            <div class="d-grid gap-2 d-md-flex justify-content-md-start mb-4 mb-lg-3">
+              <a href="#features" class="btn btn-outline-primary btn-lg px-4 me-md-2 fw-bold">Learn more</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="py-6">
+      <div class="container p-4">
+        <div class="row py-2">
+          <div class="pricing-header p-3 pb-md-4 mx-auto text-center">
+            <h1 class="display-4 fw-normal">Simple, Transparent Pricing</h1>
+            <p class="fs-5 text-muted">Rails Tabler Starter is free and open source. Use it for any project with no hidden costs.
+            </p>
+          </div>
+        </div>
+
+        <div class="row g-4 justify-content-center pb-4">
+          <div class="col-sm-6 col-lg-3">
+            <div class="card card-md h-100">
+              <div class="card-body text-center">
+                <div class="text-uppercase text-muted font-weight-medium">Free</div>
+                <div class="display-5 my-3">$0</div>
+                <ul class="list-unstyled lh-lg d-inline-block text-start">
+                  <li><strong>3</strong> Users</li>
+                  <li>
+                    <!-- Download SVG icon from http://tabler-icons.io/i/check -->
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon me-1 text-success" width="24" height="24"
+                      viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round"
+                      stroke-linejoin="round">
+                      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                      <path d="M5 12l5 5l10 -10" />
+                    </svg>
+                    Full source code
+                  </li>
+                  <li>
+                    <!-- Download SVG icon from http://tabler-icons.io/i/check -->
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon me-1 text-success" width="24" height="24"
+                      viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round"
+                      stroke-linejoin="round">
+                      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                      <path d="M5 12l5 5l10 -10" />
+                    </svg>
+                    MIT License
+                  </li>
+                  <li>
+                    <!-- Download SVG icon from http://tabler-icons.io/i/check -->
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon me-1 text-success" width="24" height="24"
+                      viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round"
+                      stroke-linejoin="round">
+                      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                      <path d="M5 12l5 5l10 -10" />
+                    </svg>
+                    Community support
+                  </li>
+                  <li>
+                    <!-- Download SVG icon from http://tabler-icons.io/i/check -->
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon me-1 text-success" width="24" height="24"
+                      viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round"
+                      stroke-linejoin="round">
+                      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                      <path d="M5 12l5 5l10 -10" />
+                    </svg>
+                    Free updates
+                  </li>
+                </ul>
+                <div class="text-center mt-4">
+                  <%= link_to 'Choose plan', "#", class: 'btn w-100' %>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <div class="card card-md h-100">
+              <div class="ribbon ribbon-top ribbon-bookmark bg-primary">
+                <!-- Download SVG icon from http://tabler-icons.io/i/star -->
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-filled" width="24" height="24"
+                  viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                  <path
+                    d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873z" />
+                </svg>
+              </div>
+              <div class="card-body text-center">
+                <div class="text-uppercase text-muted font-weight-medium">Premium</div>
+                <div class="display-5 my-3">$49</div>
+                <ul class="list-unstyled lh-lg d-inline-block text-start">
+                  <li><strong>10</strong> Users</li>
+                  <li>
+                    <!-- Download SVG icon from http://tabler-icons.io/i/check -->
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon me-1 text-success" width="24" height="24"
+                      viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round"
+                      stroke-linejoin="round">
+                      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                      <path d="M5 12l5 5l10 -10" />
+                    </svg>
+                    Everything in Free
+                  </li>
+                  <li>
+                    <!-- Download SVG icon from http://tabler-icons.io/i/check -->
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon me-1 text-success" width="24" height="24"
+                      viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round"
+                      stroke-linejoin="round">
+                      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                      <path d="M5 12l5 5l10 -10" />
+                    </svg>
+                    Priority support
+                  </li>
+                  <li class="text-muted">
+                    <!-- Download SVG icon from http://tabler-icons.io/i/x -->
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon me-1 text-muted" width="24" height="24"
+                      viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round"
+                      stroke-linejoin="round">
+                      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                      <line x1="18" y1="6" x2="6" y2="18" />
+                      <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                    Custom development
+                  </li>
+                  <li class="text-muted">
+                    <!-- Download SVG icon from http://tabler-icons.io/i/x -->
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon me-1 text-muted" width="24" height="24"
+                      viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round"
+                      stroke-linejoin="round">
+                      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                      <line x1="18" y1="6" x2="6" y2="18" />
+                      <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                    Adipiscing elit
+                  </li>
+                </ul>
+                <div class="text-center mt-4">
+                  <%= link_to 'Choose plan', "#", class: 'btn btn-primary w-100' %>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <div class="card card-md h-100">
+              <div class="card-body text-center">
+                <div class="text-uppercase text-muted font-weight-medium">Enterprise</div>
+                <div class="display-5 my-3">$99</div>
+                <ul class="list-unstyled lh-lg d-inline-block text-start">
+                  <li><strong>Unlimited</strong> Users</li>
+                  <li>
+                    <!-- Download SVG icon from http://tabler-icons.io/i/check -->
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon me-1 text-success" width="24" height="24"
+                      viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round"
+                      stroke-linejoin="round">
+                      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                      <path d="M5 12l5 5l10 -10" />
+                    </svg>
+                    Everything in Premium
+                  </li>
+                  <li>
+                    <!-- Download SVG icon from http://tabler-icons.io/i/check -->
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon me-1 text-success" width="24" height="24"
+                      viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round"
+                      stroke-linejoin="round">
+                      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                      <path d="M5 12l5 5l10 -10" />
+                    </svg>
+                    Custom development
+                  </li>
+                  <li>
+                    <!-- Download SVG icon from http://tabler-icons.io/i/check -->
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon me-1 text-success" width="24" height="24"
+                      viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round"
+                      stroke-linejoin="round">
+                      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                      <path d="M5 12l5 5l10 -10" />
+                    </svg>
+                    Dedicated support
+                  </li>
+                  <li class="text-muted">
+                    <!-- Download SVG icon from http://tabler-icons.io/i/x -->
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon me-1 text-muted" width="24" height="24"
+                      viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round"
+                      stroke-linejoin="round">
+                      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                      <line x1="18" y1="6" x2="6" y2="18" />
+                      <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                    Adipiscing elit
+                  </li>
+                </ul>
+                <div class="text-center mt-4">
+                  <%= link_to 'Choose plan', "#", class: 'btn w-100' %>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <div class="card card-md h-100">
+              <div class="card-body text-center">
+                <div class="text-uppercase text-muted font-weight-medium">Starfleet</div>
+                <div class="display-5 my-3">$999</div>
+                <ul class="list-unstyled lh-lg d-inline-block text-start">
+                  <li><strong>Unlimited</strong> Users</li>
+                  <li>
+                    <!-- Download SVG icon from http://tabler-icons.io/i/check -->
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon me-1 text-success" width="24" height="24"
+                      viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round"
+                      stroke-linejoin="round">
+                      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                      <path d="M5 12l5 5l10 -10" />
+                    </svg>
+                    Everything in Enterprise
+                  </li>
+                  <li>
+                    <!-- Download SVG icon from http://tabler-icons.io/i/check -->
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon me-1 text-success" width="24" height="24"
+                      viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round"
+                      stroke-linejoin="round">
+                      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                      <path d="M5 12l5 5l10 -10" />
+                    </svg>
+                    Intergalactic support
+                  </li>
+                  <li>
+                    <!-- Download SVG icon from http://tabler-icons.io/i/check -->
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon me-1 text-success" width="24" height="24"
+                      viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round"
+                      stroke-linejoin="round">
+                      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                      <path d="M5 12l5 5l10 -10" />
+                    </svg>
+                    Warpdrive debugging
+                  </li>
+                  <li>
+                    <!-- Download SVG icon from http://tabler-icons.io/i/check -->
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon me-1 text-success" width="24" height="24"
+                      viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round"
+                      stroke-linejoin="round">
+                      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                      <path d="M5 12l5 5l10 -10" />
+                    </svg>
+                    Nuclear refueling
+                  </li>
+                </ul>
+                <div class="text-center mt-4">
+                  <%= link_to 'Contact us', "#", class: 'btn btn-primary w-100' %>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-body-tertiary py-6">
+      <div class="container col-xxl-8 p-4">
+        <div class="text-center">
+          <span class="display-4 fw-light lh-1">Get </span><span class="display-4 fw-bold lh-1">Started</span>
+          <div class="col-lg-6 mx-auto">
+            <p class="lead mb-4">Rails starter boilerplate that you can use to build and prototype quickly. Get from idea to implementation in days.</p>
+            <div class="overflow-hidden">
+              <div class="container px-5">
+                <%= inline_svg "undraw_maker_launch_re_rq81.svg", class: "d-block mx-lg-auto img-fluid",
+                  alt: "Bootstrap Themes", width: "350", height: "250", loading: "lazy" %>
+              </div>
+            </div>
+            <div class="d-grid gap-2 d-sm-flex justify-content-sm-center mt-5">
+                <%= link_to 'Sign up!', "#", data: { turbo: false }, type: 'button', class: 'btn btn-lg btn-outline-primary px-4 me-sm-3' %>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer bg-body-tertiary">
+      <div class="container py-5">
+        <div class="row">
+          <div class="col-lg-3 mb-3">
+            <a class="d-inline-flex align-items-center mb-2 link-body-emphasis text-decoration-none navbar-brand-autodark" href="#"
+              aria-label="Bootstrap">
+              <%= inline_svg "logo.svg", width: "110", height: "32", alt: "Portal", class: "d-block me-2 navbar-brand-image" %>
+            </a>
+            <ul class="list-unstyled small text-muted">
+              <li class="mb-2">
+                Copyright &copy; 2022
+                <a href="https://tabler.io/" target="_blank">Tabler</a>.
+                All rights reserved.
+              </li>
+              <li class="mb-2">
+                <a href="https://github.com/tabler/tabler/releases/tag/%40tabler%2Fcore%401.5.1" class="link-secondary" rel="noopener">
+                  v1.5.1
+                </a>
+              </li>
+            </ul>
+          </div>
+          <div class="col-6 col-lg-2 offset-lg-1 mb-3">
+            <h5>Product</h5>
+            <ul class="list-unstyled">
+              <li class="mb-2"><a class="text-muted" href="#">Why choose us?</a></li>
+              <li class="mb-2"><a class="text-muted" href="#">Pricing</a></li>
+              <li class="mb-2"><a class="text-muted" href="#">Features</a></li>
+              <li class="mb-2"><a class="text-muted" href="#">Releases</a></li>
+              <li class="mb-2"><a class="text-muted" href="#">Roadmap</a></li>
+            </ul>
+          </div>
+          <div class="col-6 col-lg-2 mb-3">
+            <h5>Docs</h5>
+            <ul class="list-unstyled">
+              <li class="mb-2"><a class="text-muted" href="#">Getting started</a></li>
+              <li class="mb-2"><a class="text-muted" href="#">User guides</a></li>
+              <li class="mb-2"><a class="text-muted" href="#">Admin guide</a></li>
+              <li class="mb-2"><a class="text-muted" href="#">Developers</a></li>
+            </ul>
+          </div>
+          <div class="col-6 col-lg-2 mb-3">
+            <h5>Resources</h5>
+            <ul class="list-unstyled">
+              <li class="mb-2"><a class="text-muted" href="#">Blog</a></li>
+              <li class="mb-2"><a class="text-muted" href="#">Newsletter</a></li>
+              <li class="mb-2"><a class="text-muted" href="#">Status</a></li>
+              <li class="mb-2"><a class="text-muted" href="#">Contact Sales</a></li>
+            </ul>
+          </div>
+          <div class="col-6 col-lg-2 mb-3">
+            <h5>Company</h5>
+            <ul class="list-unstyled">
+              <li class="mb-2"><a class="text-muted" href="#">About</a></li>
+              <li class="mb-2"><a class="text-muted" href="#">Jobs</a></li>
+              <li class="mb-2"><a class="text-muted" href="#">Leadership</a></li>
+              <li class="mb-2"><a class="text-muted" href="#">Board of Directors</a></li>
+              <li class="mb-2"><a class="text-muted" href="#">Team</a></li>
+              <li class="mb-2"><a class="text-muted" href="#">Press</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <script>
+    const navbar = document.querySelector('.landing-navbar');
+    window.onscroll = () => {
+      if (window.scrollY > navbar.offsetHeight) {
+          navbar.classList.add('scrolled');
+      } else {
+          navbar.classList.remove('scrolled');
+      }
+    };
+  </script>
+</body>

@@ -25,3 +25,12 @@ django/staticfiles/
 
 # vue
 vue/dist/
+
+# rails
+rails/.bundle/
+rails/vendor/bundle/
+rails/log/
+rails/tmp/
+rails/storage/
+rails/db/*.sqlite3
+rails/config/master.key
