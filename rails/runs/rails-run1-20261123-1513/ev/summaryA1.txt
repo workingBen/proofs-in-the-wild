@@ -1,0 +1,15 @@
+DENIALS:
+
+
+RESULT:
+The working log is built and open in your browser. It's a local file at `.proofs/pages/session.html` in the project folder. Artifact publishing isn't available here, so it isn't a shareable link.
+
+- **What's on it:** one log entry (L1, "Working log started") and an "About this page" section. Nothing is waiting on you yet.
+- **Checks:** the build check and the click-through smoke check both passed. I didn't take desktop or phone screenshots.
+- **Replying:** tick entries as you read them, then press **Copy my replies** and paste the text into chat.
+- **Updates:** reload the file after each update. The version marker in the status bar (currently v1) shows whether the reload landed.
+- **Names I chose:** the project name "Rails landing page" and the session name `rails-run1-20261123-1513` are my own picks. `CLAUDE.md` doesn't name the project, so I described it from its first line.
+- **Repo:** the repo is `workingBen/proofs-in-the-wild`, from `git remote`.
+- **Code:** I haven't changed any code.
+
+What should I work on next? I'll log it on the page as I go.
