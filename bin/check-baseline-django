@@ -1,0 +1,68 @@
+#!/usr/bin/env bash
+# Baseline check: the django/ app installs into a fresh venv, starts on port
+# 3312 with no .env, and serves / with HTTP 200 and at least 15 KB of HTML.
+set -u
+
+PORT=3312
+MIN_BYTES=15360
+PYTHON="${PYTHON:-python3}"
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+SRC="$ROOT/django"
+
+if [ ! -f "$SRC/requirements.txt" ] || [ ! -f "$SRC/manage.py" ]; then
+  echo "FAIL: $SRC/requirements.txt or manage.py does not exist" >&2
+  exit 1
+fi
+
+if curl -s -o /dev/null --max-time 2 "http://localhost:$PORT/"; then
+  echo "FAIL: something is already listening on port $PORT; not touching it" >&2
+  exit 1
+fi
+
+TMP="$(mktemp -d "${TMPDIR:-/tmp}/baseline-django.XXXXXX")"
+SERVER_PID=""
+
+cleanup() {
+  if [ -n "$SERVER_PID" ]; then
+    # Kill runserver and its autoreloader child.
+    pkill -P "$SERVER_PID" 2>/dev/null
+    kill "$SERVER_PID" 2>/dev/null
+    sleep 1
+    pkill -9 -P "$SERVER_PID" 2>/dev/null
+    kill -9 "$SERVER_PID" 2>/dev/null
+  fi
+  rm -rf "$TMP"
+}
+trap cleanup EXIT
+
+# Temp copy, without the venv, caches, a database or any .env file.
+mkdir "$TMP/app"
+(cd "$SRC" && tar --exclude=.venv --exclude=venv --exclude=__pycache__ \
+  --exclude=db.sqlite3 --exclude=staticfiles --exclude='.env*' \
+  --exclude=baseline-screens -cf - .) | (cd "$TMP/app" && tar -xf -)
+cd "$TMP/app" || exit 1
+
+"$PYTHON" -m venv .venv >"$TMP/venv.log" 2>&1 || { tail -20 "$TMP/venv.log" >&2; echo "FAIL: python -m venv" >&2; exit 1; }
+.venv/bin/pip install --disable-pip-version-check -q -r requirements.txt >"$TMP/install.log" 2>&1 || { tail -20 "$TMP/install.log" >&2; echo "FAIL: pip install" >&2; exit 1; }
+
+env -u DJANGO_SETTINGS_MODULE -u DEBUG -u SECRET_KEY \
+  .venv/bin/python manage.py runserver "$PORT" >"$TMP/dev.log" 2>&1 &
+SERVER_PID=$!
+
+for _ in $(seq 1 60); do
+  code="$(curl -s -o "$TMP/home.html" -w '%{http_code}' --max-time 30 "http://localhost:$PORT/" || true)"
+  if [ "$code" = "200" ]; then
+    bytes="$(wc -c <"$TMP/home.html" | tr -d ' ')"
+    if [ "$bytes" -ge "$MIN_BYTES" ]; then
+      echo "PASS: / returned 200 with $bytes bytes"
+      exit 0
+    fi
+    echo "FAIL: / returned 200 but only $bytes bytes (need $MIN_BYTES)" >&2
+    exit 1
+  fi
+  sleep 1
+done
+
+tail -30 "$TMP/dev.log" >&2
+echo "FAIL: / never returned 200 within 60 s (last status: ${code:-none})" >&2
+exit 1
