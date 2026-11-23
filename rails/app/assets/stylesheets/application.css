@@ -7,6 +7,19 @@
     box-shadow: 5px -1px 12px -5px grey;
 }
 
+/* Pricing heading: display-6 on phones, display-4 size from md up. */
+@media (min-width: 768px) {
+    .pricing-title.display-6 {
+        font-size: calc(1.475rem + 2.7vw);
+    }
+}
+
+@media (min-width: 1200px) {
+    .pricing-title.display-6 {
+        font-size: 3.5rem;
+    }
+}
+
 .turbo-progress-bar {
     height: 3px;
     background-color: var(--tblr-primary);
