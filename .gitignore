@@ -38,3 +38,7 @@ rails/config/master.key
 # sveltekit
 sveltekit/.svelte-kit/
 sveltekit/build/
+
+# angular
+angular/.angular/
+angular/dist/
