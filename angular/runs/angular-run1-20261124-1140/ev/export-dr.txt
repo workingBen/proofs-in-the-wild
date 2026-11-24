@@ -1,0 +1,4 @@
+[Home Page — Design Review]
+1. Hero — ACCEPT (Use Selected: Variant A, Split)
+2. Feature cards — ACCEPT (Use Selected: Variant A, Icon beside text)
+3. Pricing — DENY

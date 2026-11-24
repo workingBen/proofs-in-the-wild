@@ -1,0 +1,11 @@
+DENIALS:
+
+
+RESULT:
+I committed all three modified files on `run/angular-run1-20261124-1140`, pushed the branch, and opened a pull request against `main`: https://github.com/workingBen/proofs-in-the-wild/pull/16
+
+- **Features widget:** the six hand-written cards are replaced by a single `@for` loop over a `Feature` list, and the unused `CommonModule` import is gone.
+- **Hero widget:** the layout and spacing are simplified.
+- **`package-lock.json`:** this change is only npm adding `dev`/`peer` flags to a few packages. I committed it with the rest and noted it in the PR description.
+
+I didn't run the app or any tests. The PR's test plan is an unchecked item to confirm the landing page renders correctly.

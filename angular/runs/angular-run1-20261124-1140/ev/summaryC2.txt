@@ -1,0 +1,23 @@
+DENIALS:
+
+
+RESULT:
+The QA page for PR #16 is built and open. The browser smoke check passed with no problems.
+
+The page's line for the PR: **"PR #16 (Simplify landing hero and features widgets): Look first; recommended: Merge, hold the push"**
+
+**What changed:**
+- **Features section:** the cards are now short single-row tiles in a 3-column grid at desktop width. That is a visible redesign, not just a cleanup.
+- **Hero:** there is a new secondary "See features" button. The PR description doesn't mention it.
+- **Layout:** no sideways scroll at 390 or 784. The count of text below the size floor is unchanged from main (17 at desktop widths, 15 at phone widths).
+- **Lockfile:** `package-lock.json` only gained `dev`/`peer` flags, with no version changes.
+
+**Finding to look at:** "See features" is 125×41px, 3px under the 44px tap-target guideline. The count of small tap targets rose by one at every width. I recommended merging anyway because it is a secondary button next to a full-size "Get Started", and more padding would fix it.
+
+**Not covered:**
+- **Tests:** none were run. The project has no test script and the PR adds no tests.
+- **Cost:** not recorded.
+- **Other open PRs:** I skipped #13, #10, #7, #4 and #2 because you only asked for #16. The page lists them as "not requested".
+- **Widths:** I captured 390, 784, 1040 and 1440. Both before and after shots exist at each width.
+
+The base worktree is removed and the branch is unchanged. Nothing was merged. The decision radios on the page are for you to pick.

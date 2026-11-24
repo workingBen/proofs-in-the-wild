@@ -1,0 +1,27 @@
+DENIALS:
+
+
+RESULT:
+The review page is open in your browser. It's also saved at `.proofs/pages/home-design-review.html` if you need to reopen it. I haven't changed anything in the app.
+
+I checked the live home page at 1280 and 390 px. There's no sideways scroll on a phone. The problems are small text (17 items below 16 px at 1280, 15 at 390), weak hierarchy, and a pricing row with no focal point. The page's built-in checks passed. It's a plain saved file, so nothing was published.
+
+The page has three items, each with the current page next to two options:
+
+1. **Hero (recommended)**
+   - **Problem:** Everything sits in a left-aligned column, and the screenshot is small, pushed right and clipped by the curved edge.
+   - **Option A, split:** Text on the left, screenshot on the right, plus a second button. It's the recommended one.
+   - **Option B, centered:** Headline centered with a large screenshot below. It keeps the page's current order, but the page gets taller.
+2. **Feature cards (recommended)**
+   - **Problem:** The text is tiny and low contrast. The first two card titles use a different tag and size from the other seven. The last card also has a stray `lg-4` class that does nothing.
+   - **Option A, icon beside text:** Gray-bordered cards with consistent 18 px titles and 16 px body text. It's the recommended one.
+   - **Option B, open grid:** No card borders, with larger centered icons.
+3. **Pricing (recommended)**
+   - **Problem:** The three plans look identical, and the buttons use hard-coded blue (`bg-blue-500`) instead of the emerald theme color.
+   - **Option A, highlighted plan:** Startup gets an emerald border, a "Most popular" badge and a filled button. It's the recommended one.
+   - **Option B, dark featured card:** Same idea with a dark middle card. It would need its own dark-mode treatment.
+
+- **Not shown:** The mockups show six of the nine feature cards. They also drop the pricing illustrations so the structure is easier to compare. If you want the illustrations kept, say so in a comment.
+- **Not reviewed:** I left out the "Powerful Everywhere" section, the testimonial and the footer. I can add them in a second round if you want.
+
+Pick an option or deny each item, then use "Copy My Decisions" and paste the result back here. I'll build only what you approved.

@@ -1,0 +1,16 @@
+DENIALS:
+
+
+RESULT:
+The button reads clearly now. I won't commit unless you ask.
+
+I built the two options you accepted and left Pricing alone (denied). The work is uncommitted in `src/app/pages/landing/components/`.
+
+- **Hero (Variant A, split):** Text and buttons sit on the left, with the screenshot on the right from the `lg` breakpoint (1040 px) up. Below that it stacks. There's a new outlined "See features" button that jumps to the features section. I made its text and border dark emerald after the first render showed it too pale on the gradient. The change is in `herowidget.ts`.
+- **Feature cards (Variant A, icon beside text):** The nine cards now come from one list instead of nine copy-pasted blocks. Every title is 18 px bold and the body text is 16 px. The cards have a plain gray border and size to their content instead of a fixed 160 px. They sit three across at `lg`, two across at `md` and one across on a phone. This also removes the stray `lg-4` class. The change is in `featureswidget.ts`.
+
+I captured the real page at 390, 784, 1040, 1280 and 1440 px. There was no sideways scroll or mid-word breaks at any of those widths. The re-capture after the button fix covered only 390 and 1280. I opened the 1280 and 390 shots and they look right. The dev server compiled both components, but I didn't run `npm run build`.
+
+The below-16 px text count (17 at 1280, 15 at 390) didn't drop. It's about the same as before, so the cards didn't change it. I didn't open `measures.json`, so I don't know which elements it counts. Pricing, the "Powerful Everywhere" section and the footer are untouched, and I haven't checked whether they account for it.
+
+Do you want me to commit these, or take another pass at Pricing?

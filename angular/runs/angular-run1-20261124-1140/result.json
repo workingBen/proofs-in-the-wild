@@ -1,0 +1,17 @@
+{
+ "run_id": "angular-run1-20261124-1140",
+ "proofs": "1.6.4",
+ "proofs_commit": "ae5ed64",
+ "pr": "https://github.com/workingBen/proofs-in-the-wild/pull/16",
+ "results": {
+  "working-log": "pass",
+  "design-review": "pass (one build, one review capture, no rebuild loops; est. $1.16 vs SvelteKit $3.08)",
+  "commit-pr-pr-qa": "pass (first pr_qa_page.py build crashed with a traceback on string human_findings; the session read the script and fixed its meta.json)"
+ },
+ "turns": 5,
+ "approvals": 0,
+ "hangs": 0,
+ "interventions": 0,
+ "minutes": 12.0,
+ "est_cost_usd": 1.81
+}
