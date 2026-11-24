@@ -1,0 +1,136 @@
+#!/usr/bin/env bash
+# Baseline check: the angular/ app installs, starts on port 3316 with no .env,
+# serves / with HTTP 200, and actually renders the landing page in a browser.
+#
+# Why a browser: the Angular dev server serves an empty <app-root> shell and the
+# whole page is drawn client-side, and PrimeNG injects its theme (the CSS
+# variables behind every color on the page) at runtime. A 200 proves nothing
+# about that, so this also loads the page in headless Chromium through
+# Playwright and checks that the hero, the nine feature cards, the testimonial,
+# "Powerful Everywhere", the three pricing plans and the footer rendered, with
+# the PrimeNG theme applied and no uncaught page errors.
+#
+# NG_BUILD_SASS_EMBEDDED=0 (set by the npm scripts): Angular's default Sass
+# compiler is a native binary that needs macOS 14 or later; this makes it use
+# the pure-JavaScript Sass compiler instead, which works everywhere.
+#
+# Playwright: set PLAYWRIGHT_DIR to a playwright package directory, or install
+# it where the Proofs skills keep it:
+#   npm install --prefix ~/.cache/proofs-playwright playwright
+#   ~/.cache/proofs-playwright/node_modules/.bin/playwright install chromium
+set -u
+
+PORT=3316
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+SRC="$ROOT/angular"
+PLAYWRIGHT_DIR="${PLAYWRIGHT_DIR:-$HOME/.cache/proofs-playwright/node_modules/playwright}"
+
+if [ ! -f "$SRC/package.json" ]; then
+  echo "FAIL: $SRC/package.json does not exist" >&2
+  exit 1
+fi
+
+if [ ! -f "$PLAYWRIGHT_DIR/package.json" ]; then
+  echo "FAIL: Playwright not found at $PLAYWRIGHT_DIR (set PLAYWRIGHT_DIR; see the comment at the top of this script)" >&2
+  exit 1
+fi
+
+if curl -s -o /dev/null --max-time 2 "http://localhost:$PORT/"; then
+  echo "FAIL: something is already listening on port $PORT; not touching it" >&2
+  exit 1
+fi
+
+TMP="$(mktemp -d "${TMPDIR:-/tmp}/baseline-angular.XXXXXX")"
+SERVER_PID=""
+
+cleanup() {
+  if [ -n "$SERVER_PID" ]; then
+    # Kill the npm process and everything it started (npm runs ng serve as a child).
+    pkill -P "$SERVER_PID" 2>/dev/null
+    kill "$SERVER_PID" 2>/dev/null
+    sleep 1
+    pkill -9 -P "$SERVER_PID" 2>/dev/null
+    kill -9 "$SERVER_PID" 2>/dev/null
+  fi
+  rm -rf "$TMP"
+}
+trap cleanup EXIT
+
+# Temp copy, without build output, caches, dependencies or any .env file.
+mkdir "$TMP/app"
+(cd "$SRC" && tar --exclude=node_modules --exclude=.angular --exclude=dist --exclude='.env*' \
+  --exclude=baseline-screens -cf - .) | (cd "$TMP/app" && tar -xf -)
+cd "$TMP/app" || exit 1
+
+if [ -f package-lock.json ]; then
+  npm ci --no-audit --no-fund >"$TMP/install.log" 2>&1 || { tail -20 "$TMP/install.log" >&2; echo "FAIL: npm ci" >&2; exit 1; }
+else
+  npm install --no-audit --no-fund >"$TMP/install.log" 2>&1 || { tail -20 "$TMP/install.log" >&2; echo "FAIL: npm install" >&2; exit 1; }
+fi
+
+# NG_CLI_ANALYTICS=false: never stop to ask about usage analytics.
+env -u NODE_ENV NG_CLI_ANALYTICS=false npm start -- --port "$PORT" --host localhost --no-open >"$TMP/dev.log" 2>&1 &
+SERVER_PID=$!
+
+code=""
+for _ in $(seq 1 120); do
+  code="$(curl -s -o "$TMP/home.html" -w '%{http_code}' --max-time 30 "http://localhost:$PORT/" || true)"
+  [ "$code" = "200" ] && break
+  sleep 1
+done
+
+if [ "$code" != "200" ]; then
+  tail -30 "$TMP/dev.log" >&2
+  echo "FAIL: / never returned 200 within 120 s (last status: ${code:-none})" >&2
+  exit 1
+fi
+bytes="$(wc -c <"$TMP/home.html" | tr -d ' ')"
+
+if ! grep -q '<app-root' "$TMP/home.html"; then
+  echo "FAIL: / returned 200 but the HTML has no <app-root> for Angular to render into" >&2
+  exit 1
+fi
+
+cat >"$TMP/render.cjs" <<'JS'
+const { chromium } = require(process.env.PLAYWRIGHT_DIR);
+(async () => {
+  const browser = await chromium.launch({ args: ["--disable-features=MacAppCodeSignClone"] });
+  try {
+    const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+    const errors = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    await page.goto(process.env.URL, { waitUntil: "networkidle", timeout: 60000 });
+    await page.locator("#hero").waitFor({ timeout: 30000 });
+    const body = (await page.locator("body").innerText()).replace(/\s+/g, " ");
+    const cards = await page.locator("#features h5, #features .text-xl.font-semibold").count();
+    const plans = await page.locator("#pricing .text-3xl").count();
+    const button = await page.locator("#hero button").first().evaluate((el) => getComputedStyle(el).backgroundColor);
+    const problems = [];
+    for (const text of ["eget magna fermentum", "Marvelous Features", "Joséphine Miller", "Powerful Everywhere", "Matchless Pricing", "Terms of Service"]) {
+      if (!body.includes(text)) problems.push(`no "${text}" on the page`);
+    }
+    if (cards < 9) problems.push(`only ${cards} feature cards (expected 9)`);
+    if (plans < 3) problems.push(`only ${plans} pricing plans (expected 3)`);
+    // The Aura preset's primary is emerald-500, #10b981; without the runtime theme the button has no fill.
+    if (button !== "rgb(16, 185, 129)") problems.push(`"Get Started" background is ${button}, so the PrimeNG theme did not load`);
+    if (errors.length) problems.push(`page errors: ${errors.join(" | ")}`);
+    if (problems.length) {
+      console.error(problems.join("\n"));
+      process.exit(1);
+    }
+    console.log(`rendered hero, ${cards} feature cards, testimonial, "Powerful Everywhere", ${plans} pricing plans, footer; theme primary ${button}`);
+  } finally {
+    await browser.close();
+  }
+})().catch((e) => { console.error(e.message); process.exit(1); });
+JS
+
+if ! render="$(PLAYWRIGHT_DIR="$PLAYWRIGHT_DIR" URL="http://localhost:$PORT/" node "$TMP/render.cjs" 2>&1)"; then
+  echo "$render" >&2
+  tail -30 "$TMP/dev.log" >&2
+  echo "FAIL: / returned 200 ($bytes bytes of HTML) but the app did not render" >&2
+  exit 1
+fi
+
+echo "PASS: / returned 200 ($bytes bytes of HTML); in Chromium: $render"
+exit 0

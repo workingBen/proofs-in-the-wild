@@ -1,0 +1,46 @@
+{
+    "name": "sakai-ng",
+    "version": "21.0.0",
+    "scripts": {
+        "ng": "ng",
+        "start": "NG_BUILD_SASS_EMBEDDED=0 ng serve",
+        "build": "NG_BUILD_SASS_EMBEDDED=0 ng build",
+        "watch": "NG_BUILD_SASS_EMBEDDED=0 ng build --watch --configuration development"
+    },
+    "private": true,
+    "dependencies": {
+        "@angular/cdk": "^22",
+        "@angular/common": "^22",
+        "@angular/compiler": "^22",
+        "@angular/core": "^22",
+        "@angular/forms": "^22",
+        "@angular/platform-browser": "^22",
+        "@angular/router": "^22",
+        "@fontsource/lato": "^5",
+        "@primeuix/themes": "^2.0.0",
+        "@tailwindcss/postcss": "^4.1.11",
+        "primeicons": "^7.0.0",
+        "primeng": "~21.1.10",
+        "rxjs": "~7.8.0",
+        "tailwindcss-primeui": "^0.6.1",
+        "tslib": "^2.8.1"
+    },
+    "devDependencies": {
+        "@angular/build": "^22",
+        "@angular/cli": "^22",
+        "@angular/compiler-cli": "^22",
+        "postcss": "^8.5.6",
+        "tailwindcss": "^4.1.11",
+        "typescript": "~6.0.0"
+    },
+    "overrides": {
+        "primeng": {
+            "@angular/cdk": "$@angular/cdk",
+            "@angular/common": "$@angular/common",
+            "@angular/core": "$@angular/core",
+            "@angular/forms": "$@angular/forms",
+            "@angular/router": "$@angular/router",
+            "@angular/platform-browser": "$@angular/platform-browser"
+        }
+    }
+}
