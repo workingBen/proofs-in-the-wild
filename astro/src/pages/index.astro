@@ -38,7 +38,7 @@ const metadata = {
     image={{ src: '~/assets/images/hero-image.png', alt: 'AstroWind Hero Image' }}
   >
     <Fragment slot="title">
-      Free template for <span class="hidden xl:inline">creating websites with</span>
+      Free template for
       <span class="text-accent dark:text-white"> Astro v7</span> + Tailwind CSS
     </Fragment>
 
@@ -61,12 +61,13 @@ const metadata = {
       {
         value: '#1',
         label: 'most starred Astro theme',
+        shortLabel: 'most starred',
         icon: 'tabler:star-filled',
         color: 'text-amber-400',
         href: 'https://example.com/astrowind',
       },
-      { value: '100', label: 'Lighthouse score', icon: 'tabler:gauge', color: 'text-emerald-500' },
-      { value: 'MIT', label: 'licensed, free to use', icon: 'tabler:license', color: 'text-sky-500' },
+      { value: '100', label: 'Lighthouse score', shortLabel: 'Lighthouse', icon: 'tabler:gauge', color: 'text-emerald-500' },
+      { value: 'MIT', label: 'licensed, free to use', shortLabel: 'licensed', icon: 'tabler:license', color: 'text-sky-500' },
     ]}
   />
 

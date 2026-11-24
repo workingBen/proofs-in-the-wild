@@ -3,7 +3,6 @@ import { Icon } from 'astro-icon/components';
 import Button from '~/components/ui/Button.astro';
 import Headline from '~/components/ui/Headline.astro';
 import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
-import { getColumnsClass } from '~/utils/utils';
 import type { Features as Props } from '~/types';
 
 const {
@@ -11,7 +10,6 @@ const {
   subtitle = await Astro.slots.render('subtitle'),
   tagline = await Astro.slots.render('tagline'),
   items = [],
-  columns = 3,
   defaultIcon,
 
   id,
@@ -20,10 +18,9 @@ const {
   bg = await Astro.slots.render('bg'),
 } = Astro.props;
 
-const columnsClass = getColumnsClass(columns);
-
-const cardClass =
-  'relative flex flex-col rounded-lg shadow-[0_4px_30px_rgba(0,0,0,0.1)] dark:shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur border border-[#ffffff29] bg-white dark:bg-slate-900 p-6 intersect-once intersect-quarter intersect-no-queue motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade';
+// A compact two-column list: a small icon, a title and a 16px description per row.
+const rowClass =
+  'relative flex gap-4 py-4 border-b border-gray-200 dark:border-slate-700 intersect-once intersect-quarter intersect-no-queue motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade';
 ---
 
 <WidgetWrapper id={id} isDark={isDark} containerClass={`max-w-7xl mx-auto ${classes?.container ?? ''}`} bg={bg}>
@@ -31,28 +28,23 @@ const cardClass =
 
   {
     items.length > 0 && (
-      <div class:list={['grid gap-4 md:gap-6 gap-x-12', columnsClass]}>
+      <div class="grid md:grid-cols-2 gap-x-12">
         {items.map(({ title: itemTitle, description, icon, callToAction, href }) => {
-          // Items with `href` render as a link: the whole card is clickable.
-          const Card = href ? 'a' : 'div';
+          // Items with `href` render as a link: the whole row is clickable.
+          const Row = href ? 'a' : 'div';
           return (
-            <Card
-              href={href}
-              class:list={[
-                cardClass,
-                href &&
-                  'transition hover:-translate-y-0.5 hover:shadow-[0_8px_30px_rgba(0,0,0,0.15)] hover:border-primary/40',
-              ]}
-            >
-              {(icon || defaultIcon) && <Icon name={icon || defaultIcon} class="mb-6 w-12 h-12 text-primary" />}
-              <h3 class="text-xl font-bold">{itemTitle}</h3>
-              {description && <p class="text-muted mt-2" set:html={description} />}
-              {callToAction && !href && (
-                <div class="mt-2">
-                  <Button {...callToAction} />
-                </div>
-              )}
-            </Card>
+            <Row href={href} class:list={[rowClass, href && 'transition hover:bg-gray-50 dark:hover:bg-slate-800/60']}>
+              {(icon || defaultIcon) && <Icon name={icon || defaultIcon} class="mt-1 w-8 h-8 shrink-0 text-primary" />}
+              <div>
+                <h3 class="text-lg font-bold">{itemTitle}</h3>
+                {description && <p class="text-base text-muted mt-1" set:html={description} />}
+                {callToAction && !href && (
+                  <div class="mt-2">
+                    <Button {...callToAction} />
+                  </div>
+                )}
+              </div>
+            </Row>
           );
         })}
       </div>

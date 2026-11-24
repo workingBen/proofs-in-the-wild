@@ -31,17 +31,14 @@ const badges = layout === 'badges';
       'list-none',
       badges
         ? 'flex flex-wrap justify-center gap-3'
-        : [
-            'grid gap-x-4 gap-y-5 md:flex md:flex-wrap md:items-stretch md:justify-center md:gap-y-4 md:divide-x md:divide-gray-200 dark:md:divide-slate-700',
-            items.length % 2 ? 'mx-auto w-fit grid-cols-1 justify-items-start md:w-auto' : 'grid-cols-2',
-          ],
+        : 'flex max-w-4xl mx-auto rounded-xl border border-gray-200 divide-x divide-gray-200 dark:border-slate-700 dark:divide-slate-700',
     ]}
   >
     {
-      items.map(({ label, value, icon, image, href, rating, color }) => {
+      items.map(({ label, shortLabel, value, icon, image, href, rating, color }) => {
         const Item = href ? 'a' : 'div';
         return (
-          <li class:list={badges ? '' : 'flex justify-center md:px-8 lg:px-12'}>
+          <li class:list={badges ? '' : 'flex-1 min-w-0'}>
             <Item
               href={href}
               target={href ? '_blank' : undefined}
@@ -50,7 +47,7 @@ const badges = layout === 'badges';
                 'flex items-center',
                 badges
                   ? 'gap-2 rounded-full border border-gray-200 bg-white px-4 py-2 text-sm shadow-sm dark:border-slate-700 dark:bg-slate-900'
-                  : 'gap-3',
+                  : 'h-full flex-col justify-center gap-1 px-2 py-3 text-center sm:flex-row sm:gap-3 sm:px-6 sm:py-4 sm:text-left',
                 href ? 'group' : '',
               ]}
             >
@@ -59,7 +56,7 @@ const badges = layout === 'badges';
                   <Fragment set:html={image} />
                 ) : (
                   <Image
-                    class="h-8 w-8 object-contain"
+                    class:list={['h-8 w-8 object-contain', badges ? '' : 'hidden sm:block']}
                     width={32}
                     height={32}
                     layout="fixed"
@@ -71,15 +68,15 @@ const badges = layout === 'badges';
                 icon && (
                   <Icon
                     name={icon}
-                    class:list={['shrink-0', color || 'text-primary', badges ? 'h-5 w-5' : 'h-8 w-8']}
+                    class:list={['shrink-0', color || 'text-primary', badges ? 'h-5 w-5' : 'hidden h-8 w-8 sm:block']}
                   />
                 )
               )}
-              <span class:list={badges ? 'flex items-baseline gap-1.5' : 'text-left'}>
+              <span class:list={badges ? 'flex items-baseline gap-1.5' : 'sm:text-left'}>
                 <span
                   class:list={[
                     'font-bold leading-tight text-heading group-hover:text-primary',
-                    badges ? 'text-sm' : 'block text-lg',
+                    badges ? 'text-sm' : 'block text-xl sm:text-2xl',
                   ]}
                 >
                   {value}
@@ -91,7 +88,17 @@ const badges = layout === 'badges';
                     ))}
                   </span>
                 )}
-                {label && <span class:list={['text-sm text-muted', badges ? '' : 'block']}>{label}</span>}
+                {!badges && shortLabel && <span class="block text-base text-muted sm:hidden">{shortLabel}</span>}
+                {label && (
+                  <span
+                    class:list={[
+                      'text-muted',
+                      badges ? 'text-sm' : ['text-base', shortLabel ? 'hidden sm:block' : 'block'],
+                    ]}
+                  >
+                    {label}
+                  </span>
+                )}
               </span>
             </Item>
           </li>

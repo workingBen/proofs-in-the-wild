@@ -443,6 +443,8 @@ export interface SocialProofItem {
   /** The headline figure: "4.9/5", "12,000+", "#1". */
   value: string;
   label?: string;
+  /** A one- or two-word label shown instead of `label` on phones (strip layout). */
+  shortLabel?: string;
   icon?: string;
   image?: string | Image;
   href?: string;

@@ -29,7 +29,11 @@ const {
   {
     text &&
       (href ? (
-        <a href={href} class="text-slate-300 hover:underline dark:text-slate-400 font-medium" set:html={text} />
+        <a
+          href={href}
+          class="text-slate-300 hover:underline dark:text-slate-400 font-medium inline-block py-3 -my-2 text-base"
+          set:html={text}
+        />
       ) : (
         <span class="text-slate-300 dark:text-slate-400 font-medium" set:html={text} />
       ))
