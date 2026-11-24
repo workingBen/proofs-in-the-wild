@@ -42,3 +42,7 @@ sveltekit/build/
 # angular
 angular/.angular/
 angular/dist/
+
+# astro
+astro/.astro/
+astro/dist/
