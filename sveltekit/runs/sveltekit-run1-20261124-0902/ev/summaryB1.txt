@@ -1,0 +1,32 @@
+DENIALS:
+{"command": "sed --version >/dev/null 2>&1; grep -n \"520px\\|521px\\|\\.mk \\.hero-s h3\\|\\.mk \\.act-a h3\\|\\.mk \\.act-a \\.lead\\|\\.mk \\.act-b h3\" .proofs/design-review/theme.css"}
+{"command": "grep -o '[^}]\\{0,80\\}grid-template-columns[^}]*}' .proofs/pages/home-design-review.html"}
+
+RESULT:
+I've built a design review page for the home page and opened it in your browser. Nothing in the app has been changed. It's saved at `.proofs/pages/home-design-review.html`, since this session can't publish a hosted page.
+
+Each of the three items shows the live page as it's served today, then options coded from your theme colors and shown at desktop and phone widths. Mockup icons are plain placeholders.
+
+**What I measured on the live page**
+- The phone page is about 7,900 px tall, mostly 18 feature cards stacked one per row.
+- At 1280 px, 38 text runs are below the size floor and 54 tap targets are small. At 390 px it's 44 and 49.
+- Nothing scrolls sideways.
+- 8 of the card buttons link to `/#`, so "Try It" goes nowhere today.
+
+**The three items**
+
+| # | Section | Options |
+|---|---|---|
+| 1 | Hero | **A** (recommended): keep the centered layout, turn the tech list into chips, make the main button bigger, and make "Read the Docs" a text link. **B**: text on the left and a product screenshot on the right. |
+| 2 | Feature cards | **A** (recommended): compact cards with the icon beside the text, 15 px descriptions, and the whole card clickable. **B**: features grouped under headings (Accounts & billing, Content & reach, Platform, Developer) with no cards. B needs you to approve the grouping. |
+| 3 | "See it in Action" | **A** (recommended): a wide screenshot beside left-aligned text. **B**: a full-width dark purple band with a big centered screenshot, which would be the only dark block on the page. |
+
+Hero option B repeats the screenshot from item 3, so it only makes sense with item 3 B or a different image.
+
+**To continue:** pick an option per item (or Keep Original) on the page, click "Copy My Decisions", and paste the result here. I'll build only what you approve, then check it in the real app.
+
+**Checks:** the page's own check passed with no broken images and no words breaking mid-word. I also captured it at 1280 and 390 to look at the mockups.
+
+**Other things to know**
+- Capture quirk: the capture tool added an extra `/` to the address, so my first "before" showed the 404 page. I fixed the path and recaptured.
+- Project install: I ran `npm install` in the project, so `node_modules` is now present.

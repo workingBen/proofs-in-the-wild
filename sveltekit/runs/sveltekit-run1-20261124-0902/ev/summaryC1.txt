@@ -1,0 +1,12 @@
+DENIALS:
+
+
+RESULT:
+I committed the marketing page redesign on `run/sveltekit-run1-20261124-0902`, pushed it, and opened a pull request against `main`: https://github.com/workingBen/proofs-in-the-wild/pull/13
+
+The commit covers the one modified file, `src/routes/(marketing)/+page.svelte`:
+- **Tech stack:** it now shows as pill-style links.
+- **Hero buttons:** the GitHub button is larger, and "Read the Docs" is a text link.
+- **Feature cards:** they sit in a responsive 1/2/3-column grid, and cards with a link are clickable as a whole.
+
+I didn't run the app or any tests, so the page hasn't been checked in a browser.

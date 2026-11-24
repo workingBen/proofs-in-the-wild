@@ -1,0 +1,19 @@
+DENIALS:
+
+
+RESULT:
+The QA page for PR #13 is built and open in your browser at `.proofs/pages/pr-qa.html`. The smoke check passed (no console errors, images loaded, radios and copy button work). I recommend merging and holding the push, but I haven't recorded your decision.
+
+**What I captured:** `main` against the PR branch, at 390, 784, 1040 and 1440 wide. I left out 1280 and 1552. Only the home page changed, so that's the only page covered.
+
+**What I found:**
+- **No overflow:** the layout reflows at every width. The tech pills wrap to two rows on narrow screens, the hero buttons stay on one row at 390, and the feature cards go 1, 2 then 3 columns.
+- **Fewer small targets overall:** on desktop they fell from 54 to 21, and on phone from 49 to 16. Text below the size floor fell from 38 to 36 on desktop and from 44 to 35 on phone.
+- **Docs link is smaller to tap:** "Read the Docs" went from a 40px button to a 24px text link, which is weaker on a phone.
+- **14px "Try It →" labels:** these are below the text floor, but each linked card is now one large tap target, so I judged them acceptable. That reasoning is on the page.
+- **Tests:** the PR adds none, and I didn't run any.
+- **Other open PRs:** #10, #7, #4 and #2 were not requested, and the page lists them as skipped.
+
+**My own mistake:** my first capture photographed the "Not Found" error page, because the path was joined to the base URL as `//`. I caught it from the screenshots and the server log, then redid both captures with the fixed path. Everything above comes from the second run. I did not test the 404 page itself.
+
+Pick your decision on the page and paste the copied block back here.

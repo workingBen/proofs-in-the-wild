@@ -1,0 +1,6 @@
+width 1440 scrollWidth/innerWidth [ 1440, 1440 ]
+width 390 scrollWidth/innerWidth [ 390, 390 ]
+[Home page — Design Review]
+1. Hero: headline, tech stack and buttons — ACCEPT (Use Selected: Variant A, Centered, bigger action)
+2. Feature cards: 18 equal cards — ACCEPT (Use Selected: Variant A, Compact cards, whole card is the link)
+3. "See it in Action" section — DENY
