@@ -1,0 +1,34 @@
+DENIALS:
+
+
+RESULT:
+Hero A and feature cards A are built in `src/routes/(marketing)/+page.svelte`. "See it in Action" is untouched, since you denied it. Nothing is committed.
+
+**Hero**
+- The tech list is now six chips that keep their links, driven by a new `techStack` array.
+- "★ us on Github" is a large button.
+- "Read the Docs" is a text link with an arrow.
+
+**Feature cards**
+- The 18 cards are now a grid: 3 columns on desktop, 2 at tablet width, 1 on phones.
+- Each card has the icon beside the text, 15 px descriptions, and "Docs →" or "Try It →" next to the name.
+- Cards with a link are one whole link, and cards without one (Responsive, Extensible, Scalable) are plain boxes.
+- The existing icons and link targets are unchanged.
+
+**Checks**
+- `npm run check` reports 0 errors and 0 warnings.
+- I captured the real page at 390, 784, 1040, 1280 and 1440 px. There are no mid-word breaks or sideways scrolling at any width, and I looked at the 1280 and 390 screenshots.
+
+| | Before | After |
+|---|---|---|
+| Page height at 1280 | 3623 px | 2680 px |
+| Small tap targets at 1280 | 54 | 21 |
+| Small tap targets at 390 | 49 | 16 |
+| Text below the size floor at 1280 | 38 | 36 |
+| Text below the size floor at 390 | 44 | 35 |
+
+I didn't capture the phone page height, so I can't confirm how much shorter it is. The text-size counts barely moved because I kept the small accent labels and 15 px descriptions from the mockups. If you want those at 16 px, say so.
+
+**Still open**
+- 8 cards still link to `/#`, so "Try It →" goes nowhere. Those need real destinations.
+- The review page and captures are in `.proofs/`, and I haven't checked whether that folder is git-ignored. I'll check before committing if you'd like me to commit.

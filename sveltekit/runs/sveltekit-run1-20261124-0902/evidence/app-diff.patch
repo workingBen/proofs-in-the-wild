@@ -1,0 +1,160 @@
+diff --git a/sveltekit/src/routes/(marketing)/+page.svelte b/sveltekit/src/routes/(marketing)/+page.svelte
+index 38a4988..b0063a2 100644
+--- a/sveltekit/src/routes/(marketing)/+page.svelte
++++ b/sveltekit/src/routes/(marketing)/+page.svelte
+@@ -15,6 +15,15 @@
+     JSON.stringify(ldJson) + "<"
+   }/script>`
+ 
++  const techStack = [
++    { name: "SvelteKit", href: "https://kit.svelte.dev" },
++    { name: "Supabase", href: "https://supabase.com" },
++    { name: "Stripe", href: "https://stripe.com" },
++    { name: "Tailwind", href: "https://tailwindcss.com" },
++    { name: "DaisyUI", href: "https://daisyui.com" },
++    { name: "Postgres", href: "https://www.postgresql.org" },
++  ]
++
+   const features = [
+     {
+       name: "Free to host",
+@@ -257,42 +266,33 @@
+         >
+         <span> SaaS template</span>
+       </div>
+-      <div class="mt-6 md:mt-10 text-sm md:text-lg">
+-        Built with <a
+-          href="https://kit.svelte.dev"
+-          class="link font-bold"
+-          target="_blank">SvelteKit</a
+-        >,
+-        <a href="https://supabase.com" class="link font-bold" target="_blank"
+-          >Supabase</a
+-        >,
+-        <a href="https://stripe.com" class="link font-bold" target="_blank"
+-          >Stripe</a
+-        >,
+-        <a href="https://tailwindcss.com" class="link font-bold" target="_blank"
+-          >Tailwind</a
+-        >,
+-        <a href="https://daisyui.com" class="link font-bold" target="_blank"
+-          >DaisyUI</a
+-        >, and
+-        <a
+-          href="https://www.postgresql.org"
+-          class="link font-bold"
+-          target="_blank">Postgres</a
+-        >
+-      </div>
++      <ul
++        class="mt-6 md:mt-8 flex flex-row flex-wrap gap-2 justify-center"
++        aria-label="Built with"
++      >
++        {#each techStack as tech}
++          <li>
++            <a
++              href={tech.href}
++              target="_blank"
++              class="inline-flex items-center h-9 px-4 rounded-full bg-base-200 font-semibold text-base hover:bg-secondary"
++              >{tech.name}</a
++            >
++          </li>
++        {/each}
++      </ul>
+       <div
+-        class="mt-6 md:mt-4 flex flex-row flex-wrap gap-4 place-content-center"
++        class="mt-8 flex flex-row flex-wrap gap-x-6 gap-y-4 place-content-center items-center"
+       >
+-        <a href="https://github.com/CriticalMoments/CMSaasStarter">
+-          <button class="btn btn-primary px-6">★ us on Github</button>
+-        </a>
++        <a
++          href="https://github.com/CriticalMoments/CMSaasStarter"
++          class="btn btn-primary btn-lg px-8">★ us on Github</a
++        >
+         <a
+           href="https://github.com/CriticalMoments/CMSaasStarter/tree/main#saas-starter"
++          class="link font-bold text-base decoration-secondary decoration-[3px] underline-offset-[6px]"
++          >Read the Docs →</a
+         >
+-          <button class="btn btn-outline btn-primary px-6">Read the Docs</button
+-          >
+-        </a>
+       </div>
+     </div>
+   </div>
+@@ -316,44 +316,43 @@
+     </div>
+ 
+     <div
+-      class="flex gap-6 mt-12 max-w-[1064px] mx-auto place-content-center flex-wrap"
++      class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-12 max-w-[1064px] mx-auto"
+     >
+       {#each features as feature}
+-        <div class="card bg-white w-[270px] min-h-[300px] flex-none shadow-xl">
+-          <div class="card-body items-center text-center p-[24px] pt-[32px]">
+-            <div>
+-              <svg
+-                width="50px"
+-                height="50px"
+-                class="mb-2 mt-1"
+-                viewBox="0 0 24 24"
+-                fill="none"
+-                xmlns="http://www.w3.org/2000/svg"
+-              >
+-                <!-- eslint-disable-next-line svelte/no-at-html-tags -->
+-                {@html feature.svgContent}
+-              </svg>
+-            </div>
+-            <h2 class="card-title">
++        <svelte:element
++          this={feature.link ? "a" : "div"}
++          href={feature.link}
++          target={feature.link && feature.newPage ? "_blank" : undefined}
++          class="flex gap-4 items-start bg-white rounded-box p-4 shadow-md {feature.link
++            ? 'hover:shadow-lg'
++            : ''}"
++        >
++          <svg
++            width="40px"
++            height="40px"
++            class="flex-none mt-0.5"
++            viewBox="0 0 24 24"
++            fill="none"
++            xmlns="http://www.w3.org/2000/svg"
++            aria-hidden="true"
++          >
++            <!-- eslint-disable-next-line svelte/no-at-html-tags -->
++            {@html feature.svgContent}
++          </svg>
++          <div>
++            <h2 class="font-bold text-lg flex flex-wrap gap-x-2 items-baseline">
+               {feature.name}
++              {#if feature.link}
++                <span class="text-sm font-semibold text-accent"
++                  >{feature.linkText ? feature.linkText : "Try It"} →</span
++                >
++              {/if}
+             </h2>
+-            <p class="text-sm">
++            <p class="text-[15px] mt-1">
+               {feature.description}
+             </p>
+-            {#if feature.link}
+-              <a
+-                href={feature.link}
+-                class="pb-4"
+-                target={feature.newPage ? "_blank" : ""}
+-              >
+-                <button
+-                  class="btn btn-xs btn-outline rounded-full btn-primary min-w-[100px]"
+-                  >{feature.linkText ? feature.linkText : "Try It"}</button
+-                >
+-              </a>
+-            {/if}
+           </div>
+-        </div>
++        </svelte:element>
+       {/each}
+     </div>
+   </div>

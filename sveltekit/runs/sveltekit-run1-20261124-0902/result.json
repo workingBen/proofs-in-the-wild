@@ -1,0 +1,17 @@
+{
+ "run_id": "sveltekit-run1-20261124-0902",
+ "proofs": "1.6.3",
+ "proofs_commit": "89f6d03",
+ "pr": "https://github.com/workingBen/proofs-in-the-wild/pull/13",
+ "results": {
+  "working-log": "pass",
+  "design-review": "pass (first 'before' was the 404 page from a '//' URL join; the session caught and fixed it; est. $3.08, 84% over Rails)",
+  "commit-pr-pr-qa": "pass (both sides first captured as the 404 page and scored 'clean'; the session caught it and redid them)"
+ },
+ "turns": 5,
+ "approvals": 0,
+ "hangs": 0,
+ "interventions": 0,
+ "minutes": 15.0,
+ "est_cost_usd": 3.89
+}

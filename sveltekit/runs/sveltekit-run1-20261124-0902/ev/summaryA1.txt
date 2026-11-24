@@ -1,0 +1,13 @@
+DENIALS:
+
+
+RESULT:
+The working log is built and open in your browser, but it's a local file rather than a published link. Publishing needs the Artifact tool, which is disabled in this session, so I used the `file` fallback. The page's own checks and the smoke test (ticking, notes, copy, reload) all passed.
+
+- **File:** `sveltekit/.proofs/pages/session.html`. I kept the spec at `.proofs/session.json`, and I update the page by rebuilding from that file.
+- **Reopen:** `open .proofs/pages/session.html` from the `sveltekit/` folder. The page won't update itself, so reload it after I tell you it changed. The version marker (`v1`, then `v2`, and so on) shows whether the reload landed.
+- **Session name:** I called it `sveltekit-run1`, because the session has no name of its own. Tell me if you'd like another and I'll rename it.
+- **Project name:** `SvelteKit landing page`. The project's `CLAUDE.md` doesn't name the project, so I took this from its description.
+- **Contents:** one log entry saying the session started. Nothing is waiting on you, and no code has changed since I haven't been given a task yet.
+
+Once there's work to report, I'll add a log entry per step. Anything that needs your answer will go at the top of the page and in chat.
