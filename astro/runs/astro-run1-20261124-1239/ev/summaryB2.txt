@@ -1,0 +1,13 @@
+DENIALS:
+
+
+RESULT:
+I applied Variant B (centered, tighter, image in a card) to the hero. I left the phone hero as it was, since you denied item 2. Nothing is committed.
+
+- **Verification:** `npm run build` passes. I captured the real page at 390, 784, 1040, 1280 and 1440 wide. There's no sideways scroll or broken words, and the small-text and small-tap-target counts match the "before" numbers. The 390 view looks identical to before. I opened the 390, 784 and 1280 captures, but not 1040 or 1440. I didn't re-open the 1280 capture after the last edit, which stops "Astro v7" splitting across two lines in the headline. At 784 the hero now fits with the image above the fold.
+- **`Hero.astro`:** it has a new optional `compact` prop, documented in `src/types.d.ts`. From the `md` breakpoint (784px) up, it uses a 48px headline instead of 60px and tighter spacing. It crops the image to 260px tall inside a rounded gradient card that follows light and dark mode. Other pages that use Hero are unaffected, because the prop is off by default.
+- **`index.astro`:** the home page turns on `compact`. From the `sm` breakpoint (640px) up, the subtitle is now "A free, production-ready template for Startups, SaaS, portfolios and blogs." Below 640px the original copy is unchanged.
+- **Dark mode:** I didn't capture it, so the gradient card there is unchecked.
+- **`package-lock.json`:** `npm install` ran, but git status doesn't show it as changed.
+
+Do you want me to commit this?

@@ -1,0 +1,9 @@
+DENIALS:
+
+
+RESULT:
+I committed the three changed files, pushed `run/astro-run1-20261124-1239`, and opened a pull request: https://github.com/workingBen/proofs-in-the-wild/pull/19
+
+The change adds an optional `compact` prop to the `Hero` widget. From `md` width up it gives a smaller headline, tighter spacing, and the image cropped inside a gradient card so it shows above the fold. Phones are unchanged. The home page now uses it, with a shorter desktop subtitle, and "Astro v7" no longer wraps mid-phrase.
+
+I didn't build the site or view it in a browser. The PR's test plan asks for a visual check at desktop and mobile widths and a look at the other `Hero` usages.

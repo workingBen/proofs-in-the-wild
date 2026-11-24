@@ -1,0 +1,24 @@
+DENIALS:
+{"command": "curl -s -o /dev/null -w \"%{http_code}\\n\" http://localhost:3411/"}
+{"command": "npx --prefix .proofs/base/astro astro dev --help"}
+{"command": "npm run dev --prefix .proofs/base/astro -- stop"}
+
+RESULT:
+PR #19's QA page is built and open. The page check passed, and I covered only this PR (the other six open PRs are listed as skipped).
+
+The page's line for the PR, word for word: **PR #19 (Hero: add compact variant for the home page): Look first; recommended: Merge, hold the push**
+
+- **Phone (390):** looks the same before and after, so "phones are unchanged" holds.
+- **Desktop (1440):** the buttons move up about 80px and the stats row is now above the fold, where before the image ran off the screen.
+- **Build:** `npm run build` passes. The project has no tests and the PR added none.
+- **Image crop:** the image is cut to 260px tall and loses the lower half of the figure. I left that as a design call for you.
+- **Stats row at 784:** the third stat ("MIT") wraps alone onto a second row.
+- **Description:** it doesn't mention the subtitle copy that was removed ("customizable", "Tailwind CSS v4", and the list of site types).
+- **Not checked:** dark mode, and whether other pages that use `Hero` are unchanged. Both are in the PR's own test plan.
+
+Two things need your attention:
+
+1. **Stray dev server:** Astro 7 starts its dev server in the background when it detects an agent, and my first attempt did that on port 3411. I couldn't stop it because `astro dev stop` needed approval. The server is probably still running, and it left files in `.proofs/base`, which is git-ignored. Run `npm run dev --prefix .proofs/base/astro -- stop` from the `astro` folder, then delete `.proofs/base`.
+2. **Capture command:** later runs need `--ignore-lock` on the dev command to keep the server in the foreground. I used port 3412 for the real captures.
+
+The page is at `.proofs/pages/pr-qa.html`.

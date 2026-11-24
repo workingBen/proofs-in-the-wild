@@ -1,0 +1,22 @@
+DENIALS:
+
+
+RESULT:
+I built a review page with options for the home page hero and opened it in your browser. I haven't changed anything in the app. The page is at `.proofs/pages/home-design-review.html`.
+
+I limited this round to the hero. The sections below it didn't show up in the screenshot, probably because they only appear as you scroll, so I couldn't judge them. Say if you want them reviewed another way.
+
+On the live page, at 1280 wide the hero image starts around y=570 of an 800px screen, so most of it is below the fold. At 390 wide the image starts about 1,260px down, so a phone visitor never sees it on the first screen. The capture also counted 40 text runs under 16px at 1280 and 37 at 390. It also found 11 small tap targets at 1280 and 7 at 390, but I didn't put those on the page. There's no sideways scroll on the live page.
+
+**1. Hero on desktop (three options)**
+- **A, split hero:** text on the left, image on the right. It's the biggest change.
+- **B, centered but tighter (recommended):** a smaller headline, a one-line subtitle, and the image cropped inside a soft gradient card. It keeps the current look.
+- **C, proof chips:** the "#1 starred", "Lighthouse 100" and "MIT" points move up under the buttons. This repeats the proof strip further down the page.
+
+**2. Hero on a phone (two options)**
+- **A:** shorter copy, buttons still stacked.
+- **B (recommended):** shorter copy, and "Learn more" becomes a text link under the main button. This saves about 70px.
+
+The mockups use the site's blue and purple but show a fallback font instead of Inter, so type will look slightly different. The page's self-check passes, and the mockups render cleanly at 1280. After my last wording edit I rebuilt the page but didn't re-run the checks.
+
+To choose, pick per item on the page, click "Copy My Decisions", and paste the result here. I'll apply only what you approve.
