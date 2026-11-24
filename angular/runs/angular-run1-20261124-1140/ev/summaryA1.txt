@@ -1,0 +1,14 @@
+DENIALS:
+
+
+RESULT:
+The working log is built and open in your browser. It's a local file, because I can't publish artifacts from this session.
+
+- **Page:** `.proofs/pages/session.html`, in the `angular` project folder. To reopen it, run `open .proofs/pages/session.html`.
+- **Title:** "angular-run1 · Angular landing page session". Neither the session nor the project has a stated name, so I made both up. The repo is `workingBen/proofs-in-the-wild`, from the git remote.
+- **Contents:** one entry, "Session log started". Nothing is waiting on you and there are no checks for you yet.
+- **Checks:** the build check passed, and the smoke test found no problems. I didn't take desktop or phone screenshots.
+- **Updates:** the page is a snapshot, so I'll rebuild it as I work. Reload to see changes. The version marker, currently v1, goes up each time.
+- **Replying:** use **Copy my replies** on the page and paste the text into chat.
+
+No task has been given yet, so tell me what to work on and each step will go in the log.
