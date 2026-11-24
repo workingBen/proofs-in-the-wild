@@ -1,0 +1,4 @@
+[Home page — Design Review]
+1. Hero: image size and the proof strip — ACCEPT (Use Selected: Variant A, Split hero)
+2. Features: six plain text blocks — ACCEPT (Use Selected: Variant A, Cards with icon chips)
+3. Stats repeat the proof strip; CTA is detached — DENY

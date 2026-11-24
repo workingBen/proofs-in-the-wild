@@ -1,0 +1,16 @@
+DENIALS:
+{"command": "python3 - <<'EOF'\np='src/components/widgets/Hero.astro'\ns=open(p).read()\ndef rep(a,b):\n    global s\n    assert s.count(a)==1,a\n    s=s.replace(a,b)\nrep(\"\"\"  id,\n  bg = await Astro.slots.render('bg'),\n} = Astro.props;\n\"\"\",\"\"\"  layout = 'center',\n  proof = [],\n\n  id,
+{"command": "grep -rn \"widgets/Features.astro\\|<Features$\\|<Features \" src | head; grep -n \"getColumnsClass\" -A22 src/utils/utils.ts | head -40"}
+
+RESULT:
+I've built items 1 and 2 and committed them (`74d1a07`). I left item 3 (stats and call to action) alone, as you denied it.
+
+- **Hero (1A, split):**
+  - Text and buttons now sit on the left and the illustration on the right from tablet width up. On a phone they stack, text first.
+  - The "#1 / 100 / MIT" numbers now sit under the buttons. The separate proof strip below the hero is gone from the page, because the hero carries it now. That strip had icons and a link on "#1", which the new row doesn't have. I left the `SocialProof` widget file in place in case you want it back.
+  - The change is a new optional `layout="split"` and `proof` setting on `Hero`. The default is still the centered layout.
+- **Features (2A, cards):** Six bordered cards with icon chips in three columns, down to two columns on tablet and one on a phone. The card text is 16 px instead of the mockup's 14 px, because 14 px added small-text warnings to the capture.
+
+`npm run build` passes. I captured the real page at 390, 784, 1040, 1280 and 1440 px. There's no sideways scroll and nothing blank. The small-text count is back to the original 40 at desktop widths and 37 at 784 and 390. The page is about 450 px shorter at 1280. I only looked closely at the downscaled 1280 full-page shot, so I haven't checked the hero at 784 or 1040 by eye.
+
+The capture still flags problems that were already there before my change: the Steps heading is offset at 1280 and 1440, there's a mid-word break at 390, and some tap targets are small. I didn't touch those.

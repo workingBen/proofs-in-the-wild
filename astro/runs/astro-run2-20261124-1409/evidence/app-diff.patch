@@ -1,0 +1,252 @@
+diff --git a/astro/src/components/widgets/Features.astro b/astro/src/components/widgets/Features.astro
+index b7bd028..6c4b412 100644
+--- a/astro/src/components/widgets/Features.astro
++++ b/astro/src/components/widgets/Features.astro
+@@ -11,7 +11,7 @@ const {
+   subtitle = await Astro.slots.render('subtitle'),
+   tagline = await Astro.slots.render('tagline'),
+   items = [],
+-  columns = 2,
++  columns = 3,
+   defaultIcon,
+ 
+   id,
+@@ -28,21 +28,18 @@ const columnsClass = getColumnsClass(columns);
+ 
+   {
+     items.length > 0 && (
+-      <div class:list={['grid mx-auto gap-8 md:gap-y-12', columnsClass]}>
++      <div class:list={['grid mx-auto gap-5 md:gap-6', columnsClass]}>
+         {items.map(({ title: itemTitle, description, icon, callToAction }) => (
+           <div class="intersect-once motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade">
+-            <div class="flex flex-row max-w-md">
++            <div class="h-full rounded-xl border border-gray-200 bg-white p-5 shadow-xs dark:border-slate-700 dark:bg-slate-900/60 md:p-6">
+               {(icon || defaultIcon) && (
+-                <div class="flex justify-center">
+-                  <Icon
+-                    name={icon || defaultIcon}
+-                    class="w-7 h-7 mr-2 rtl:mr-0 rtl:ml-2 text-white bg-primary rounded-full md:w-12 md:h-12 md:p-3 p-2 mr-4 rtl:ml-4 rtl:mr-0"
+-                  />
++                <div class="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-blue-50 text-primary dark:bg-primary/20 dark:text-blue-200">
++                  <Icon name={icon || defaultIcon} class="h-5 w-5" />
+                 </div>
+               )}
+-              <div class="mt-0.5">
+-                {itemTitle && <h3 class="text-xl md:text-[1.3rem] font-bold">{itemTitle}</h3>}
+-                {description && <p class:list={[{ 'mt-3': itemTitle }, 'text-muted']} set:html={description} />}
++              <div>
++                {itemTitle && <h3 class="text-lg font-bold leading-snug">{itemTitle}</h3>}
++                {description && <p class:list={[{ 'mt-2': itemTitle }, 'text-muted']} set:html={description} />}
+                 {callToAction && (
+                   <div class:list={[{ 'mt-3': itemTitle || description }]}>
+                     <Button variant="link" {...callToAction} />
+diff --git a/astro/src/components/widgets/Hero.astro b/astro/src/components/widgets/Hero.astro
+index 66e2b98..37316f1 100644
+--- a/astro/src/components/widgets/Hero.astro
++++ b/astro/src/components/widgets/Hero.astro
+@@ -14,14 +14,24 @@ const {
+   actions = await Astro.slots.render('actions'),
+   image = await Astro.slots.render('image'),
+ 
++  layout = 'center',
++  proof = [],
++
+   id,
+   bg = await Astro.slots.render('bg'),
+ } = Astro.props;
+ 
++// `layout: 'split'` puts the text on the left and the picture on the right from md up
++// (stacked, text first, on a phone). The default is the centered layout.
++const split = layout === 'split';
++
+ // `image.aspect: 'auto'` shows the picture whole (transparent illustrations);
+ // the default crops it to the hero frame.
+ const { aspect: imageAspect, ...imageProps } = typeof image === 'object' && image ? image : { src: '', alt: '' };
+ const imageWhole = imageAspect === 'auto';
++
++const fade =
++  'intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade';
+ ---
+ 
+ <section class="relative md:-mt-[76px] not-prose" {...id ? { id } : {}}>
+@@ -32,8 +42,15 @@ const imageWhole = imageAspect === 'auto';
+   </div>
+   <div class="relative max-w-7xl mx-auto px-4 sm:px-6">
+     <div class="pt-0 md:pt-[76px] pointer-events-none"></div>
+-    <div class="py-12 md:py-20">
+-      <div class="text-center pb-10 md:pb-16 max-w-5xl mx-auto">
++    <div
++      class:list={[
++        'py-12 md:py-20',
++        split && 'md:grid md:grid-cols-[1.1fr_0.9fr] md:items-center md:gap-10 lg:gap-14',
++      ]}
++    >
++      <div
++        class:list={[split ? 'pb-10 md:pb-0 text-center md:text-left' : 'text-center pb-10 md:pb-16 max-w-5xl mx-auto']}
++      >
+         {
+           badge && (
+             <span class="inline-block mb-4 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-primary dark:bg-primary/25 dark:text-blue-200 intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade">
+@@ -44,7 +61,7 @@ const imageWhole = imageAspect === 'auto';
+         {
+           tagline && (
+             <p
+-              class="text-base text-secondary dark:text-blue-200 font-bold tracking-wide uppercase intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade"
++              class:list={['text-base text-secondary dark:text-blue-200 font-bold tracking-wide uppercase', fade]}
+               set:html={tagline}
+             />
+           )
+@@ -52,23 +69,30 @@ const imageWhole = imageAspect === 'auto';
+         {
+           title && (
+             <h1
+-              class="text-5xl md:text-6xl font-bold leading-tighter tracking-tighter mb-4 font-heading text-heading intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade"
++              class:list={[
++                'text-5xl font-bold leading-tighter tracking-tighter mb-4 font-heading text-heading',
++                split ? 'lg:text-6xl' : 'md:text-6xl',
++                fade,
++              ]}
+               set:html={title}
+             />
+           )
+         }
+-        <div class="max-w-3xl mx-auto">
++        <div class:list={[split ? 'max-w-xl mx-auto md:mx-0' : 'max-w-3xl mx-auto']}>
+           {
+             subtitle && (
+-              <p
+-                class="text-xl text-muted mb-6 dark:text-slate-300 intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade"
+-                set:html={subtitle}
+-              />
++              <p class:list={['text-xl text-muted mb-6 dark:text-slate-300', fade]} set:html={subtitle} />
+             )
+           }
+           {
+             actions && (
+-              <div class="max-w-xs sm:max-w-md m-auto flex flex-nowrap flex-col sm:flex-row sm:justify-center gap-4 intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade">
++              <div
++                class:list={[
++                  'max-w-xs sm:max-w-md flex flex-nowrap flex-col sm:flex-row gap-4',
++                  split ? 'mx-auto md:mx-0 sm:justify-center md:justify-start' : 'm-auto sm:justify-center',
++                  fade,
++                ]}
++              >
+                 {Array.isArray(actions) ? (
+                   actions.map((action) => (
+                     <div class="flex w-full sm:w-auto">
+@@ -83,20 +107,42 @@ const imageWhole = imageAspect === 'auto';
+           }
+         </div>
+         {content && <Fragment set:html={content} />}
++        {
++          proof.length > 0 && (
++            <ul
++              class:list={[
++                'list-none m-0 p-0 mt-8 pt-6 flex flex-wrap gap-x-8 gap-y-4 border-t border-gray-200 dark:border-slate-700',
++                split ? 'justify-center md:justify-start' : 'justify-center',
++                fade,
++              ]}
++            >
++              {proof.map(({ value, label }) => (
++                <li class="text-left">
++                  <span class="block text-xl font-bold leading-tight text-heading">{value}</span>
++                  <span class="block text-sm text-muted">{label}</span>
++                </li>
++              ))}
++            </ul>
++          )
++        }
+       </div>
+       <div
+         class="intersect-once intersect-no-queue intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade"
+       >
+         {
+           image && (
+-            <div class="relative m-auto max-w-5xl">
++            <div class:list={['relative m-auto', split ? 'max-w-md md:max-w-none' : 'max-w-5xl']}>
+               {typeof image === 'string' ? (
+                 <Fragment set:html={image} />
+               ) : (
+                 <Image
+                   class:list={[
+                     'mx-auto',
+-                    imageWhole ? 'w-auto max-h-[32rem] object-contain md:max-h-[44rem]' : 'rounded-md w-full',
++                    imageWhole
++                      ? split
++                        ? 'w-auto max-h-[22rem] object-contain md:max-h-[28rem]'
++                        : 'w-auto max-h-[32rem] object-contain md:max-h-[44rem]'
++                      : 'rounded-md w-full',
+                   ]}
+                   widths={[400, 768, 1024, 2040]}
+                   sizes="(max-width: 767px) 400px, (max-width: 1023px) 768px, (max-width: 2039px) 1024px, 2040px"
+diff --git a/astro/src/pages/index.astro b/astro/src/pages/index.astro
+index 41770f7..296fa3a 100644
+--- a/astro/src/pages/index.astro
++++ b/astro/src/pages/index.astro
+@@ -12,7 +12,6 @@ import Content from '~/components/widgets/Content.astro';
+ import FAQs from '~/components/widgets/FAQs.astro';
+ import Stats from '~/components/widgets/Stats.astro';
+ import CallToAction from '~/components/widgets/CallToAction.astro';
+-import SocialProof from '~/components/widgets/SocialProof.astro';
+ 
+ const metadata = {
+   title: 'AstroWind — Free template for creating websites with Astro + Tailwind CSS',
+@@ -35,7 +34,13 @@ const metadata = {
+       },
+       { text: 'Learn more', href: '#features' },
+     ]}
+-    image={{ src: '~/assets/images/hero-image.png', alt: 'AstroWind Hero Image' }}
++    layout="split"
++    proof={[
++      { value: '#1', label: 'most starred Astro theme' },
++      { value: '100', label: 'Lighthouse score' },
++      { value: 'MIT', label: 'licensed, free to use' },
++    ]}
++    image={{ src: '~/assets/images/hero-image.png', alt: 'AstroWind Hero Image', aspect: 'auto' }}
+   >
+     <Fragment slot="title">
+       Free template for <span class="hidden xl:inline">creating websites with</span>
+@@ -52,24 +57,6 @@ const metadata = {
+     </Fragment>
+   </Hero>
+ 
+-  <!-- SocialProof Widget ************ -->
+-
+-  <SocialProof
+-    id="proof"
+-    classes={{ container: '!pb-14 md:!pb-20' }}
+-    items={[
+-      {
+-        value: '#1',
+-        label: 'most starred Astro theme',
+-        icon: 'tabler:star-filled',
+-        color: 'text-amber-400',
+-        href: 'https://example.com/astrowind',
+-      },
+-      { value: '100', label: 'Lighthouse score', icon: 'tabler:gauge', color: 'text-emerald-500' },
+-      { value: 'MIT', label: 'licensed, free to use', icon: 'tabler:license', color: 'text-sky-500' },
+-    ]}
+-  />
+-
+   <!-- QuickStart Widget ************* -->
+ 
+   <QuickStart
+diff --git a/astro/src/types.d.ts b/astro/src/types.d.ts
+index 8076291..7fc2870 100644
+--- a/astro/src/types.d.ts
++++ b/astro/src/types.d.ts
+@@ -207,9 +207,13 @@ export interface Hero extends Omit<Headline, 'classes'>, Omit<Widget, 'isDark' |
+   content?: string;
+   actions?: string | CallToAction[];
+   image?: string | HeroImage;
++  /** `center` (default) stacks everything centered; `split` puts the text left and the picture right from md up. */
++  layout?: 'center' | 'split';
++  /** A short row of numbers under the buttons, e.g. `{ value: '100', label: 'Lighthouse score' }`. */
++  proof?: Array<{ value: string; label: string }>;
+ }
+ 
+-export interface Stats extends Omit<Headline, 'classes'>, Widget {
++export interface Statsextends Omit<Headline, 'classes'>, Widget {
+   stats?: Array<Stat>;
+   /** Animate numeric amounts from 0 when they scroll into view (off with reduced motion). */
+   countUp?: boolean;
