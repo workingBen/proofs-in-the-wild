@@ -207,9 +207,13 @@ export interface Hero extends Omit<Headline, 'classes'>, Omit<Widget, 'isDark' |
   content?: string;
   actions?: string | CallToAction[];
   image?: string | HeroImage;
+  /** `center` (default) stacks everything centered; `split` puts the text left and the picture right from md up. */
+  layout?: 'center' | 'split';
+  /** A short row of numbers under the buttons, e.g. `{ value: '100', label: 'Lighthouse score' }`. */
+  proof?: Array<{ value: string; label: string }>;
 }
 
-export interface Stats extends Omit<Headline, 'classes'>, Widget {
+export interface Statsextends Omit<Headline, 'classes'>, Widget {
   stats?: Array<Stat>;
   /** Animate numeric amounts from 0 when they scroll into view (off with reduced motion). */
   countUp?: boolean;

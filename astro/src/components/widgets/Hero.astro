@@ -14,14 +14,24 @@ const {
   actions = await Astro.slots.render('actions'),
   image = await Astro.slots.render('image'),
 
+  layout = 'center',
+  proof = [],
+
   id,
   bg = await Astro.slots.render('bg'),
 } = Astro.props;
+
+// `layout: 'split'` puts the text on the left and the picture on the right from md up
+// (stacked, text first, on a phone). The default is the centered layout.
+const split = layout === 'split';
 
 // `image.aspect: 'auto'` shows the picture whole (transparent illustrations);
 // the default crops it to the hero frame.
 const { aspect: imageAspect, ...imageProps } = typeof image === 'object' && image ? image : { src: '', alt: '' };
 const imageWhole = imageAspect === 'auto';
+
+const fade =
+  'intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade';
 ---
 
 <section class="relative md:-mt-[76px] not-prose" {...id ? { id } : {}}>
@@ -32,8 +42,15 @@ const imageWhole = imageAspect === 'auto';
   </div>
   <div class="relative max-w-7xl mx-auto px-4 sm:px-6">
     <div class="pt-0 md:pt-[76px] pointer-events-none"></div>
-    <div class="py-12 md:py-20">
-      <div class="text-center pb-10 md:pb-16 max-w-5xl mx-auto">
+    <div
+      class:list={[
+        'py-12 md:py-20',
+        split && 'md:grid md:grid-cols-[1.1fr_0.9fr] md:items-center md:gap-10 lg:gap-14',
+      ]}
+    >
+      <div
+        class:list={[split ? 'pb-10 md:pb-0 text-center md:text-left' : 'text-center pb-10 md:pb-16 max-w-5xl mx-auto']}
+      >
         {
           badge && (
             <span class="inline-block mb-4 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-primary dark:bg-primary/25 dark:text-blue-200 intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade">
@@ -44,7 +61,7 @@ const imageWhole = imageAspect === 'auto';
         {
           tagline && (
             <p
-              class="text-base text-secondary dark:text-blue-200 font-bold tracking-wide uppercase intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade"
+              class:list={['text-base text-secondary dark:text-blue-200 font-bold tracking-wide uppercase', fade]}
               set:html={tagline}
             />
           )
@@ -52,23 +69,30 @@ const imageWhole = imageAspect === 'auto';
         {
           title && (
             <h1
-              class="text-5xl md:text-6xl font-bold leading-tighter tracking-tighter mb-4 font-heading text-heading intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade"
+              class:list={[
+                'text-5xl font-bold leading-tighter tracking-tighter mb-4 font-heading text-heading',
+                split ? 'lg:text-6xl' : 'md:text-6xl',
+                fade,
+              ]}
               set:html={title}
             />
           )
         }
-        <div class="max-w-3xl mx-auto">
+        <div class:list={[split ? 'max-w-xl mx-auto md:mx-0' : 'max-w-3xl mx-auto']}>
           {
             subtitle && (
-              <p
-                class="text-xl text-muted mb-6 dark:text-slate-300 intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade"
-                set:html={subtitle}
-              />
+              <p class:list={['text-xl text-muted mb-6 dark:text-slate-300', fade]} set:html={subtitle} />
             )
           }
           {
             actions && (
-              <div class="max-w-xs sm:max-w-md m-auto flex flex-nowrap flex-col sm:flex-row sm:justify-center gap-4 intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade">
+              <div
+                class:list={[
+                  'max-w-xs sm:max-w-md flex flex-nowrap flex-col sm:flex-row gap-4',
+                  split ? 'mx-auto md:mx-0 sm:justify-center md:justify-start' : 'm-auto sm:justify-center',
+                  fade,
+                ]}
+              >
                 {Array.isArray(actions) ? (
                   actions.map((action) => (
                     <div class="flex w-full sm:w-auto">
@@ -83,20 +107,42 @@ const imageWhole = imageAspect === 'auto';
           }
         </div>
         {content && <Fragment set:html={content} />}
+        {
+          proof.length > 0 && (
+            <ul
+              class:list={[
+                'list-none m-0 p-0 mt-8 pt-6 flex flex-wrap gap-x-8 gap-y-4 border-t border-gray-200 dark:border-slate-700',
+                split ? 'justify-center md:justify-start' : 'justify-center',
+                fade,
+              ]}
+            >
+              {proof.map(({ value, label }) => (
+                <li class="text-left">
+                  <span class="block text-xl font-bold leading-tight text-heading">{value}</span>
+                  <span class="block text-sm text-muted">{label}</span>
+                </li>
+              ))}
+            </ul>
+          )
+        }
       </div>
       <div
         class="intersect-once intersect-no-queue intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade"
       >
         {
           image && (
-            <div class="relative m-auto max-w-5xl">
+            <div class:list={['relative m-auto', split ? 'max-w-md md:max-w-none' : 'max-w-5xl']}>
               {typeof image === 'string' ? (
                 <Fragment set:html={image} />
               ) : (
                 <Image
                   class:list={[
                     'mx-auto',
-                    imageWhole ? 'w-auto max-h-[32rem] object-contain md:max-h-[44rem]' : 'rounded-md w-full',
+                    imageWhole
+                      ? split
+                        ? 'w-auto max-h-[22rem] object-contain md:max-h-[28rem]'
+                        : 'w-auto max-h-[32rem] object-contain md:max-h-[44rem]'
+                      : 'rounded-md w-full',
                   ]}
                   widths={[400, 768, 1024, 2040]}
                   sizes="(max-width: 767px) 400px, (max-width: 1023px) 768px, (max-width: 2039px) 1024px, 2040px"
