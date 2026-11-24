@@ -34,3 +34,7 @@ rails/tmp/
 rails/storage/
 rails/db/*.sqlite3
 rails/config/master.key
+
+# sveltekit
+sveltekit/.svelte-kit/
+sveltekit/build/
