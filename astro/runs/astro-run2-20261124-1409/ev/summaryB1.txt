@@ -1,0 +1,30 @@
+DENIALS:
+
+
+RESULT:
+I've built a design review page for the home page with three items and two options each. I haven't changed any site code. I ran the page's built-in smoke check, which passed, and I looked at its 1280 px render once. I didn't re-render after the last crop adjustment, so check that item 3's "before" shows the call to action. I opened it in your browser. It's at `.proofs/pages/home-design-review.html`.
+
+Each item shows the live page as the running app serves it today, next to coded options built from the site's own colors and Inter font. The mockups use stand-in icons and a gradient in place of the hero illustration.
+
+1. **Hero:** The illustration is up to 44 rem tall, so the "#1 / 100 / MIT" proof strip lands far down the page.
+   - **A, split hero (recommended):** text and buttons on the left, a smaller picture on the right, proof numbers under the buttons.
+   - **B, centered with a shorter image:** the smallest change.
+2. **Features:** The six text blocks read as a wall of similar text and don't match the card style used further down the page.
+   - **A, cards with icon chips (recommended)**
+   - **B, numbered columns**
+3. **Stats:** "100 Lighthouse score" appears twice, in the proof strip and again in the bottom Stats row, which also sits apart from the call to action.
+   - **A:** one proof row under the hero, and the bottom Stats section is removed.
+   - **B, closing band (recommended):** the bottom stats and the call to action merge into one band.
+   - If you pick the split hero in item 1, option A here becomes redundant.
+
+Measured on the live page, outside these three items:
+- **Clean:** there's no sideways scroll at 1280 or 390, and nothing is blank below the first screen.
+- **Flagged by the capture:**
+  - 40 text runs below its size floor at 1280 (37 at 390).
+  - 11 small tap targets at 1280 (7 at 390).
+  - One mid-word break at 390.
+  - The Steps heading starts at 152 px while the sections around it start at 24 px.
+
+I can add these to the review if you want them handled.
+
+Copy your choices with the button on the page and paste them back here. Only the accepted options get built.

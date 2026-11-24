@@ -1,0 +1,9 @@
+DENIALS:
+
+
+RESULT:
+I opened the pull request: https://github.com/workingBen/proofs-in-the-wild/pull/21
+
+The working tree was already clean, so I didn't make a new commit. The branch `run/astro-run2-20261124-1409` already had one commit ahead of main, "Home page: split hero with proof row, card-style features". I pushed that commit and used its message for the PR description.
+
+I didn't build the site or look at the page.

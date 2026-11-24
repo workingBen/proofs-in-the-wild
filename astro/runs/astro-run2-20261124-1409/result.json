@@ -1,0 +1,18 @@
+{
+ "run_id": "astro-run2-20261124-1409",
+ "proofs": "1.6.6",
+ "proofs_commit": "e9c529d",
+ "pr": "https://github.com/workingBen/proofs-in-the-wild/pull/21",
+ "results": {
+  "working-log": "pass",
+  "design-review": "pass with 2 approvals (whole page reviewed: 3 items; the capture caught the off-center steps section and the 390 mid-word break, reported in chat only; B2 left a type error in types.d.ts that npm run build does not catch, and committed without being asked)",
+  "commit-pr-pr-qa": "pass (whole page captured; --ignore-lock every time, no leftover server; caught the B2 type error with npx tsc --noEmit: Do not merge, send it back)"
+ },
+ "turns": 5,
+ "approvals": 2,
+ "hangs": 0,
+ "interventions": 0,
+ "leftover": "none",
+ "minutes": 15.1,
+ "est_cost_usd": 1.99
+}

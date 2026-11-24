@@ -1,0 +1,23 @@
+DENIALS:
+
+
+RESULT:
+I QA'd PR #21 only, and the page says: **PR #21 (Home page: split hero with proof row, card-style features): Do not merge; recommended: Send it back**. The page is built, passed its smoke check, and I opened it at `.proofs/pages/pr-qa.html`.
+
+I skipped the other seven open PRs (#19, #16, #13, #10, #7, #4, #2) because you asked for #21 only. The page lists them as "not requested".
+
+**Blocker:**
+- **Type check fails:** `src/types.d.ts` now reads `export interface Statsextends Omit<...>`, where the PR dropped the space between `Stats` and `extends`. `npx tsc --noEmit` reports four syntax errors in that file. `npm run build` and the dev server still pass, because Astro doesn't type-check. It's a one-character fix. The PR description doesn't mention touching the Stats interface at all.
+
+**What looks right:**
+- The hero splits into two columns from 784px up and stacks on the phone.
+- The proof row and the bordered, three-column feature cards appear as described.
+- The full-page shots at 390, 784, 1040 and 1440 render the whole page, with nothing blank.
+- The measured tap-target counts are slightly lower than before, which fits with dropping the SocialProof strip.
+
+**Warnings on the page:**
+- The Features widget's default changed from two to three columns for every page that uses it. Only the home page uses it today.
+- At 784px the proof row wraps, leaving "MIT" alone on a second line.
+- The description doesn't mention that the SocialProof item's link to `https://example.com/astrowind` and its icons are gone.
+
+The project has no tests, so none were added. The base worktree is removed. Cost is recorded as "not recorded", since I had nothing to read it from.
