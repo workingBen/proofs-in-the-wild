@@ -1,0 +1,96 @@
+diff --git a/astro/src/components/widgets/Hero.astro b/astro/src/components/widgets/Hero.astro
+index 66e2b98..fd90b3a 100644
+--- a/astro/src/components/widgets/Hero.astro
++++ b/astro/src/components/widgets/Hero.astro
+@@ -9,6 +9,7 @@ const {
+   subtitle = await Astro.slots.render('subtitle'),
+   tagline,
+   badge,
++  compact = false,
+ 
+   content = await Astro.slots.render('content'),
+   actions = await Astro.slots.render('actions'),
+@@ -33,7 +34,7 @@ const imageWhole = imageAspect === 'auto';
+   <div class="relative max-w-7xl mx-auto px-4 sm:px-6">
+     <div class="pt-0 md:pt-[76px] pointer-events-none"></div>
+     <div class="py-12 md:py-20">
+-      <div class="text-center pb-10 md:pb-16 max-w-5xl mx-auto">
++      <div class:list={['text-center pb-10 max-w-5xl mx-auto', compact ? 'md:pb-8' : 'md:pb-16']}>
+         {
+           badge && (
+             <span class="inline-block mb-4 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-primary dark:bg-primary/25 dark:text-blue-200 intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade">
+@@ -52,7 +53,10 @@ const imageWhole = imageAspect === 'auto';
+         {
+           title && (
+             <h1
+-              class="text-5xl md:text-6xl font-bold leading-tighter tracking-tighter mb-4 font-heading text-heading intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade"
++              class:list={[
++                'text-5xl font-bold leading-tighter tracking-tighter mb-4 font-heading text-heading intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade',
++                compact ? 'md:text-5xl' : 'md:text-6xl',
++              ]}
+               set:html={title}
+             />
+           )
+@@ -89,7 +93,13 @@ const imageWhole = imageAspect === 'auto';
+       >
+         {
+           image && (
+-            <div class="relative m-auto max-w-5xl">
++            <div
++              class:list={[
++                'relative m-auto max-w-5xl',
++                compact &&
++                  'md:overflow-hidden md:max-h-[260px] md:rounded-2xl md:p-4 md:bg-[radial-gradient(60%_60%_at_20%_20%,rgb(129_140_248/0.28),transparent_65%),radial-gradient(50%_50%_at_85%_25%,rgb(244_114_182/0.22),transparent_65%)] md:bg-slate-50 dark:md:bg-slate-900/40',
++              ]}
++            >
+               {typeof image === 'string' ? (
+                 <Fragment set:html={image} />
+               ) : (
+diff --git a/astro/src/pages/index.astro b/astro/src/pages/index.astro
+index 41770f7..0519c46 100644
+--- a/astro/src/pages/index.astro
++++ b/astro/src/pages/index.astro
+@@ -25,6 +25,7 @@ const metadata = {
+ 
+   <Hero
+     tagline="Free & open source"
++    compact
+     actions={[
+       {
+         variant: 'primary',
+@@ -39,16 +40,15 @@ const metadata = {
+   >
+     <Fragment slot="title">
+       Free template for <span class="hidden xl:inline">creating websites with</span>
+-      <span class="text-accent dark:text-white"> Astro v7</span> + Tailwind CSS
++      <span class="text-accent dark:text-white whitespace-nowrap"> Astro v7</span> + Tailwind CSS
+     </Fragment>
+ 
+     <Fragment slot="subtitle">
+-      <span class="hidden sm:inline">
+-        <span class="font-semibold">AstroWind</span> is a free, customizable and production-ready template for Astro v7 +
+-        Tailwind CSS v4.</span
+-      >
+-      <span class="block mb-1 sm:hidden font-bold text-blue-600">AstroWind: Production-ready.</span>
+-      Suitable for Startups, Small Business, SaaS websites, Professional Portfolios, Marketing websites, Landing Pages & Blogs.
++      <span class="hidden sm:inline">A free, production-ready template for Startups, SaaS, portfolios and blogs.</span>
++      <span class="sm:hidden">
++        <span class="block mb-1 font-bold text-blue-600">AstroWind: Production-ready.</span>
++        Suitable for Startups, Small Business, SaaS websites, Professional Portfolios, Marketing websites, Landing Pages & Blogs.
++      </span>
+     </Fragment>
+   </Hero>
+ 
+diff --git a/astro/src/types.d.ts b/astro/src/types.d.ts
+index 8076291..a990bb4 100644
+--- a/astro/src/types.d.ts
++++ b/astro/src/types.d.ts
+@@ -207,6 +207,8 @@ export interface Hero extends Omit<Headline, 'classes'>, Omit<Widget, 'isDark' |
+   content?: string;
+   actions?: string | CallToAction[];
+   image?: string | HeroImage;
++  /** From `md` up: smaller headline, tighter spacing, and the image cropped inside a soft gradient card so it shows above the fold. Phones are unchanged. */
++  compact?: boolean;
+ }
+ 
+ export interface Stats extends Omit<Headline, 'classes'>, Widget {

@@ -1,0 +1,5 @@
+width 1440 scrollWidth/innerWidth [ 1440, 1440 ]
+width 390 scrollWidth/innerWidth [ 390, 390 ]
+[Home page hero — Design Review]
+1. Hero layout on desktop — ACCEPT (Use Selected: Variant B, Centered, tighter, image in a card)
+2. Hero on a phone (390px) — DENY

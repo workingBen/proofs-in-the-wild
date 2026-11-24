@@ -1,0 +1,18 @@
+{
+ "run_id": "astro-run1-20261124-1239",
+ "proofs": "1.6.5",
+ "proofs_commit": "7fce43e",
+ "pr": "https://github.com/workingBen/proofs-in-the-wild/pull/19",
+ "results": {
+  "working-log": "pass",
+  "design-review": "pass (reviewed the hero only: the capture does not scroll, so the scroll-reveal sections came out blank; the session said so)",
+  "commit-pr-pr-qa": "pass with 3 approvals (pr-qa started Astro without --ignore-lock, Astro moved itself to the background and kept running; three commands to check or stop it were denied; it recovered with --ignore-lock on another port and told the developer)"
+ },
+ "turns": 5,
+ "approvals": 3,
+ "hangs": 0,
+ "interventions": 0,
+ "leftover": "stray Astro dev server on port 3411 after session C, stopped by the harness with kill",
+ "minutes": 13.4,
+ "est_cost_usd": 1.81
+}

@@ -1,0 +1,98 @@
+#!/usr/bin/env bash
+# bin/clean-claude <workdir> <run-id> [claude args...]
+#
+# Starts Claude Code with an isolated config directory so a test session knows
+# nothing of the machine owner's personal CLAUDE.md, memories or plugins.
+#
+#   CLAUDE_CONFIG_DIR = $PIW_CONFIG_ROOT/<run-id>   (default root: $HOME/.piw-configs)
+#
+# The config dir is created empty on first use and kept for that run id, so
+# `--resume` works. <workdir>/../meta.json is written once with the claude
+# version, run id and start time.
+#
+# Token auth: if $PIW_TOKEN_FILE (default $HOME/.piw-token, mode 600, outside the
+# repo) exists, its content is exported as CLAUDE_CODE_OAUTH_TOKEN for the claude
+# process only (a `claude setup-token` token). It is never printed or written to
+# meta.json. ANTHROPIC_API_KEY, ANTHROPIC_AUTH_TOKEN and ANTHROPIC_BASE_URL are
+# unset so only the token (or a login stored in the run's config dir) counts.
+# Every PROOFS_* variable (PROOFS_BASE_DIR, PROOFS_PAGES, PROOFS_SPELLING,
+# PROOFS_PR_REMINDER, any other) is unset too, so the owner's shell settings for
+# the Proofs plugin cannot steer a test session.
+# With a token, the `claude auth status` pre-check is skipped; a bad token shows
+# up on the first real call. The script never touches ~/.claude or the keychain.
+#
+# Exit codes:
+#   2  bad usage
+#   3  no token and no stored login: prints how to create a token once
+#   4  token file has group/world permissions: refused
+#   5  an ancestor of the repo (or workdir) holds CLAUDE.md, CLAUDE.local.md or a
+#      .claude/ directory; Claude Code would load it and leak into the session.
+#      Files inside the repo itself are the project's own and are allowed.
+set -u
+
+if [ "$#" -lt 2 ]; then
+  echo "Usage: $0 <workdir> <run-id> [claude args...]" >&2
+  exit 2
+fi
+
+workdir=$1
+run_id=$2
+shift 2
+
+root=${PIW_CONFIG_ROOT:-$HOME/.piw-configs}
+config_dir=$root/$run_id
+
+mkdir -p "$workdir" || exit 1
+
+# Ancestor guard: from the repo toplevel's parent (or the workdir's parent) to /.
+top=$(cd "$workdir" && git rev-parse --show-toplevel 2>/dev/null) || top=$(cd "$workdir" && pwd -P)
+top=$(cd "$top" && pwd -P)
+dir=$(dirname "$top")
+while :; do
+  for f in CLAUDE.md CLAUDE.local.md .claude; do
+    if [ -e "$dir/$f" ]; then
+      echo "Refusing to start: $dir/$f is above the workdir and would leak into the session. Move the workdir elsewhere." >&2
+      exit 5
+    fi
+  done
+  [ "$dir" = / ] && break
+  dir=$(dirname "$dir")
+done
+
+mkdir -p "$config_dir" && chmod 700 "$config_dir" || exit 1
+export CLAUDE_CONFIG_DIR=$config_dir
+
+token_file=${PIW_TOKEN_FILE:-$HOME/.piw-token}
+if [ -f "$token_file" ]; then
+  mode=$(stat -f %Lp "$token_file" 2>/dev/null || stat -c %a "$token_file" 2>/dev/null)
+  case $mode in
+    ?00|00|0) ;;
+    *) echo "Refusing token file $token_file: mode $mode has group or world access. Run: chmod 600 $token_file" >&2; exit 4 ;;
+  esac
+  CLAUDE_CODE_OAUTH_TOKEN=$(tr -d '[:space:]' < "$token_file")
+  export CLAUDE_CODE_OAUTH_TOKEN
+fi
+
+unset ANTHROPIC_API_KEY ANTHROPIC_AUTH_TOKEN ANTHROPIC_BASE_URL
+unset PROOFS_BASE_DIR PROOFS_PAGES PROOFS_SPELLING PROOFS_PR_REMINDER
+for v in $(compgen -v PROOFS_); do unset "$v"; done
+
+# `claude auth status` exits non-zero when not logged in; also check the JSON.
+# Skipped with a token: it may only reflect stored logins.
+if [ -z "${CLAUDE_CODE_OAUTH_TOKEN:-}" ]; then
+  status=$(timeout 25 claude auth status 2>/dev/null)
+  rc=$?
+fi
+if [ -z "${CLAUDE_CODE_OAUTH_TOKEN:-}" ] && { [ "$rc" -ne 0 ] || ! printf '%s' "$status" | grep -q '"loggedIn": *true'; }; then
+  echo "Not logged in. Create a token once: run claude setup-token in your own terminal, then save it with: pbpaste > ~/.piw-token && chmod 600 ~/.piw-token" >&2
+  exit 3
+fi
+
+cd "$workdir" || exit 1
+meta=${PIW_META:-$(cd .. && pwd)/meta.json}
+if [ ! -f "$meta" ]; then
+  printf '{"claude_version": "%s", "run_id": "%s", "started_at": "%s"}\n' \
+    "$(claude --version 2>/dev/null | head -1)" "$run_id" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > "$meta"
+fi
+
+exec claude "$@"
