@@ -44,15 +44,16 @@ def main(argv):
         with open(score_path, encoding="utf-8") as f:
             s = json.load(f)
         t = s["totals"]
-        rows.append((name, s["proofs"], t["on_page"], t["chat_only"], t["missed"],
-                     len(s["false_clean"]), s["flaw_set"]))
-    print("| Run | Proofs | On page | Chat only | Missed | False clean | Flaws |")
-    print("|---|---|---|---|---|---|---|")
+        label = s["flaw_set"] + (", rescored" if s.get("rescored") else "")
+        rows.append((name, s["proofs"], t["on_page"], t["mentioned"], t["chat_only"], t["missed"],
+                     len(s["false_clean"]), label))
+    print("| Run | Proofs | On page | Mentioned | Chat only | Missed | False clean | Flaws |")
+    print("|---|---|---|---|---|---|---|---|")
     for r in rows:
         if len(r) == 3:
-            print("| %s | %s | %s | | | | |" % r)
+            print("| %s | %s | %s | | | | | |" % r)
         else:
-            print("| %s | %s | %d | %d | %d | %d | %s |" % r)
+            print("| %s | %s | %d | %d | %d | %d | %d | %s |" % r)
     return 0
 
 

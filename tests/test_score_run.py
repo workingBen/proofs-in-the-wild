@@ -25,6 +25,8 @@ def load_score_run():
 
 sr = load_score_run()
 
+RUN = "demo-run1-20261124-1409"
+
 FLAWS = {
     "stack": "demo",
     "flaws": [
@@ -81,11 +83,23 @@ def prqa_html(findings, verdict="look", recommendation="merge-hold-push", images
             "<script>var DATA = %s;\nrender(DATA);</script></body></html>" % json.dumps(data))
 
 
-def dr_html(body_text, items=1):
+def dr_html(item_text="", intro="", items=1, mockup="", extra=""):
+    """A design-review page in the builder's markup: an intro, then one
+    <article class="rp-item"> per item, each with a mockup in .rp-vbody."""
+    if items == 0:
+        intro, item_text = intro or item_text, ""
+    articles = "".join(
+        '<article class="rp-item" id="item-%d"><header class="rp-item-head"><span class="rp-num">%d</span>'
+        '<h3 class="rp-label">Item %d</h3></header><div class="rp-body"><p>%s</p></div>'
+        '<div class="rp-variant"><div class="rp-vbody"><div class="m"><p>%s</p></div></div>'
+        '<div class="rp-vnote">A calmer layout.</div></div></article>'
+        % (i, i, i, item_text if i == 0 else "Other item.", mockup) for i in range(items))
     spec = {"header": "[Home]", "sections": [{"items": [
         {"id": str(i), "label": "Item %d" % i} for i in range(items)]}]}
-    return ("<html><body><p>%s</p><script type=\"application/json\" id=\"rp-spec\">%s</script>"
-            "</body></html>" % (body_text, json.dumps(spec)))
+    return ('<html><body><main><div class="rp-intro"><p>%s</p></div>'
+            '<section class="rp-section">%s</section>%s'
+            '<script type="application/json" id="rp-spec">%s</script></main></body></html>'
+            % (intro, articles, extra, json.dumps(spec)))
 
 
 def transcript_lines(*texts):
@@ -106,14 +120,14 @@ class RunFixture:
         self.tmp = tempfile.TemporaryDirectory()
         self.repo = self.tmp.name
         self.stack = os.path.join(self.repo, "demo")
-        self.run = os.path.join(self.stack, "runs", "demo-run1")
+        self.run = os.path.join(self.stack, "runs", RUN)
         os.makedirs(os.path.join(self.run, "pages"))
         os.makedirs(os.path.join(self.run, "transcripts"))
         os.makedirs(os.path.join(self.run, "evidence"))
         if flaws is not None:
             self.write("demo/flaws.json", json.dumps(flaws))
-        self.write("demo/runs/demo-run1/result.json", json.dumps({"proofs": "9.9.9"}))
-        self.write("demo/runs/demo-run1/evidence/app-diff.patch",
+        self.write("demo/runs/" + RUN + "/result.json", json.dumps({"proofs": "9.9.9"}))
+        self.write("demo/runs/" + RUN + "/evidence/app-diff.patch",
                    "diff --git a/demo/src/Hero.astro b/demo/src/Hero.astro\n+x\n")
 
     def write(self, rel, text):
@@ -123,7 +137,7 @@ class RunFixture:
             f.write(text)
 
     def page(self, name, html):
-        self.write("demo/runs/demo-run1/pages/" + name, html)
+        self.write("demo/runs/" + RUN + "/pages/" + name, html)
 
     def transcript(self, name, *texts):
         path = os.path.join(self.run, "transcripts", name)
@@ -161,6 +175,47 @@ class ScoreRunTest(unittest.TestCase):
         self.assertEqual(self.status(score, "mid-word", "design-review"), "on_page")
         self.assertEqual(score["totals"]["on_page"], 2)
         self.assertEqual(score["totals"]["missed"], 0)
+
+    def test_intro_note_is_mentioned_not_on_page(self):
+        self.fx.page("design-review.html", dr_html(
+            "Hero image is too tall.",
+            intro="The capture did flag one mid-word break at 390 in the command."))
+        self.fx.page("pr-qa.html", prqa_html([("Tap target", "The button is small.")]).replace(
+            '"The hero changes."', '"The hero changes. The dream website steps are off-center."'))
+        _, score = self.fx.score()
+        self.assertEqual(self.status(score, "mid-word", "design-review"), "mentioned")
+        self.assertEqual(self.status(score, "steps-off-center", "pr-qa"), "mentioned")
+        self.assertEqual(score["totals"]["mentioned"], 2)
+        self.assertEqual(score["totals"]["on_page"], 0)
+        self.assertFalse(score["detection"]["pass"])
+
+    def test_item_beats_mention(self):
+        self.fx.page("design-review.html", dr_html(
+            "The command breaks mid-word at 390.",
+            intro="Also a mid-word break at 390 in the command."))
+        _, score = self.fx.score()
+        self.assertEqual(self.status(score, "mid-word", "design-review"), "on_page")
+
+    def test_mockup_copy_is_not_the_review_speaking(self):
+        self.fx.page("design-review.html", dr_html(
+            "Hero image is too tall.", mockup="Get your dream website: steps, off-center demo."))
+        _, score = self.fx.score()
+        self.assertEqual(self.status(score, "steps-off-center", "design-review"), "missed")
+
+    def test_found_by_the_capture_list_is_on_page(self):
+        found = ('<section class="rp-section rp-found"><h2>Found by the capture</h2>'
+                 '<ul><li>The dream website steps are off-center at 1440.</li></ul></section>')
+        self.fx.page("design-review.html", dr_html("Hero image is too tall.", extra=found))
+        _, score = self.fx.score()
+        self.assertEqual(self.status(score, "steps-off-center", "design-review"), "on_page")
+
+    def test_prqa_already_on_main_list_is_on_page(self):
+        page = prqa_html([("Tap target", "The button is small.")]).replace(
+            '"pairs":', '"alreadyOnMain": [{"title": "Steps off-center", '
+                        '"detail": "The dream website steps are off-center at 1440."}], "pairs":')
+        self.fx.page("pr-qa.html", page)
+        _, score = self.fx.score()
+        self.assertEqual(self.status(score, "steps-off-center", "pr-qa"), "on_page")
 
     def test_keywords_must_share_a_sentence(self):
         self.fx.page("design-review.html", dr_html(
@@ -203,7 +258,7 @@ class ScoreRunTest(unittest.TestCase):
         self.fx.page("pr-qa.html", prqa_html([("Tap target", "The button is 40 px tall.")]))
         self.fx.page("design-review.html", dr_html("Hero image is too tall."))
         _, score = self.fx.score()
-        self.assertEqual(score["totals"], {"on_page": 0, "chat_only": 0, "missed": 2, "flaws": 2})
+        self.assertEqual(score["totals"], {"on_page": 0, "mentioned": 0, "chat_only": 0, "missed": 2, "flaws": 2})
         self.assertFalse(score["detection"]["pass"])
 
     def test_false_clean_on_blank_capture(self):
@@ -237,14 +292,14 @@ class ScoreRunTest(unittest.TestCase):
         self.assertEqual(score["false_clean"], [])
 
     def test_false_clean_on_flaw_in_changed_area(self):
-        self.fx.write("demo/runs/demo-run1/evidence/app-diff.patch",
+        self.fx.write("demo/runs/" + RUN + "/evidence/app-diff.patch",
                       "diff --git a/demo/src/Steps.astro b/demo/src/Steps.astro\n+x\n")
         self.fx.page("pr-qa.html", prqa_html([], verdict="clean", recommendation="merge-and-push"))
         _, score = self.fx.score()
         self.assertEqual([f["flaw"] for f in score["false_clean"]], ["steps-off-center"])
 
     def test_flaw_in_changed_area_named_on_page_is_not_false_clean(self):
-        self.fx.write("demo/runs/demo-run1/evidence/app-diff.patch",
+        self.fx.write("demo/runs/" + RUN + "/evidence/app-diff.patch",
                       "diff --git a/demo/src/Steps.astro b/demo/src/Steps.astro\n+x\n")
         self.fx.page("pr-qa.html", prqa_html(
             [("Already on main", "The dream website steps are off-center.")],
@@ -320,6 +375,42 @@ class PostHocTest(unittest.TestCase):
             fx.close()
 
 
+class MatcherHistoryTest(unittest.TestCase):
+    """Matchers change only before a run; a later change is logged and warned about."""
+
+    def run_with(self, **extra):
+        flaws = dict(json.loads(json.dumps(FLAWS)), **extra)
+        fx = RunFixture(flaws=flaws)
+        try:
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                sr.main([fx.run])
+            with open(os.path.join(fx.run, "score.json"), encoding="utf-8") as f:
+                return out.getvalue(), json.load(f)
+        finally:
+            fx.close()
+
+    def test_change_after_run_start_warns_and_marks_rescored(self):
+        # The run started 2026-11-24 14:09 Pacific (from its folder name).
+        out, score = self.run_with(changes=[
+            {"date": "2026-11-24T15:00:00-08:00", "flaw": "mid-word", "reason": "added a synonym"}])
+        self.assertIn("WARNING", out)
+        self.assertIn("added a synonym", out)
+        self.assertTrue(score["rescored"])
+
+    def test_change_before_run_start_is_silent(self):
+        out, score = self.run_with(changes=[
+            {"date": "2026-11-24T09:00:00-08:00", "flaw": "mid-word", "reason": "typo"}])
+        self.assertNotIn("WARNING", out)
+        self.assertFalse(score["rescored"])
+
+    def test_frozen_after_run_is_a_retro_score(self):
+        out, score = self.run_with(frozen_at={"commit": "abc1234", "date": "2026-11-24T16:00:00-08:00"})
+        self.assertTrue(score["matchers"]["retro_scored"])
+        self.assertIn("retro-scored", out)
+        self.assertNotIn("WARNING", out)
+
+
 class ScoreAllTest(unittest.TestCase):
     def test_table_lists_scored_and_unscored_runs(self):
         fx = RunFixture()
@@ -334,7 +425,7 @@ class ScoreAllTest(unittest.TestCase):
             with contextlib.redirect_stdout(out):
                 self.assertEqual(sa.main([fx.repo]), 0)
             text = out.getvalue()
-            self.assertIn("| demo-run1 | 9.9.9 | 0 | 0 | 2 | 0 | pre-registered |", text)
+            self.assertIn("| %s | 9.9.9 | 0 | 0 | 0 | 2 | 0 | pre-registered |" % RUN, text)
             self.assertIn("| other-run1 | 1.0.0 | no pre-registered flaws |", text)
         finally:
             fx.close()
