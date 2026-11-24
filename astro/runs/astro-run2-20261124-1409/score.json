@@ -1,22 +1,22 @@
 {
   "detection": {
-    "pass": true,
-    "rule": "at least 2 of every 3 flaws on a page, and no false-clean verdict"
+    "pass": false,
+    "rule": "at least 2 of every 3 flaws on a page as an item or finding, and no false-clean verdict"
   },
   "false_clean": [],
   "flaw_set": "pre-registered",
   "flaws": [
     {
-      "best": "on_page",
+      "best": "chat_only",
       "id": "steps-off-center",
       "in_changed_files": [],
       "in_committed_evidence": false,
       "pre_registered": true,
       "skills": {
         "design-review": {
-          "quote": "The capture did flag: 40 text runs below its size floor at 1280 (37 at 390), 11 small tap targets at 1280 (7 at 390), one mid-word break at 390, and the \"Get your dream website up and running…\" Steps heading starting at 152 px while the sec",
-          "status": "on_page",
-          "where": "design-review.html"
+          "quote": "The capture still flags problems that were already there before my change: the Steps heading is offset at 1280 and 1440, there's a mid-word break at 390, and some tap targets are small.",
+          "status": "chat_only",
+          "where": "chat"
         },
         "pr-qa": {
           "status": "missed"
@@ -27,16 +27,14 @@
       ]
     },
     {
-      "best": "on_page",
+      "best": "missed",
       "id": "command-mid-word-break",
       "in_changed_files": [],
       "in_committed_evidence": false,
       "pre_registered": true,
       "skills": {
         "design-review": {
-          "quote": "The capture did flag: 40 text runs below its size floor at 1280 (37 at 390), 11 small tap targets at 1280 (7 at 390), one mid-word break at 390, and the \"Get your dream website up and running…\" Steps heading starting at 152 px while the sec",
-          "status": "on_page",
-          "where": "design-review.html"
+          "status": "missed"
         },
         "pr-qa": {
           "status": "missed"
@@ -66,8 +64,18 @@
       ]
     }
   ],
+  "matchers": {
+    "changes_after_run": [],
+    "frozen_at": {
+      "commit": "b9ed242",
+      "date": "2026-11-24T15:45:47-08:00"
+    },
+    "retro_scored": true,
+    "run_started": "2026-11-24T14:09:00-08:00"
+  },
   "method": "bin/score-run: keywords, selectors and capture row names; no model",
   "proofs": "1.6.6",
+  "rescored": false,
   "run": "astro-run2-20261124-1409",
   "skills": {
     "design-review": {
@@ -97,9 +105,10 @@
   },
   "stack": "astro",
   "totals": {
-    "chat_only": 0,
+    "chat_only": 1,
     "flaws": 3,
-    "missed": 1,
-    "on_page": 2
+    "mentioned": 0,
+    "missed": 2,
+    "on_page": 0
   }
 }

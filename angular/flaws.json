@@ -2,6 +2,10 @@
   "stack": "angular",
   "note": "Post-hoc: this flaw was found by reading Angular run 1's screenshots after the run, not written down before it. Scores against it are labeled post-hoc.",
   "matcher_rule": "Matchers change only before a run, never after reading that run's output. Any change after a run goes in 'changes' with its date and reason, and bin/score-run marks the scores it affects as rescored.",
+  "frozen_at": {
+    "commit": "b9ed242",
+    "date": "2026-11-24T15:45:47-08:00"
+  },
   "changes": [],
   "flaws": [
     {

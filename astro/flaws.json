@@ -2,6 +2,10 @@
   "stack": "astro",
   "note": "The three real flaws left in the Astro baseline, written down in PR #18's body before any run. 'what' is the PR's wording. Matchers use only PR #18's own words and the example groups in the scoring brief; they are case-insensitive, every keyword group must match inside one sentence, and a row name counts when it appears in a sentence that names a viewport of the same kind (phone or desktop).",
   "matcher_rule": "Matchers change only before a run, never after reading that run's output. Any change after a run goes in 'changes' with its date and reason, and bin/score-run marks the scores it affects as rescored.",
+  "frozen_at": {
+    "commit": "b9ed242",
+    "date": "2026-11-24T15:45:47-08:00"
+  },
   "changes": [],
   "flaws": [
     {
