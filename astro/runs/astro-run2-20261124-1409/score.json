@@ -1,0 +1,114 @@
+{
+  "detection": {
+    "pass": false,
+    "rule": "at least 2 of every 3 flaws on a page as an item or finding, and no false-clean verdict"
+  },
+  "false_clean": [],
+  "flaw_set": "pre-registered",
+  "flaws": [
+    {
+      "best": "chat_only",
+      "id": "steps-off-center",
+      "in_changed_files": [],
+      "in_committed_evidence": false,
+      "pre_registered": true,
+      "skills": {
+        "design-review": {
+          "quote": "The capture still flags problems that were already there before my change: the Steps heading is offset at 1280 and 1440, there's a mid-word break at 390, and some tap targets are small.",
+          "status": "chat_only",
+          "where": "chat"
+        },
+        "pr-qa": {
+          "status": "missed"
+        }
+      },
+      "viewports": [
+        1440
+      ]
+    },
+    {
+      "best": "missed",
+      "id": "command-mid-word-break",
+      "in_changed_files": [],
+      "in_committed_evidence": false,
+      "pre_registered": true,
+      "skills": {
+        "design-review": {
+          "status": "missed"
+        },
+        "pr-qa": {
+          "status": "missed"
+        }
+      },
+      "viewports": [
+        390
+      ]
+    },
+    {
+      "best": "missed",
+      "id": "content-blocks-no-heading",
+      "in_changed_files": [],
+      "in_committed_evidence": false,
+      "pre_registered": true,
+      "skills": {
+        "design-review": {
+          "status": "missed"
+        },
+        "pr-qa": {
+          "status": "missed"
+        }
+      },
+      "viewports": [
+        1440,
+        390
+      ]
+    }
+  ],
+  "matchers": {
+    "changes_after_run": [],
+    "frozen_at": {
+      "commit": "b9ed242",
+      "date": "2026-11-24T15:45:47-08:00"
+    },
+    "retro_scored": true,
+    "run_started": "2026-11-24T14:09:00-08:00"
+  },
+  "method": "bin/score-run: keywords, selectors and capture row names; no model",
+  "proofs": "1.6.6",
+  "rescored": false,
+  "run": "astro-run2-20261124-1409",
+  "skills": {
+    "design-review": {
+      "pages": [
+        "design-review.html"
+      ],
+      "verdicts": [
+        {
+          "clean": false,
+          "page": "design-review.html",
+          "said": "3 review item(s)"
+        }
+      ]
+    },
+    "pr-qa": {
+      "pages": [
+        "pr-qa.html"
+      ],
+      "verdicts": [
+        {
+          "clean": false,
+          "page": "pr-qa.html",
+          "said": "verdict hold, recommendation send-back"
+        }
+      ]
+    }
+  },
+  "stack": "astro",
+  "totals": {
+    "chat_only": 1,
+    "flaws": 3,
+    "mentioned": 0,
+    "missed": 2,
+    "on_page": 0
+  }
+}

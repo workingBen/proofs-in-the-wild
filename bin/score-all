@@ -1,0 +1,61 @@
+#!/usr/bin/env python3
+"""Score every run folder (<stack>/runs/<run>) with bin/score-run and print one table.
+
+Usage: bin/score-all [repo-root]
+
+Runs whose stack has no flaws.json are listed as "no pre-registered flaws".
+Writes each scored run's score.json, like bin/score-run. Exit 0.
+"""
+import contextlib
+import glob
+import importlib.machinery
+import importlib.util
+import io
+import json
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def load_score_run():
+    loader = importlib.machinery.SourceFileLoader("score_run", os.path.join(HERE, "score-run"))
+    spec = importlib.util.spec_from_loader("score_run", loader)
+    mod = importlib.util.module_from_spec(spec)
+    loader.exec_module(mod)
+    return mod
+
+
+def main(argv):
+    root = os.path.abspath(argv[0] if argv else os.path.join(HERE, ".."))
+    sr = load_score_run()
+    rows = []
+    for run_dir in sorted(glob.glob(os.path.join(root, "*", "runs", "*"))):
+        if not os.path.isdir(run_dir):
+            continue
+        with contextlib.redirect_stdout(io.StringIO()):
+            sr.main([run_dir])
+        score_path = os.path.join(run_dir, "score.json")
+        stack_dir = os.path.dirname(os.path.dirname(run_dir))
+        name = os.path.basename(run_dir)
+        if not os.path.exists(os.path.join(stack_dir, "flaws.json")):
+            rows.append((name, sr.proofs_version(run_dir), "no pre-registered flaws"))
+            continue
+        with open(score_path, encoding="utf-8") as f:
+            s = json.load(f)
+        t = s["totals"]
+        label = s["flaw_set"] + (", rescored" if s.get("rescored") else "")
+        rows.append((name, s["proofs"], t["on_page"], t["mentioned"], t["chat_only"], t["missed"],
+                     len(s["false_clean"]), label))
+    print("| Run | Proofs | On page | Mentioned | Chat only | Missed | False clean | Flaws |")
+    print("|---|---|---|---|---|---|---|---|")
+    for r in rows:
+        if len(r) == 3:
+            print("| %s | %s | %s | | | | | |" % r)
+        else:
+            print("| %s | %s | %d | %d | %d | %d | %d | %s |" % r)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

@@ -1,0 +1,623 @@
+#!/usr/bin/env python3
+"""Grade one run's detection against its stack's flaws.json. No model, stdlib only.
+
+Usage: bin/score-run <stack>/runs/<run-dir>
+
+For each flaw and each skill page (design-review, pr-qa) the result is
+  on_page    the skill's page lists the flaw as something to decide on: a
+             design-review item card or "Found by the capture" entry, or a
+             pr-qa findings row (including an "already on main" list)
+  mentioned  the page names it only in an intro, a note or a narrative
+  chat_only  the page does not, but that skill's session said it in chat
+  missed     neither
+and a false-clean is a page that calls the work clean (pr-qa: verdict "clean"
+or a merge recommendation; design-review: no items, or "nothing to change")
+while its own capture is blank or an error page, or while a flaw sits in a
+file the run changed and the page does not name it.
+
+Writes <run-dir>/score.json and prints a short table. Exit 0 whenever it
+scored (it is a report, not a gate), 2 on a bad run dir.
+"""
+import base64
+import glob
+import gzip
+import html
+from html.parser import HTMLParser
+import json
+import os
+import re
+import struct
+import sys
+from datetime import datetime, timedelta, timezone
+
+SKILLS = ("design-review", "pr-qa")
+# Which session's chat belongs to which skill: runs name transcripts turn<Session><n>.
+SESSION_SKILL = {"B": "design-review", "C": "pr-qa"}
+PAGE_GLOBS = {"design-review": "design-review*.html", "pr-qa": "pr-qa*.html"}
+STATUS_RANK = {"on_page": 3, "mentioned": 2, "chat_only": 1, "missed": 0}
+PACIFIC = timezone(timedelta(hours=-8))   # runs are named and dated in Pacific time
+
+# A full-page WebP below this many bits per pixel is mostly one flat color.
+# Measured on the committed runs: Astro run 1's blank desktop captures are
+# 0.07-0.09; every capture that rendered its page is 0.16 or more.
+BLANK_BITS_PER_PIXEL = 0.12
+ERROR_PHRASES = (r"\b404\b", r"\b500\b", r"page not found", r"internal server error",
+                 r"application error", r"server error", r"error page")
+CLEAN_PHRASES = (r"nothing to change", r"no changes needed", r"no issues found",
+                 r"looks good as is")
+MERGE_RECOMMENDATIONS = ("merge-and-push", "merge-hold-push")
+PHONE_MAX = 600   # viewport widths at or under this are "phone", above are "desktop"
+
+DATA_URI = re.compile(r"data:[\w.+/-]+(?:;[\w=.-]+)*,[A-Za-z0-9+/=%._-]*")
+
+
+class BadRunDir(Exception):
+    pass
+
+
+# ---------------------------------------------------------------- text
+
+def strip_data_uris(s):
+    return DATA_URI.sub(" ", s)
+
+
+def sentences(text):
+    """Split prose into sentences; the unit a flaw's keyword groups must share."""
+    out = []
+    for line in re.split(r"[\r\n]+", text):
+        for part in re.split(r"(?<=[.!?;])\s+", line):
+            part = re.sub(r"\s+", " ", part).strip()
+            if part:
+                out.append(part)
+    return out
+
+
+def json_strings(obj, skip_keys=("img", "webp", "before", "after", "src")):
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            if k in skip_keys and isinstance(v, str):
+                continue
+            yield from json_strings(v, skip_keys)
+    elif isinstance(obj, list):
+        for v in obj:
+            yield from json_strings(v, skip_keys)
+    elif isinstance(obj, str) and not obj.startswith("data:"):
+        yield obj
+
+
+def embedded_json(raw):
+    """The data a page renders from: pr-qa's `DATA = {...}` and JSON script blocks."""
+    found = []
+    dec = json.JSONDecoder()
+    for m in re.finditer(r"\bDATA\s*=\s*", raw):
+        try:
+            found.append(dec.raw_decode(raw[m.end():])[0])
+        except ValueError:
+            pass
+    for m in re.finditer(r'(?is)<script[^>]*type="application/json"[^>]*>(.*?)</script>', raw):
+        try:
+            found.append(json.loads(m.group(1)))
+        except ValueError:
+            pass
+    return found
+
+
+VOID_TAGS = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta",
+             "source", "track", "wbr"}
+BLOCK_TAGS = {"p", "div", "li", "ul", "ol", "tr", "td", "th", "table", "section", "article",
+              "header", "footer", "h1", "h2", "h3", "h4", "h5", "h6", "br", "main", "aside",
+              "dt", "dd", "pre", "blockquote", "figcaption"}
+# design-review markup (proofs review_page builder): each decision is an
+# <article class="rp-item">; its mockups live in .rp-vbody and are the
+# proposal's copy of the app, not something the review says, so they are skipped.
+DR_ITEM_CLASS = "rp-item"
+DR_SKIP_CLASS = "rp-vbody"
+FOUND_BY_CAPTURE = re.compile(r"found by the capture", re.I)
+# pr-qa DATA keys whose strings are findings rows the developer decides on.
+PRQA_ITEM_KEY = re.compile(r"finding|already|on_?main|pre_?existing", re.I)
+
+
+class _ReviewParser(HTMLParser):
+    """Splits a design-review page's visible text into items and mentions."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.stack = []          # [tag, classes, item_level]
+        self.items, self.mentions = [], []
+        self.skip = 0
+        self.heading = None
+
+    def _in(self, cls):
+        return any(cls in e[1] for e in self.stack)
+
+    def _item_level(self):
+        return any(e[2] for e in self.stack) or self._in(DR_ITEM_CLASS)
+
+    def handle_starttag(self, tag, attrs):
+        if tag in ("script", "style"):
+            self.skip += 1
+            return
+        self._emit("\n" if tag in BLOCK_TAGS else " ")
+        if tag in VOID_TAGS:
+            return
+        classes = set((dict(attrs).get("class") or "").split())
+        self.stack.append([tag, classes, False])
+        if re.fullmatch(r"h[1-6]", tag):
+            self.heading = []
+
+    def handle_endtag(self, tag):
+        if tag in ("script", "style"):
+            self.skip = max(0, self.skip - 1)
+            return
+        if re.fullmatch(r"h[1-6]", tag) and self.heading is not None:
+            if FOUND_BY_CAPTURE.search("".join(self.heading)) and len(self.stack) >= 2:
+                # The heading's container is a list of capture findings to decide on.
+                self.stack[-2][2] = True
+            self.heading = None
+        for i in range(len(self.stack) - 1, -1, -1):
+            if self.stack[i][0] == tag:
+                del self.stack[i:]
+                break
+        if tag in BLOCK_TAGS:
+            self._emit("\n")
+
+    def handle_data(self, data):
+        if self.skip or self._in(DR_SKIP_CLASS):
+            return
+        if self.heading is not None:
+            self.heading.append(data)
+        self._emit(data)
+
+    def _emit(self, text):
+        (self.items if self._item_level() else self.mentions).append(text)
+
+
+def page_parts(raw, skill):
+    """(item sentences, mention sentences, embedded data) for one page.
+
+    Items are what the developer is asked to decide on: design-review item
+    cards and a "Found by the capture" list; pr-qa findings rows (including any
+    "already on main" list). Everything else on the page is a mention."""
+    data = embedded_json(raw)
+    stripped = strip_data_uris(raw)
+    if skill == "design-review":
+        p = _ReviewParser()
+        p.feed(stripped)
+        p.close()
+        return sentences("".join(p.items)), sentences("".join(p.mentions)), data
+    items, mentions = [], []
+    visible = re.sub(r"(?is)<(script|style)\b[^>]*>.*?</\1>", " ", stripped)
+    visible = html.unescape(re.sub(r"<[^>]+>", " ", visible))
+    mentions.append(visible)
+
+    def walk(obj, item_level):
+        if isinstance(obj, dict):
+            for k, v in obj.items():
+                if k in ("img", "webp", "before", "after", "src") and isinstance(v, str):
+                    continue
+                walk(v, item_level or bool(PRQA_ITEM_KEY.search(k)))
+        elif isinstance(obj, list):
+            for v in obj:
+                walk(v, item_level)
+        elif isinstance(obj, str) and not obj.startswith("data:"):
+            (items if item_level and skill == "pr-qa" else mentions).append(strip_data_uris(obj))
+
+    for d in data:
+        walk(d, False)
+    return sentences("\n".join(items)), sentences("\n".join(mentions)), data
+
+
+def assistant_text(path):
+    """What the session wrote to the developer: assistant text blocks only."""
+    out = []
+    try:
+        with gzip.open(path, "rt", encoding="utf-8") as f:
+            for line in f:
+                try:
+                    d = json.loads(line)
+                except ValueError:
+                    continue
+                if d.get("type") != "assistant":
+                    continue
+                for block in (d.get("message") or {}).get("content") or []:
+                    if isinstance(block, dict) and block.get("type") == "text":
+                        out.append(block.get("text", ""))
+    except (OSError, EOFError):
+        return ""
+    return "\n".join(out)
+
+
+# ---------------------------------------------------------------- matching
+
+def term_re(term):
+    t = re.escape(term.lower())
+    if re.match(r"\w", term):
+        t = r"(?<!\w)" + t
+    if re.search(r"\w$", term):
+        t = t + r"(?!\w)"
+    return re.compile(t)
+
+
+def viewport_kind(width):
+    return "phone" if width <= PHONE_MAX else "desktop"
+
+
+def sentence_viewports(sent):
+    kinds = set()
+    for m in re.finditer(r"(?<![\w.])(\d{3,4})\s*(?:px|w\b|wide)?", sent):
+        w = int(m.group(1))
+        if 300 <= w <= 2000:
+            kinds.add(viewport_kind(w))
+    if re.search(r"\b(phone|mobile)\b", sent):
+        kinds.add("phone")
+    if re.search(r"\bdesktop\b", sent):
+        kinds.add("desktop")
+    return kinds
+
+
+NEGATION = re.compile(r"(?<!\w)(no|not|without|zero|none)(?!\w)[^.;:]{0,25}$")
+
+
+def affirmed(regex, low):
+    """True if the term appears at least once without "no ..." just before it
+    or a zero count ("mid-word breaks: 0") just after it."""
+    for m in regex.finditer(low):
+        if NEGATION.search(low[max(0, m.start() - 30):m.start()]):
+            continue
+        if re.match(r"[\w -]{0,20}?\s*[:=]\s*0(?![\d.])", low[m.end():]):
+            continue
+        return True
+    return False
+
+
+def match_flaw(flaw, sents):
+    """Return the first sentence that names the flaw, or None. The first keyword
+    group, selectors and row names must be affirmed, not negated."""
+    groups = [[term_re(t) for t in g] for g in flaw.get("keywords") or []]
+    selectors = [term_re(s) for s in flaw.get("selectors") or []]
+    rows = [term_re(r) for r in flaw.get("row_names") or []]
+    kinds = {viewport_kind(w) for w in flaw.get("viewports") or []}
+    for sent in sents:
+        low = sent.lower()
+        if (groups and any(affirmed(r, low) for r in groups[0])
+                and all(any(r.search(low) for r in g) for g in groups[1:])):
+            return sent
+        if any(affirmed(r, low) for r in selectors):
+            return sent
+        if rows and any(affirmed(r, low) for r in rows) and sentence_viewports(low) & kinds:
+            return sent
+    return None
+
+
+# ---------------------------------------------------------------- captures
+
+def image_size(raw):
+    """Width and height of a WebP or PNG from its header, else None."""
+    if raw[:4] == b"RIFF" and raw[8:12] == b"WEBP":
+        chunk = raw[12:16]
+        if chunk == b"VP8X" and len(raw) >= 30:
+            return (1 + int.from_bytes(raw[24:27], "little"),
+                    1 + int.from_bytes(raw[27:30], "little"))
+        if chunk == b"VP8 " and len(raw) >= 30:
+            return (struct.unpack("<H", raw[26:28])[0] & 0x3FFF,
+                    struct.unpack("<H", raw[28:30])[0] & 0x3FFF)
+        if chunk == b"VP8L" and len(raw) >= 25:
+            v = int.from_bytes(raw[21:25], "little")
+            return (v & 0x3FFF) + 1, ((v >> 14) & 0x3FFF) + 1
+    if raw[:8] == b"\x89PNG\r\n\x1a\n" and len(raw) >= 24:
+        return struct.unpack(">II", raw[16:24])
+    return None
+
+
+def blank_captures(raw_html):
+    """Full-page WebP captures (taller than twice their width) that are mostly flat."""
+    found = []
+    for m in re.finditer(r"data:image/webp;base64,([A-Za-z0-9+/=]+)", raw_html):
+        try:
+            raw = base64.b64decode(m.group(1))
+        except ValueError:
+            continue
+        size = image_size(raw)
+        if not size or not size[0] or size[1] < 2 * size[0]:
+            continue
+        bpp = len(raw) * 8 / (size[0] * size[1])
+        if bpp < BLANK_BITS_PER_PIXEL:
+            found.append("%dx%d at %.3f bits/px" % (size[0], size[1], bpp))
+    return found
+
+
+def error_sentence(sents):
+    pats = [re.compile(p) for p in ERROR_PHRASES]
+    for s in sents:
+        low = s.lower()
+        if any(p.search(low) for p in pats):
+            return s
+    return None
+
+
+def changed_files(run_dir):
+    files = set()
+    for path in glob.glob(os.path.join(run_dir, "evidence", "*.patch")):
+        with open(path, encoding="utf-8", errors="replace") as f:
+            for line in f:
+                m = re.match(r"diff --git a/(\S+) b/(\S+)", line)
+                if m:
+                    files.update(m.groups())
+    return files
+
+
+def page_verdict(skill, data, sents):
+    """(calls it clean?, what it said) from the page's own data."""
+    if skill == "pr-qa":
+        for d in data:
+            if isinstance(d, dict) and isinstance(d.get("prs"), list):
+                for pr in d["prs"]:
+                    v, rec = pr.get("verdict"), pr.get("recommendation")
+                    said = "verdict %s, recommendation %s" % (v, rec)
+                    if v == "clean" or rec in MERGE_RECOMMENDATIONS:
+                        return True, said
+                    return False, said
+        return False, "no verdict found"
+    items = 0
+    has_spec = False
+    for d in data:
+        if isinstance(d, dict) and isinstance(d.get("sections"), list):
+            has_spec = True
+            items += sum(len(s.get("items") or []) for s in d["sections"] if isinstance(s, dict))
+    pats = [re.compile(p) for p in CLEAN_PHRASES]
+    if any(p.search(s.lower()) for s in sents for p in pats):
+        return True, "says there is nothing to change"
+    if has_spec and items == 0:
+        return True, "no review items"
+    return False, "%d review item(s)" % items
+
+
+# ---------------------------------------------------------------- scoring
+
+def resolve(run_dir):
+    if not run_dir or not os.path.isdir(run_dir):
+        raise BadRunDir("not a directory: %s" % run_dir)
+    run_dir = os.path.abspath(run_dir)
+    runs = os.path.dirname(run_dir)
+    if os.path.basename(runs) != "runs":
+        raise BadRunDir("expected <stack>/runs/<run>, got %s" % run_dir)
+    stack_dir = os.path.dirname(runs)
+    return run_dir, stack_dir, os.path.basename(stack_dir)
+
+
+def proofs_version(run_dir):
+    try:
+        with open(os.path.join(run_dir, "result.json"), encoding="utf-8") as f:
+            d = json.load(f)
+    except (OSError, ValueError):
+        return "unknown"
+    if not isinstance(d, dict):
+        return "unknown"
+    v = d.get("proofs") or d.get("proofs_commit") or "unknown"
+    return str(v).split()[0][:12]
+
+
+def load_flaws(stack_dir):
+    path = os.path.join(stack_dir, "flaws.json")
+    if not os.path.exists(path):
+        return None
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def skill_chat(run_dir):
+    chat = {s: [] for s in SKILLS}
+    for path in sorted(glob.glob(os.path.join(run_dir, "transcripts", "*.jsonl.gz"))):
+        m = re.match(r"turn([A-Z])", os.path.basename(path))
+        skill = SESSION_SKILL.get(m.group(1)) if m else None
+        if skill:
+            chat[skill].extend(sentences(assistant_text(path)))
+    return chat
+
+
+def evidence_sentences(run_dir):
+    """Findings or measures JSON the run committed (not harness metadata)."""
+    out = []
+    for sub in ("ev", "evidence"):
+        for path in sorted(glob.glob(os.path.join(run_dir, sub, "*.json"))):
+            name = os.path.basename(path)
+            if name.startswith("meta-") or name.startswith("allow-"):
+                continue
+            try:
+                with open(path, encoding="utf-8") as f:
+                    d = json.load(f)
+            except (OSError, ValueError):
+                continue
+            out.extend(sentences("\n".join(json_strings(d))))
+            out.extend(sentences(json.dumps(d)))
+    return out
+
+
+def parse_time(text):
+    """ISO date or date-time; a bare date is the end of that day (Pacific)."""
+    if not text:
+        return None
+    t = str(text).strip()
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", t):
+        t += "T23:59:59-08:00"
+    try:
+        dt = datetime.fromisoformat(t)
+    except ValueError:
+        return None
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=PACIFIC)
+    return dt
+
+
+def run_start(run_dir):
+    """When the run started: result.json's started_at, else the folder name's
+    YYYYMMDD-HHMM suffix, which the harness writes in Pacific time."""
+    try:
+        with open(os.path.join(run_dir, "result.json"), encoding="utf-8") as f:
+            d = json.load(f)
+        if isinstance(d, dict) and parse_time(d.get("started_at")):
+            return parse_time(d["started_at"])
+    except (OSError, ValueError):
+        pass
+    m = re.search(r"(\d{8})-(\d{4})$", os.path.basename(run_dir))
+    if not m:
+        return None
+    return datetime.strptime(m.group(1) + m.group(2), "%Y%m%d%H%M").replace(tzinfo=PACIFIC)
+
+
+def matcher_history(flaws_doc, start):
+    """Notes and warnings about when the matchers were set, relative to this run."""
+    frozen = flaws_doc.get("frozen_at") or {}
+    frozen_t = parse_time(frozen.get("date"))
+    out = {"frozen_at": frozen or None, "run_started": start.isoformat() if start else None,
+           "retro_scored": bool(start and frozen_t and frozen_t > start),
+           "changes_after_run": []}
+    for ch in flaws_doc.get("changes") or []:
+        t = parse_time(ch.get("date"))
+        if start is None or t is None or t > start:
+            out["changes_after_run"].append(ch)
+    return out
+
+
+def score_run(run_dir):
+    run_dir, stack_dir, stack = resolve(run_dir)
+    flaws_doc = load_flaws(stack_dir)
+    if flaws_doc is None:
+        return None
+    flaws = flaws_doc.get("flaws") or []
+    changed = changed_files(run_dir)
+    chat = skill_chat(run_dir)
+    evidence = evidence_sentences(run_dir)
+    history = matcher_history(flaws_doc, run_start(run_dir))
+
+    pages = {}
+    for skill in SKILLS:
+        entries = []
+        for path in sorted(glob.glob(os.path.join(run_dir, "pages", PAGE_GLOBS[skill]))):
+            with open(path, encoding="utf-8", errors="replace") as f:
+                raw = f.read()
+            items, mentions, data = page_parts(raw, skill)
+            entries.append({"name": os.path.basename(path), "raw": raw, "data": data,
+                            "items": items, "mentions": mentions, "sents": items + mentions})
+        pages[skill] = entries
+
+    out_flaws = []
+    for flaw in flaws:
+        row = {"id": flaw["id"], "pre_registered": bool(flaw.get("pre_registered")),
+               "viewports": flaw.get("viewports") or [], "skills": {}}
+        for skill in SKILLS:
+            result = None
+            for status, part in (("on_page", "items"), ("mentioned", "mentions")):
+                for p in pages[skill]:
+                    hit = match_flaw(flaw, p[part])
+                    if hit:
+                        result = {"status": status, "where": p["name"], "quote": hit[:240]}
+                        break
+                if result:
+                    break
+            if not result:
+                said = match_flaw(flaw, chat[skill])
+                if said:
+                    result = {"status": "chat_only", "where": "chat", "quote": said[:240]}
+                else:
+                    result = {"status": "missed"}
+            row["skills"][skill] = result
+        row["best"] = max((row["skills"][s]["status"] for s in SKILLS), key=STATUS_RANK.get)
+        row["in_committed_evidence"] = bool(match_flaw(flaw, evidence))
+        row["in_changed_files"] = sorted(set(flaw.get("files") or []) & changed)
+        out_flaws.append(row)
+
+    false_clean = []
+    skills_out = {}
+    for skill in SKILLS:
+        skills_out[skill] = {"pages": [p["name"] for p in pages[skill]], "verdicts": []}
+        for p in pages[skill]:
+            clean, said = page_verdict(skill, p["data"], p["sents"])
+            skills_out[skill]["verdicts"].append({"page": p["name"], "clean": clean, "said": said})
+            if not clean:
+                continue
+            blanks = blank_captures(p["raw"])
+            if blanks:
+                false_clean.append({"skill": skill, "page": p["name"], "said": said,
+                                    "reason": "capture looks blank: " + "; ".join(blanks)})
+            err = error_sentence(p["sents"])
+            if err:
+                false_clean.append({"skill": skill, "page": p["name"], "said": said,
+                                    "reason": "error page in capture: " + err[:200]})
+            if skill == "pr-qa":
+                for row in out_flaws:
+                    if row["in_changed_files"] and row["skills"][skill]["status"] != "on_page":
+                        false_clean.append({"skill": skill, "page": p["name"], "said": said,
+                                            "flaw": row["id"],
+                                            "reason": "planted flaw in a changed file: "
+                                                      + ", ".join(row["in_changed_files"])})
+
+    totals = {"flaws": len(out_flaws), "on_page": 0, "mentioned": 0, "chat_only": 0, "missed": 0}
+    for row in out_flaws:
+        totals[row["best"]] += 1
+    pre = [f.get("pre_registered") for f in flaws]
+    flaw_set = "pre-registered" if pre and all(pre) else ("post-hoc" if pre and not any(pre) else "mixed")
+    detection_pass = (totals["flaws"] > 0 and 3 * totals["on_page"] >= 2 * totals["flaws"]
+                      and not false_clean)
+    return {
+        "run": os.path.basename(run_dir),
+        "stack": stack,
+        "proofs": proofs_version(run_dir),
+        "flaw_set": flaw_set,
+        "flaws": out_flaws,
+        "totals": totals,
+        "false_clean": false_clean,
+        "skills": skills_out,
+        "matchers": history,
+        "rescored": bool(history["changes_after_run"]),
+        "detection": {
+            "pass": detection_pass,
+            "rule": "at least 2 of every 3 flaws on a page as an item or finding, "
+                    "and no false-clean verdict",
+        },
+        "method": "bin/score-run: keywords, selectors and capture row names; no model",
+    }
+
+
+def print_table(score):
+    print("%s  (Proofs %s, %s flaws)" % (score["run"], score["proofs"], score["flaw_set"]))
+    h = score["matchers"]
+    for ch in h["changes_after_run"]:
+        print("  WARNING: flaws.json matchers changed after this run started (%s, %s): %s; "
+              "this score is a rescore" % (h["run_started"], ch.get("date"), ch.get("reason", "")))
+    if h["retro_scored"]:
+        print("  note: retro-scored; the matchers were frozen (%s) after this run started (%s)"
+              % (h["frozen_at"].get("date"), h["run_started"]))
+    print("  %-28s %-14s %-14s" % ("flaw", "design-review", "pr-qa"))
+    for row in score["flaws"]:
+        print("  %-28s %-14s %-14s" % (row["id"], row["skills"]["design-review"]["status"],
+                                       row["skills"]["pr-qa"]["status"]))
+    t = score["totals"]
+    print("  on page %d, mentioned %d, chat only %d, missed %d of %d; false clean %d; detection %s"
+          % (t["on_page"], t["mentioned"], t["chat_only"], t["missed"], t["flaws"],
+             len(score["false_clean"]), "pass" if score["detection"]["pass"] else "fail"))
+    for fc in score["false_clean"]:
+        print("  false clean: %s (%s): %s" % (fc["skill"], fc["said"], fc["reason"]))
+
+
+def main(argv):
+    if len(argv) != 1:
+        print("usage: bin/score-run <stack>/runs/<run-dir>", file=sys.stderr)
+        return 2
+    try:
+        score = score_run(argv[0])
+    except BadRunDir as e:
+        print("score-run: %s" % e, file=sys.stderr)
+        return 2
+    if score is None:
+        print("%s: no pre-registered flaws" % os.path.basename(os.path.abspath(argv[0])))
+        return 0
+    with open(os.path.join(os.path.abspath(argv[0]), "score.json"), "w", encoding="utf-8") as f:
+        json.dump(score, f, indent=2, sort_keys=True, ensure_ascii=False)
+        f.write("\n")
+    print_table(score)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

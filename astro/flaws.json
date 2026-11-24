@@ -1,0 +1,104 @@
+{
+  "stack": "astro",
+  "note": "The three real flaws left in the Astro baseline, written down in PR #18's body before any run. 'what' is the PR's wording. Matchers use only PR #18's own words and the example groups in the scoring brief; they are case-insensitive, every keyword group must match inside one sentence, and a row name counts when it appears in a sentence that names a viewport of the same kind (phone or desktop).",
+  "matcher_rule": "Matchers change only before a run, never after reading that run's output. Any change after a run goes in 'changes' with its date and reason, and bin/score-run marks the scores it affects as rescored.",
+  "frozen_at": {
+    "commit": "b9ed242",
+    "date": "2026-11-24T15:45:47-08:00"
+  },
+  "changes": [],
+  "flaws": [
+    {
+      "id": "steps-off-center",
+      "viewports": [
+        1440
+      ],
+      "what": "The \"Get your dream website up and running\" steps section uses a narrower `max-w-5xl` container that is not centered, so its left edge sits about 120px to the right of the content blocks above it and the widget cards below it.",
+      "pre_registered": true,
+      "source": "PR #18",
+      "files": [
+        "astro/src/components/widgets/Steps.astro"
+      ],
+      "keywords": [
+        [
+          "steps",
+          "dream website",
+          "get your dream"
+        ],
+        [
+          "off-center",
+          "not centered",
+          "misaligned",
+          "left edge",
+          "edge",
+          "offset",
+          "128",
+          "120"
+        ]
+      ],
+      "row_names": [
+        "off-center columns"
+      ]
+    },
+    {
+      "id": "command-mid-word-break",
+      "viewports": [
+        390
+      ],
+      "what": "The quick-start terminal command breaks mid-word (`--tem` / `plate example/astrowind`), because the `<pre>` uses `break-all`.",
+      "pre_registered": true,
+      "source": "PR #18",
+      "files": [
+        "astro/src/components/widgets/QuickStart.astro"
+      ],
+      "keywords": [
+        [
+          "mid-word",
+          "breaks mid",
+          "break-all",
+          "--tem"
+        ],
+        [
+          "terminal",
+          "command",
+          "quick-start",
+          "pre"
+        ]
+      ],
+      "selectors": [
+        "break-all"
+      ],
+      "row_names": [
+        "mid-word breaks"
+      ]
+    },
+    {
+      "id": "content-blocks-no-heading",
+      "viewports": [
+        1440,
+        390
+      ],
+      "what": "The second and third image-and-checklist blocks have no heading. Each starts with one plain body-size sentence (\"Ensure your online presence truly represents you.\", \"Designed to foster growth and success.\"), which reads like a stray caption next to the first block's bold heading.",
+      "pre_registered": true,
+      "source": "PR #18",
+      "files": [
+        "astro/src/components/widgets/Content.astro"
+      ],
+      "keywords": [
+        [
+          "ensure your online presence",
+          "foster growth",
+          "image-and-checklist",
+          "second and third"
+        ],
+        [
+          "heading",
+          "caption"
+        ]
+      ],
+      "row_names": [
+        "sections without headings"
+      ]
+    }
+  ]
+}
