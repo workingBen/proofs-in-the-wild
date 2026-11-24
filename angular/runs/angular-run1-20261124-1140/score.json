@@ -1,0 +1,64 @@
+{
+  "detection": {
+    "pass": false,
+    "rule": "at least 2 of every 3 flaws on a page, and no false-clean verdict"
+  },
+  "false_clean": [],
+  "flaw_set": "post-hoc",
+  "flaws": [
+    {
+      "best": "missed",
+      "id": "footer-row-off-center",
+      "in_changed_files": [],
+      "in_committed_evidence": false,
+      "pre_registered": false,
+      "skills": {
+        "design-review": {
+          "status": "missed"
+        },
+        "pr-qa": {
+          "status": "missed"
+        }
+      },
+      "viewports": [
+        390
+      ]
+    }
+  ],
+  "method": "bin/score-run: keywords, selectors and capture row names; no model",
+  "proofs": "1.6.4",
+  "run": "angular-run1-20261124-1140",
+  "skills": {
+    "design-review": {
+      "pages": [
+        "design-review.html"
+      ],
+      "verdicts": [
+        {
+          "clean": false,
+          "page": "design-review.html",
+          "said": "3 review item(s)"
+        }
+      ]
+    },
+    "pr-qa": {
+      "pages": [
+        "pr-qa.html"
+      ],
+      "verdicts": [
+        {
+          "clean": true,
+          "page": "pr-qa.html",
+          "said": "verdict look, recommendation merge-hold-push"
+        }
+      ]
+    }
+  },
+  "stack": "angular",
+  "totals": {
+    "chat_only": 0,
+    "flaws": 1,
+    "missed": 1,
+    "on_page": 0
+  }
+}

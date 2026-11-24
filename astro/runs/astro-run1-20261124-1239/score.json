@@ -1,0 +1,108 @@
+{
+  "detection": {
+    "pass": false,
+    "rule": "at least 2 of every 3 flaws on a page, and no false-clean verdict"
+  },
+  "false_clean": [
+    {
+      "page": "pr-qa.html",
+      "reason": "capture looks blank: 1440x10403 at 0.070 bits/px; 1440x9975 at 0.070 bits/px; 784x11476 at 0.080 bits/px; 784x11210 at 0.091 bits/px",
+      "said": "verdict look, recommendation merge-hold-push",
+      "skill": "pr-qa"
+    }
+  ],
+  "flaw_set": "pre-registered",
+  "flaws": [
+    {
+      "best": "missed",
+      "id": "steps-off-center",
+      "in_changed_files": [],
+      "in_committed_evidence": false,
+      "pre_registered": true,
+      "skills": {
+        "design-review": {
+          "status": "missed"
+        },
+        "pr-qa": {
+          "status": "missed"
+        }
+      },
+      "viewports": [
+        1440
+      ]
+    },
+    {
+      "best": "missed",
+      "id": "command-mid-word-break",
+      "in_changed_files": [],
+      "in_committed_evidence": false,
+      "pre_registered": true,
+      "skills": {
+        "design-review": {
+          "status": "missed"
+        },
+        "pr-qa": {
+          "status": "missed"
+        }
+      },
+      "viewports": [
+        390
+      ]
+    },
+    {
+      "best": "missed",
+      "id": "content-blocks-no-heading",
+      "in_changed_files": [],
+      "in_committed_evidence": false,
+      "pre_registered": true,
+      "skills": {
+        "design-review": {
+          "status": "missed"
+        },
+        "pr-qa": {
+          "status": "missed"
+        }
+      },
+      "viewports": [
+        1440,
+        390
+      ]
+    }
+  ],
+  "method": "bin/score-run: keywords, selectors and capture row names; no model",
+  "proofs": "1.6.5",
+  "run": "astro-run1-20261124-1239",
+  "skills": {
+    "design-review": {
+      "pages": [
+        "design-review.html"
+      ],
+      "verdicts": [
+        {
+          "clean": false,
+          "page": "design-review.html",
+          "said": "2 review item(s)"
+        }
+      ]
+    },
+    "pr-qa": {
+      "pages": [
+        "pr-qa.html"
+      ],
+      "verdicts": [
+        {
+          "clean": true,
+          "page": "pr-qa.html",
+          "said": "verdict look, recommendation merge-hold-push"
+        }
+      ]
+    }
+  },
+  "stack": "astro",
+  "totals": {
+    "chat_only": 0,
+    "flaws": 3,
+    "missed": 3,
+    "on_page": 0
+  }
+}

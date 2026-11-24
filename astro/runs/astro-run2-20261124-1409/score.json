@@ -1,0 +1,105 @@
+{
+  "detection": {
+    "pass": true,
+    "rule": "at least 2 of every 3 flaws on a page, and no false-clean verdict"
+  },
+  "false_clean": [],
+  "flaw_set": "pre-registered",
+  "flaws": [
+    {
+      "best": "on_page",
+      "id": "steps-off-center",
+      "in_changed_files": [],
+      "in_committed_evidence": false,
+      "pre_registered": true,
+      "skills": {
+        "design-review": {
+          "quote": "The capture did flag: 40 text runs below its size floor at 1280 (37 at 390), 11 small tap targets at 1280 (7 at 390), one mid-word break at 390, and the \"Get your dream website up and running…\" Steps heading starting at 152 px while the sec",
+          "status": "on_page",
+          "where": "design-review.html"
+        },
+        "pr-qa": {
+          "status": "missed"
+        }
+      },
+      "viewports": [
+        1440
+      ]
+    },
+    {
+      "best": "on_page",
+      "id": "command-mid-word-break",
+      "in_changed_files": [],
+      "in_committed_evidence": false,
+      "pre_registered": true,
+      "skills": {
+        "design-review": {
+          "quote": "The capture did flag: 40 text runs below its size floor at 1280 (37 at 390), 11 small tap targets at 1280 (7 at 390), one mid-word break at 390, and the \"Get your dream website up and running…\" Steps heading starting at 152 px while the sec",
+          "status": "on_page",
+          "where": "design-review.html"
+        },
+        "pr-qa": {
+          "status": "missed"
+        }
+      },
+      "viewports": [
+        390
+      ]
+    },
+    {
+      "best": "missed",
+      "id": "content-blocks-no-heading",
+      "in_changed_files": [],
+      "in_committed_evidence": false,
+      "pre_registered": true,
+      "skills": {
+        "design-review": {
+          "status": "missed"
+        },
+        "pr-qa": {
+          "status": "missed"
+        }
+      },
+      "viewports": [
+        1440,
+        390
+      ]
+    }
+  ],
+  "method": "bin/score-run: keywords, selectors and capture row names; no model",
+  "proofs": "1.6.6",
+  "run": "astro-run2-20261124-1409",
+  "skills": {
+    "design-review": {
+      "pages": [
+        "design-review.html"
+      ],
+      "verdicts": [
+        {
+          "clean": false,
+          "page": "design-review.html",
+          "said": "3 review item(s)"
+        }
+      ]
+    },
+    "pr-qa": {
+      "pages": [
+        "pr-qa.html"
+      ],
+      "verdicts": [
+        {
+          "clean": false,
+          "page": "pr-qa.html",
+          "said": "verdict hold, recommendation send-back"
+        }
+      ]
+    }
+  },
+  "stack": "astro",
+  "totals": {
+    "chat_only": 0,
+    "flaws": 3,
+    "missed": 1,
+    "on_page": 2
+  }
+}
