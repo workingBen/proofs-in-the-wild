@@ -25,6 +25,7 @@ const metadata = {
 
   <Hero
     tagline="Free & open source"
+    compact
     actions={[
       {
         variant: 'primary',
@@ -39,16 +40,15 @@ const metadata = {
   >
     <Fragment slot="title">
       Free template for <span class="hidden xl:inline">creating websites with</span>
-      <span class="text-accent dark:text-white"> Astro v7</span> + Tailwind CSS
+      <span class="text-accent dark:text-white whitespace-nowrap"> Astro v7</span> + Tailwind CSS
     </Fragment>
 
     <Fragment slot="subtitle">
-      <span class="hidden sm:inline">
-        <span class="font-semibold">AstroWind</span> is a free, customizable and production-ready template for Astro v7 +
-        Tailwind CSS v4.</span
-      >
-      <span class="block mb-1 sm:hidden font-bold text-blue-600">AstroWind: Production-ready.</span>
-      Suitable for Startups, Small Business, SaaS websites, Professional Portfolios, Marketing websites, Landing Pages & Blogs.
+      <span class="hidden sm:inline">A free, production-ready template for Startups, SaaS, portfolios and blogs.</span>
+      <span class="sm:hidden">
+        <span class="block mb-1 font-bold text-blue-600">AstroWind: Production-ready.</span>
+        Suitable for Startups, Small Business, SaaS websites, Professional Portfolios, Marketing websites, Landing Pages & Blogs.
+      </span>
     </Fragment>
   </Hero>
 

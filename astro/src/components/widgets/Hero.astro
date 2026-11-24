@@ -9,6 +9,7 @@ const {
   subtitle = await Astro.slots.render('subtitle'),
   tagline,
   badge,
+  compact = false,
 
   content = await Astro.slots.render('content'),
   actions = await Astro.slots.render('actions'),
@@ -33,7 +34,7 @@ const imageWhole = imageAspect === 'auto';
   <div class="relative max-w-7xl mx-auto px-4 sm:px-6">
     <div class="pt-0 md:pt-[76px] pointer-events-none"></div>
     <div class="py-12 md:py-20">
-      <div class="text-center pb-10 md:pb-16 max-w-5xl mx-auto">
+      <div class:list={['text-center pb-10 max-w-5xl mx-auto', compact ? 'md:pb-8' : 'md:pb-16']}>
         {
           badge && (
             <span class="inline-block mb-4 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-primary dark:bg-primary/25 dark:text-blue-200 intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade">
@@ -52,7 +53,10 @@ const imageWhole = imageAspect === 'auto';
         {
           title && (
             <h1
-              class="text-5xl md:text-6xl font-bold leading-tighter tracking-tighter mb-4 font-heading text-heading intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade"
+              class:list={[
+                'text-5xl font-bold leading-tighter tracking-tighter mb-4 font-heading text-heading intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade',
+                compact ? 'md:text-5xl' : 'md:text-6xl',
+              ]}
               set:html={title}
             />
           )
@@ -89,7 +93,13 @@ const imageWhole = imageAspect === 'auto';
       >
         {
           image && (
-            <div class="relative m-auto max-w-5xl">
+            <div
+              class:list={[
+                'relative m-auto max-w-5xl',
+                compact &&
+                  'md:overflow-hidden md:max-h-[260px] md:rounded-2xl md:p-4 md:bg-[radial-gradient(60%_60%_at_20%_20%,rgb(129_140_248/0.28),transparent_65%),radial-gradient(50%_50%_at_85%_25%,rgb(244_114_182/0.22),transparent_65%)] md:bg-slate-50 dark:md:bg-slate-900/40',
+              ]}
+            >
               {typeof image === 'string' ? (
                 <Fragment set:html={image} />
               ) : (

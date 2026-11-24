@@ -207,6 +207,8 @@ export interface Hero extends Omit<Headline, 'classes'>, Omit<Widget, 'isDark' |
   content?: string;
   actions?: string | CallToAction[];
   image?: string | HeroImage;
+  /** From `md` up: smaller headline, tighter spacing, and the image cropped inside a soft gradient card so it shows above the fold. Phones are unchanged. */
+  compact?: boolean;
 }
 
 export interface Stats extends Omit<Headline, 'classes'>, Widget {
