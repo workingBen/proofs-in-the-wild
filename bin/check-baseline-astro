@@ -1,0 +1,149 @@
+#!/usr/bin/env bash
+# Baseline check: the astro/ app installs, starts on port 3317 with no .env,
+# serves / with HTTP 200, and actually renders the landing page in a browser.
+#
+# Astro renders the page on the server, so the HTML already holds the copy; the
+# browser step is there for what the HTML alone cannot prove: that Tailwind's
+# CSS loaded (the "Get template" button is the theme's blue), that the Inter
+# font came from the local @fontsource package, that the page makes no request
+# to any host other than localhost, and that there are no uncaught page errors.
+# It checks the hero, the six features, the timeline, the six FAQs, the four
+# stats and the footer.
+#
+# --ignore-lock: Astro 7's `astro dev` moves itself into the background when it
+# detects an AI agent (Claude Code, Cursor and others) and returns at once, so
+# this script could neither wait on it nor stop it. --ignore-lock keeps it in
+# the foreground as a child process this script owns and kills on exit.
+#
+# Playwright: set PLAYWRIGHT_DIR to a playwright package directory, or install
+# it where the Proofs skills keep it:
+#   npm install --prefix ~/.cache/proofs-playwright playwright
+#   ~/.cache/proofs-playwright/node_modules/.bin/playwright install chromium
+set -u
+
+PORT=3317
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+SRC="$ROOT/astro"
+PLAYWRIGHT_DIR="${PLAYWRIGHT_DIR:-$HOME/.cache/proofs-playwright/node_modules/playwright}"
+
+if [ ! -f "$SRC/package.json" ]; then
+  echo "FAIL: $SRC/package.json does not exist" >&2
+  exit 1
+fi
+
+if [ ! -f "$PLAYWRIGHT_DIR/package.json" ]; then
+  echo "FAIL: Playwright not found at $PLAYWRIGHT_DIR (set PLAYWRIGHT_DIR; see the comment at the top of this script)" >&2
+  exit 1
+fi
+
+if curl -s -o /dev/null --max-time 2 "http://localhost:$PORT/"; then
+  echo "FAIL: something is already listening on port $PORT; not touching it" >&2
+  exit 1
+fi
+
+TMP="$(mktemp -d "${TMPDIR:-/tmp}/baseline-astro.XXXXXX")"
+SERVER_PID=""
+
+cleanup() {
+  if [ -n "$SERVER_PID" ]; then
+    # Stop astro and anything it started; give it up to 5 s before forcing it.
+    pkill -P "$SERVER_PID" 2>/dev/null
+    kill "$SERVER_PID" 2>/dev/null
+    for _ in 1 2 3 4 5; do kill -0 "$SERVER_PID" 2>/dev/null || break; sleep 1; done
+    pkill -9 -P "$SERVER_PID" 2>/dev/null
+    kill -9 "$SERVER_PID" 2>/dev/null
+  fi
+  rm -rf "$TMP"
+}
+trap cleanup EXIT
+
+# Temp copy, without build output, caches, dependencies or any .env file.
+mkdir "$TMP/app"
+(cd "$SRC" && tar --exclude=node_modules --exclude=.astro --exclude=dist --exclude='.env*' \
+  --exclude=baseline-screens -cf - .) | (cd "$TMP/app" && tar -xf -)
+cd "$TMP/app" || exit 1
+
+if [ -f package-lock.json ]; then
+  npm ci --no-audit --no-fund >"$TMP/install.log" 2>&1 || { tail -20 "$TMP/install.log" >&2; echo "FAIL: npm ci" >&2; exit 1; }
+else
+  npm install --no-audit --no-fund >"$TMP/install.log" 2>&1 || { tail -20 "$TMP/install.log" >&2; echo "FAIL: npm install" >&2; exit 1; }
+fi
+
+# ASTRO_TELEMETRY_DISABLED: never send usage telemetry from a check run.
+env -u NODE_ENV ASTRO_TELEMETRY_DISABLED=1 ./node_modules/.bin/astro dev --ignore-lock --port "$PORT" >"$TMP/dev.log" 2>&1 &
+SERVER_PID=$!
+disown "$SERVER_PID" 2>/dev/null
+
+code=""
+for _ in $(seq 1 120); do
+  code="$(curl -s -o "$TMP/home.html" -w '%{http_code}' --max-time 30 "http://localhost:$PORT/" || true)"
+  [ "$code" = "200" ] && break
+  sleep 1
+done
+
+if [ "$code" != "200" ]; then
+  tail -30 "$TMP/dev.log" >&2
+  echo "FAIL: / never returned 200 within 120 s (last status: ${code:-none})" >&2
+  exit 1
+fi
+bytes="$(wc -c <"$TMP/home.html" | tr -d ' ')"
+
+if ! grep -q 'Free template for' "$TMP/home.html"; then
+  echo "FAIL: / returned 200 but the HTML has no hero headline" >&2
+  exit 1
+fi
+
+cat >"$TMP/render.cjs" <<'JS'
+const { chromium } = require(process.env.PLAYWRIGHT_DIR);
+(async () => {
+  const browser = await chromium.launch({ args: ["--disable-features=MacAppCodeSignClone"] });
+  try {
+    const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+    const errors = [];
+    const outside = new Set();
+    page.on("pageerror", (e) => errors.push(e.message));
+    page.on("request", (r) => {
+      const u = new URL(r.url());
+      if (!["localhost", "127.0.0.1"].includes(u.hostname) && !["data:", "blob:"].includes(u.protocol)) outside.add(u.host);
+    });
+    await page.goto(process.env.URL, { waitUntil: "networkidle", timeout: 60000 });
+    await page.locator("h1").first().waitFor({ timeout: 30000 });
+    await page.evaluate(() => document.fonts.ready);
+    const body = (await page.locator("body").innerText()).replace(/\s+/g, " ");
+    const features = await page.locator("#features h3").count();
+    const faqs = await page.locator("#faqs details").count();
+    const stats = await page.locator("#stats .text-primary").count();
+    const button = await page.locator("a", { hasText: "Get template" }).first().evaluate((el) => getComputedStyle(el).backgroundColor);
+    const inter = await page.evaluate(() => [...document.fonts].some((f) => f.family.replace(/"/g, "") === "Inter Variable" && f.status === "loaded"));
+    const problems = [];
+    for (const text of ["Free template for", "One command. That is the whole setup.", "What you get with AstroWind", "Get your dream website", "Most used widgets", "One template, since 2022", "Frequently Asked Questions", "Lighthouse score", "Made by"]) {
+      if (!body.includes(text)) problems.push(`no "${text}" on the page`);
+    }
+    if (features < 6) problems.push(`only ${features} features (expected 6)`);
+    if (faqs < 6) problems.push(`only ${faqs} FAQs (expected 6)`);
+    if (stats < 4) problems.push(`only ${stats} stats (expected 4)`);
+    // The theme's primary is rgb(1 97 239); without Tailwind's CSS the button has no fill.
+    if (button !== "rgb(1, 97, 239)") problems.push(`"Get template" background is ${button}, so the Tailwind CSS did not load`);
+    if (!inter) problems.push("the Inter Variable font did not load");
+    if (outside.size) problems.push(`requests left localhost: ${[...outside].join(", ")}`);
+    if (errors.length) problems.push(`page errors: ${errors.join(" | ")}`);
+    if (problems.length) {
+      console.error(problems.join("\n"));
+      process.exit(1);
+    }
+    console.log(`rendered hero, ${features} features, timeline, ${faqs} FAQs, ${stats} stats, footer; primary ${button}; Inter loaded; no requests off localhost`);
+  } finally {
+    await browser.close();
+  }
+})().catch((e) => { console.error(e.message); process.exit(1); });
+JS
+
+if ! render="$(PLAYWRIGHT_DIR="$PLAYWRIGHT_DIR" URL="http://localhost:$PORT/" node "$TMP/render.cjs" 2>&1)"; then
+  echo "$render" >&2
+  tail -30 "$TMP/dev.log" >&2
+  echo "FAIL: / returned 200 ($bytes bytes of HTML) but the page did not render" >&2
+  exit 1
+fi
+
+echo "PASS: / returned 200 ($bytes bytes of HTML); in Chromium: $render"
+exit 0
