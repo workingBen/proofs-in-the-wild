@@ -1,0 +1,13 @@
+DENIALS:
+
+
+RESULT:
+The working log is built and open in your browser. The self-check passed, with no problems at desktop or phone width.
+
+- **File:** `.proofs/pages/session.html`. To reopen it, run `open .proofs/pages/session.html` from the project folder.
+- **Spec:** `.proofs/session.json` is the source. I'll update it and rebuild the page as the session goes on.
+- **Name:** I called the session `react-router-run1` because you hadn't named it. Tell me if you want a different name.
+- **Contents:** It has one entry so far (page started, branch clean, no app work yet). Nothing is waiting on you.
+- **Publishing:** I saved it as a local file rather than a published artifact, because I don't have a publishing tool in this session. Ticks and notes stay in your browser. Use **Copy my replies** to send them back to me.
+
+What would you like me to work on next? I'll add a log entry for each meaningful step.

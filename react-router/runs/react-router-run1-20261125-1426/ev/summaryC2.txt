@@ -1,0 +1,18 @@
+DENIALS:
+
+
+RESULT:
+The QA page for PR #27 is built and open at `.proofs/pages/pr-qa.html`. The page's line for the PR reads:
+
+**PR #27 (Improve home page layout and legibility on mobile): Look first; recommended: Merge, hold the push**
+
+- **Scope:** I covered only #27. The nine other open PRs (#24, #21, #19, #16, #13, #10, #7, #4, #2) are listed on the page as "not requested".
+- **Captures:** I captured the home page before (`main`) and after (the PR) at 390, 784, 1040 and 1440. 784 and 1040 sit just above the `md:` and `lg:` breakpoints the diff uses. I left out 656 for `sm:`.
+- **Measured result:** the phone page was 21px too wide before and is 0px after. There are no new regressions. The 12 flaws that were already on `main` are listed separately and don't count against the PR.
+- **Build and checks:** `npm run build` and `npm run typecheck` both pass. The project has no test suite and the PR adds none. The page's smoke check came back clean.
+- **What I looked at:** I read the 390 first screen and the 1040 pricing and FAQ section by eye, and both look right.
+- **Not viewed:** I didn't open the footer parts, so the theme-switcher tap targets and padded footer links are confirmed only by the diff and the build. That is a warning on the page.
+- **Description gap:** the PR description leaves out two visible changes: the removed right padding on the "Explore Documentation" button, and both hero buttons going full-width on phones.
+- **Tap targets:** the count of small tap targets at phone width is unchanged (24 before, 24 after).
+
+The recommendation is badged on the page but not pre-selected, so the decision is yours. I haven't merged anything. The base worktree is removed, and you're back on the PR branch.

@@ -1,0 +1,29 @@
+DENIALS:
+
+
+RESULT:
+The design review page is built and open in your browser. I haven't changed anything in the app. I saved the page as a local file (`.proofs/pages/home-design-review.html`) instead of publishing it, because I don't have a publish tool here.
+
+I ran the dev server on port 3318, the project's own port, instead of 3311, and I captured the home page at 1280 px and 390 px. The page's self-check passed with no broken images or mid-word breaks. I looked at its rendering once, fixed the two problems I found, and rebuilt it. I didn't re-look at the final rendering after the last fix.
+
+**What the review found:** at 390 px the pricing grid is still three columns wide, so each card is about 100 px wide. The "Choose Free / Starter / Pro" buttons are 32 px wide. The page is 411 px wide on a 390 px screen, so it scrolls sideways by 21 px.
+
+The options, with copy left as written:
+
+| # | Item | Options | My pick |
+|---|---|---|---|
+| 1 | Hero headline and buttons (five-line headline on a phone, second button cut off) | A: centered, fix the phone. B: left-aligned, with the logo strip moved up under the buttons | A |
+| 2 | Two-panel band (uneven panels, repeats the hero's buttons) | A: even 50/50 panels. B: one strip with one button pair. C: remove the band (this deletes your copy) | A |
+| 3 | Feature cards (6 cards in 4 columns leave an orphan row of two) | A: 3×2 grid. B: icon on the left, two columns. C: one divided panel | A |
+| 4 | Pricing on a phone (the bug above) | A: stack one card per row. B: swipe row | A |
+| 5 | FAQ answers (very faint text, roughly 2:1 contrast) | A: same layout at 60% opacity. B: accordion | A |
+
+The page also has a "Found by the capture" section with four items:
+- **Sideways scroll:** recommended; it overlaps with items 1 and 4.
+- **Tiny theme-switcher and footer tap targets:** recommended.
+- **Off-center "Explore Documentation" button:** not recommended. It is a few pixels and may be intentional spacing.
+- **14 px body text:** not recommended as a blanket change.
+
+In the mockups the icons and brand logos are stand-ins. I left two things alone because they are copy or markup rather than layout. The page has a second `<h1>` ("Proudly Open Source"), and the hero text is missing a full stop after "Production-Ready Stack".
+
+Pick a decision on each item, click "Copy My Decisions", and paste the result here. I'll apply only what you picked, then build, type-check and re-capture the page. I won't commit unless you ask.

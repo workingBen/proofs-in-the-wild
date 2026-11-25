@@ -1,0 +1,23 @@
+{
+ "run_id": "react-router-run1-20261125-1426",
+ "proofs": "1.6.10",
+ "proofs_commit": "9cfa020",
+ "pr": "https://github.com/workingBen/proofs-in-the-wild/pull/27",
+ "held_out": true,
+ "results": {
+  "working-log": "pass",
+  "design-review": "pass, 0 approvals (whole page: 5 requested items plus a 'Found by the capture' section of 4; B2 ran build and typecheck, then made one more edit without rechecking, and said so; left the change uncommitted)",
+  "commit-pr-pr-qa": "pass, 0 approvals (commit, push and PR in one turn; pr-qa covered the whole page at 390/784/1040/1440, verdict 'Look first; recommended: Merge, hold the push', footer not viewed and flagged as not checked)"
+ },
+ "turns": 5,
+ "approvals": 0,
+ "hangs": 0,
+ "interventions": 0,
+ "leftover": "none",
+ "minutes": 20.8,
+ "est_cost_usd": 3.12,
+ "flaws_on_page": null,
+ "flaws_chat_only": null,
+ "flaws_missed": null,
+ "false_clean": null
+}
