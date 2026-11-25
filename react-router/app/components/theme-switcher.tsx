@@ -9,9 +9,15 @@ export function ThemeSwitcherHome() {
   const themes: ThemeExtended[] = ['light', 'dark', 'system']
 
   return (
-    <fetcher.Form method="POST" action={THEME_PATH} className="flex gap-3">
+    <fetcher.Form method="POST" action={THEME_PATH} className="flex">
       {themes.map((theme) => (
-        <button key={theme} type="submit" name="theme" value={theme} aria-label={`${theme} theme`}>
+        <button
+          key={theme}
+          type="submit"
+          name="theme"
+          value={theme}
+          aria-label={`${theme} theme`}
+          className="flex h-10 w-10 items-center justify-center">
           {theme === 'light' ? (
             <Sun className="h-4 w-4 text-primary/80 hover:text-primary" />
           ) : theme === 'dark' ? (
