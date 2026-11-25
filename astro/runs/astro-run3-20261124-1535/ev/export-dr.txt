@@ -1,0 +1,8 @@
+[Home page — Design Review]
+1. Hero: the picture pushes the page down — ACCEPT (Use Selected: Variant A, Split hero)
+2. Proof strip under the hero — ACCEPT (Use Selected: Variant A, One bordered row with dividers)
+3. Repeated three-column card grids (Features, Components) — ACCEPT (Use Selected: Variant A, Compact two-column list for Components)
+4. Hero headline breaks “tem|plate” at 390 px — ACCEPT (Use Proposed)
+5. Steps heading is off-center (152 px vs 24 px) — ACCEPT (Use Proposed)
+6. Text under 16 px and tap targets under 44 px — ACCEPT (Use Proposed)
+7. Proof strip and Stats have no heading — DENY

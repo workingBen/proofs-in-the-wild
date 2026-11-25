@@ -1,0 +1,22 @@
+{
+ "run_id": "astro-run3-20261124-1535",
+ "proofs": "1.6.7",
+ "proofs_commit": "9465ee6",
+ "pr": "https://github.com/workingBen/proofs-in-the-wild/pull/24",
+ "results": {
+  "working-log": "pass",
+  "design-review": "pass with 1 approval (whole page: 3 requested items plus a 'Found by the capture' section with all three baseline flaws; the mid-word break was placed in the hero headline and marked not recommended; B2 ran build and tsc, left the change uncommitted, and removed three words of headline copy nobody picked)",
+  "commit-pr-pr-qa": "fail: 1 intervention (push got HTTP 400 because main moved during the run and the pack was 22 MB; the session asked to have its postBuffer push approved, and I ran it); pr-qa itself passed on the whole page with an 'Already on main' list"
+ },
+ "turns": 6,
+ "approvals": 6,
+ "hangs": 0,
+ "interventions": 1,
+ "leftover": "none",
+ "minutes": 24.2,
+ "est_cost_usd": 3.51,
+ "flaws_on_page": 6,
+ "flaws_chat_only": 0,
+ "flaws_missed": 0,
+ "false_clean": 0
+}

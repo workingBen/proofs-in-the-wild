@@ -1,0 +1,16 @@
+DENIALS:
+{"command": "git log -1 --format=%h\\ %s; git push -u origin HEAD 2>&1 | tail -5"}
+{"command": "git remote -v | head -2; git ls-remote --heads origin 2>&1 | head -5; git count-objects -vH | grep size-pack"}
+{"command": "git -c http.postBuffer=524288000 push -u origin HEAD 2>&1 | tail -5"}
+{"command": "git -c http.postBuffer=524288000 push -u origin HEAD"}
+{"command": "git -c http.postBuffer=524288000 push -u origin HEAD"}
+
+RESULT:
+The commit is done, but I couldn't push it or open the pull request.
+
+- **Commit:** `b03219e` "Astro run 3: update landing page widgets and types" is on `run/astro-run3-20261124-1535`. It includes the 10 modified files and the Co-Authored-By line.
+- **Push:** the first two attempts of `git push -u origin HEAD` to `https://github.com/workingBen/proofs-in-the-wild.git` failed with `HTTP 400` and "remote end hung up unexpectedly". The commit is small, so I don't know the cause.
+- **Retry:** I tried again with `http.postBuffer` raised to 500 MB. That command needs your approval and was not run, so I stopped there.
+- **Pull request:** not created, because the branch isn't on the remote yet.
+
+You could approve the larger-buffer push, or run `git push -u origin HEAD` yourself and check your GitHub credentials. Tell me once it's pushed, or approve the retry, and I'll open the PR against `main`.
