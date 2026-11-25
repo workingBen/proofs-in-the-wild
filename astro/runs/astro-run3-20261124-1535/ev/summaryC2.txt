@@ -1,0 +1,7 @@
+DENIALS:
+
+
+RESULT:
+I opened the pull request: https://github.com/workingBen/proofs-in-the-wild/pull/24
+
+It targets `main` from `run/astro-run3-20261124-1535` and covers the landing page widgets, `index.astro` and `types.d.ts`.

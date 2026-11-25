@@ -1,0 +1,22 @@
+DENIALS:
+
+
+RESULT:
+I ran QA on PR #24 and built the page, which is open now. The page's own line for the PR is: **PR #24 (Astro run 3: update landing page widgets and types): Look first; recommended: Merge, hold the push**
+
+The page passed its smoke check. I covered only #24, so the other eight open PRs (#21, #19, #16, #13, #10, #7, #4, #2) are listed on the page as "not requested".
+
+The checks and what I saw:
+- **Build:** `npm run build` passes.
+- **Type check:** `npx tsc --noEmit` fails with 5 errors. They are all missing Node typings in `astro.config.ts` and `vendor/integration`, none in files the PR changes. The `types.d.ts` change is not among them, but the check isn't clean.
+- **Before/after captures:** I took 390, 656, 1040 and 1440 against current `origin/main`.
+- **Text size:** text below the size floor dropped from 40 to 10 at 1440, and from 37 to 8 at 390.
+- **Phone fixes:** the quick-start command no longer breaks mid-word at 390, and the 3-cell social-proof strip fits cleanly with no sideways scroll.
+- **Desktop fix:** the off-center steps column at 1440 is fixed.
+- **New warnings:** three footer links ("FAQs", "SaaS", "About") are 37–43px wide, though now 48px tall. "Made by" and "Example Studio" are flagged at 14px. The proof strip has no heading at 390.
+- **Description:** the PR description lists the files but not the visible changes. It doesn't mention the split hero at 1040+, the Features2 cards becoming a list, the new `shortLabel` field, the shortened headline or the wider Steps container.
+- **Not checked:** dark mode, hover states, the mobile menu, and widths 784, 1280 and 1552. The PR adds no tests, and the project has none.
+
+I recommended "merge, hold the push" because the new tap-target warnings are only narrow links that are now tall enough to tap. The page badges this recommendation but doesn't pre-select it, so you choose.
+
+The base worktree is removed, and `.proofs/` is git-excluded.

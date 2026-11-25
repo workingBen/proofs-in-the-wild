@@ -1,0 +1,26 @@
+DENIALS:
+
+
+RESULT:
+I built picks 1–6 in the working tree and left them uncommitted. Pick 7, the hidden headings, is untouched because you denied it. The build passes, and I captured the real page at 390, 656, 784, 1040, 1280 and 1440 px.
+
+**What changed**
+- **Pick 1, split hero.** From `lg` (1040 px) up it's text left and picture right, and below that it stacks as before. The headline is `text-4xl` on phones. I also removed the "creating websites with" span from the headline in `index.astro`, because it only appeared at `xl` and would crowd the narrower column. The 1280 px page is now 9,684 px tall, down from 10,403.
+- **Pick 2, proof strip.** It's now one bordered row with dividers. On phones it hides the icons and shows short labels ("most starred", "Lighthouse", "licensed"). That needed a new optional `shortLabel` item prop in `SocialProof.astro`, `types.d.ts` and `index.astro`.
+- **Pick 3, Components.** `Features2.astro` is now a compact two-column list at 16 px. The Features grid is unchanged.
+- **Pick 5, Steps.** The container is `max-w-7xl`, and the capture no longer reports an off-center column.
+- **Pick 6, small text and tap targets.**
+  - The announcement link, timeline dates and footer links are 16 px with padding.
+  - Footer links, announcement link and footer social links now reach at least 44 px.
+  - Small-text runs went from 40 to 10 at 1280. Tap targets went from 11 to 9.
+  - The ones left are the nav, the "Copy" button, the terminal chrome and the "Example Studio" link in the footnote. I left the nav alone as I said I would.
+
+**Pick 4 had the wrong cause.** The "tem|plate" break was not in the hero headline. It was the terminal command in Quick start, which had `break-all`, so it wrapped as `--tem` / `plate`. I changed that to `break-words` in `QuickStart.astro`, and the capture no longer flags it at any width. The headline's `text-4xl` and `text-balance` change stays in as part of pick 1.
+
+**Checks**
+- `npm run build` passes.
+- `npx tsc --noEmit` reports 5 errors: missing `path`, `url`, `node:fs` and `node:os` types in `astro.config.ts` and `vendor/`. I didn't touch those files and `src/` is clean.
+- The captures show no sideways scroll, no off-center columns and nothing blank at any width.
+- The proof strip and the stats block still show "without headings", as expected from your denial of pick 7.
+
+`npm ci` left `package-lock.json` unchanged, and the build's `dist/` folder isn't listed in git. I haven't committed anything.
