@@ -1,0 +1,16 @@
+DENIALS:
+
+
+RESULT:
+I committed the two modified files (`theme-switcher.tsx` and `home.tsx`) on `run/react-router-run1-20261125-1426` and pushed the branch. I opened the pull request against `main`: https://github.com/workingBen/proofs-in-the-wild/pull/27
+
+The changes improve the home page's mobile layout and legibility:
+- **Hero:** smaller padding and heading on mobile, with the call-to-action buttons stacked full-width.
+- **Theme switcher:** buttons now have 40px tap targets.
+- **Pricing:** the grid collapses to one column below `md`.
+- **CTA panels:** the two panels now split evenly, with a border that adapts to the breakpoint.
+- **Features:** the grid is 3 columns on large screens.
+- **FAQ:** answer text contrast is raised.
+- **Footer:** links get vertical padding.
+
+I didn't run the app or any tests.

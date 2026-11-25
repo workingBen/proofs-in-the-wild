@@ -1,0 +1,10 @@
+[Home page: Design Review]
+1. Hero: headline and buttons — ACCEPT (Use Selected: Variant A, Centered, fix the phone)
+2. Two-panel band under the logos — ACCEPT (Use Selected: Variant A, Even panels, buttons aligned)
+3. 'Everything You Need to Launch': six feature cards — ACCEPT (Use Selected: Variant A, Three columns, two rows)
+4. Pricing plans on a phone — ACCEPT (Use Selected: Variant A, Stack, one card per row)
+5. FAQ answers are too faint — ACCEPT (Use Selected: Variant A, Same layout, readable color)
+6. Page scrolls sideways at 390 px (21 px) — ACCEPT (Use Proposed)
+7. Tiny tap targets: theme switcher and footer links — ACCEPT (Use Proposed)
+8. 'Explore Documentation' sits off-center in its row — ACCEPT (Use Proposed)
+9. Small body text: 14 px (48 rows at 1280, 45 at 390) — DENY

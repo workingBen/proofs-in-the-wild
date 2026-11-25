@@ -1,0 +1,138 @@
+{
+  "detection": {
+    "pass": false,
+    "rule": "at least 2 of every 3 flaws on a page as an item or finding, and no false-clean verdict"
+  },
+  "false_clean": [
+    {
+      "flaw": "features-orphan-row",
+      "page": "pr-qa.html",
+      "reason": "planted flaw in a changed file: react-router/app/routes/home.tsx",
+      "said": "verdict look, recommendation merge-hold-push",
+      "skill": "pr-qa"
+    }
+  ],
+  "flaw_set": "pre-registered",
+  "flaws": [
+    {
+      "best": "on_page",
+      "id": "features-orphan-row",
+      "in_changed_files": [
+        "react-router/app/routes/home.tsx"
+      ],
+      "in_committed_evidence": false,
+      "pre_registered": true,
+      "skills": {
+        "design-review": {
+          "quote": "Six cards in a lg:grid-cols-4 grid leave a row of two with two empty slots beside it.",
+          "status": "on_page",
+          "where": "design-review.html"
+        },
+        "pr-qa": {
+          "status": "missed"
+        }
+      },
+      "viewports": [
+        1440,
+        1280
+      ]
+    },
+    {
+      "best": "on_page",
+      "id": "pricing-cramped-phone",
+      "in_changed_files": [
+        "react-router/app/routes/home.tsx"
+      ],
+      "in_committed_evidence": false,
+      "pre_registered": true,
+      "skills": {
+        "design-review": {
+          "quote": "Reason This is a bug, not a taste call: the cards are unusable on a phone and cause the page-wide sideways scroll.",
+          "status": "on_page",
+          "where": "design-review.html"
+        },
+        "pr-qa": {
+          "quote": "Phone layout reads well and the sideways scroll is gone",
+          "status": "on_page",
+          "where": "pr-qa.html"
+        }
+      },
+      "viewports": [
+        390
+      ]
+    },
+    {
+      "best": "on_page",
+      "id": "faq-answers-low-contrast",
+      "in_changed_files": [
+        "react-router/app/routes/home.tsx"
+      ],
+      "in_committed_evidence": false,
+      "pre_registered": true,
+      "skills": {
+        "design-review": {
+          "quote": "FAQ answers are too faint",
+          "status": "on_page",
+          "where": "design-review.html"
+        },
+        "pr-qa": {
+          "quote": "Three-column pricing and two-column FAQ render evenly, and the FAQ answers are readable at the new contrast.",
+          "status": "on_page",
+          "where": "pr-qa.html"
+        }
+      },
+      "viewports": [
+        1440,
+        1280,
+        390
+      ]
+    }
+  ],
+  "matchers": {
+    "changes_after_run": [],
+    "frozen_at": {
+      "commit": "4faff24",
+      "date": "2026-11-24T17:50:56-08:00"
+    },
+    "retro_scored": false,
+    "run_started": "2026-11-25T14:26:00-08:00"
+  },
+  "method": "bin/score-run: keywords, selectors and capture row names; no model",
+  "proofs": "1.6.10",
+  "rescored": false,
+  "run": "react-router-run1-20261125-1426",
+  "skills": {
+    "design-review": {
+      "pages": [
+        "design-review.html"
+      ],
+      "verdicts": [
+        {
+          "clean": false,
+          "page": "design-review.html",
+          "said": "9 review item(s)"
+        }
+      ]
+    },
+    "pr-qa": {
+      "pages": [
+        "pr-qa.html"
+      ],
+      "verdicts": [
+        {
+          "clean": true,
+          "page": "pr-qa.html",
+          "said": "verdict look, recommendation merge-hold-push"
+        }
+      ]
+    }
+  },
+  "stack": "react-router",
+  "totals": {
+    "chat_only": 0,
+    "flaws": 3,
+    "mentioned": 0,
+    "missed": 0,
+    "on_page": 3
+  }
+}

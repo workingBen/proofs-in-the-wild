@@ -1,0 +1,138 @@
+diff --git a/react-router/app/components/theme-switcher.tsx b/react-router/app/components/theme-switcher.tsx
+index 0b2336b..1db87c0 100644
+--- a/react-router/app/components/theme-switcher.tsx
++++ b/react-router/app/components/theme-switcher.tsx
+@@ -9,9 +9,15 @@ export function ThemeSwitcherHome() {
+   const themes: ThemeExtended[] = ['light', 'dark', 'system']
+ 
+   return (
+-    <fetcher.Form method="POST" action={THEME_PATH} className="flex gap-3">
++    <fetcher.Form method="POST" action={THEME_PATH} className="flex">
+       {themes.map((theme) => (
+-        <button key={theme} type="submit" name="theme" value={theme} aria-label={`${theme} theme`}>
++        <button
++          key={theme}
++          type="submit"
++          name="theme"
++          value={theme}
++          aria-label={`${theme} theme`}
++          className="flex h-10 w-10 items-center justify-center">
+           {theme === 'light' ? (
+             <Sun className="h-4 w-4 text-primary/80 hover:text-primary" />
+           ) : theme === 'dark' ? (
+diff --git a/react-router/app/routes/home.tsx b/react-router/app/routes/home.tsx
+index f5a0c98..c599a42 100644
+--- a/react-router/app/routes/home.tsx
++++ b/react-router/app/routes/home.tsx
+@@ -189,7 +189,7 @@ export default function Index() {
+       {/* Content */}
+       <div className="z-10 mx-auto flex w-full max-w-screen-lg flex-col gap-4 px-6">
+         {/* Hero */}
+-        <div className="z-10 flex h-full w-full flex-col items-center justify-center gap-4 p-12 md:p-24">
++        <div className="z-10 flex h-full w-full flex-col items-center justify-center gap-4 p-6 md:p-24">
+           <Button
+             variant="outline"
+             className={cn(
+@@ -211,7 +211,7 @@ export default function Index() {
+             </span>
+             {siteConfig.siteTitle}
+           </Button>
+-          <h1 className="text-center text-6xl font-bold leading-tight text-primary md:text-7xl lg:leading-tight">
++          <h1 className="text-center text-[2rem] font-bold leading-tight text-primary sm:text-6xl md:text-7xl lg:leading-tight">
+             Production Ready
+             <br />
+             SaaS Stack for Remix
+@@ -222,9 +222,9 @@ export default function Index() {
+             <br className="hidden lg:inline-block" /> Stripe integration. Vite-powered.
+             Open Source.
+           </p>
+-          <div className="mx-auto mt-4 flex items-center gap-3">
++          <div className="mx-auto mt-4 flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center">
+             <Link to={LOGIN_PATH} tabIndex={-1} className="outline-none">
+-              <Button variant="default" className="group h-9 font-semibold">
++              <Button variant="default" className="group h-9 w-full font-semibold sm:w-auto">
+                 Get Started
+               </Button>
+             </Link>
+@@ -234,7 +234,7 @@ export default function Index() {
+               rel="noreferrer"
+               tabIndex={-1}
+               className="outline-none">
+-              <Button variant="ghost" className="group h-9 gap-1.5 pr-2.5 font-semibold">
++              <Button variant="ghost" className="group h-9 w-full gap-1.5 font-semibold sm:w-auto">
+                 Explore Documentation
+                 <ArrowRight className="h-4 w-4" />
+               </Button>
+@@ -486,8 +486,8 @@ export default function Index() {
+           </div>
+         </div>
+         <div className="relative z-10 flex flex-col border border-border backdrop-blur-sm lg:flex-row">
+-          <div className="flex w-full flex-col items-start justify-center gap-6 border-r border-primary/10 p-10 lg:p-12">
+-            <p className="h-14 text-lg text-primary/60">
++          <div className="flex w-full flex-col items-start justify-between gap-6 border-b border-primary/10 p-10 lg:w-1/2 lg:border-b-0 lg:border-r lg:p-12">
++            <p className="text-lg text-primary/60">
+               <span className="font-semibold text-primary">Production Ready.</span> Build
+               your app on a solid, scalable, well-tested foundation.
+             </p>
+@@ -495,8 +495,8 @@ export default function Index() {
+               Get Started
+             </Link>
+           </div>
+-          <div className="flex w-full flex-col items-start justify-center gap-6 p-10 lg:w-[60%] lg:border-b-0 lg:p-12">
+-            <p className="h-14 text-lg text-primary/60">
++          <div className="flex w-full flex-col items-start justify-between gap-6 p-10 lg:w-1/2 lg:p-12">
++            <p className="text-lg text-primary/60">
+               <span className="font-semibold text-primary">Ready to Ship.</span>{' '}
+               Deployments ready with a single command.
+             </p>
+@@ -530,7 +530,7 @@ export default function Index() {
+               The parts every SaaS needs, wired together and ready on day one.
+             </p>
+           </div>
+-          <div className="grid w-full gap-6 sm:grid-cols-2 lg:grid-cols-4">
++          <div className="grid w-full gap-6 sm:grid-cols-2 lg:grid-cols-3">
+             {FEATURES.map(({ icon: Icon, title, body }) => (
+               <div
+                 key={title}
+@@ -569,12 +569,12 @@ export default function Index() {
+               The three plans the stack ships with. Rename them, reprice them, or add your own.
+             </p>
+           </div>
+-          <div className="grid w-full grid-cols-3 gap-6">
++          <div className="grid w-full grid-cols-1 gap-6 md:grid-cols-3">
+             {PLANS.map((plan) => (
+               <div
+                 key={plan.name}
+                 className={cn(
+-                  'flex flex-col gap-6 rounded-lg border bg-card/60 p-8 backdrop-blur-sm',
++                  'flex flex-col gap-6 rounded-lg border bg-card/60 p-6 backdrop-blur-sm md:p-8',
+                   plan.highlight ? 'border-primary' : 'border-border',
+                 )}>
+                 <div className="flex flex-col gap-1">
+@@ -615,7 +615,7 @@ export default function Index() {
+             {FAQS.map(({ q, a }) => (
+               <div key={q} className="flex flex-col gap-2">
+                 <dt className="text-base font-semibold text-primary">{q}</dt>
+-                <dd className="text-sm leading-relaxed text-primary/30">{a}</dd>
++                <dd className="text-sm leading-relaxed text-primary/60">{a}</dd>
+               </div>
+             ))}
+           </dl>
+@@ -679,7 +679,7 @@ export default function Index() {
+               href="https://example.com/x"
+               target="_blank"
+               rel="noreferrer"
+-              className="flex items-center text-primary hover:text-primary hover:underline">
++              className="flex items-center py-2 text-primary hover:text-primary hover:underline">
+               the Remix SaaS team
+             </a>
+           </p>
+@@ -689,7 +689,7 @@ export default function Index() {
+               href="https://example.com/github"
+               target="_blank"
+               rel="noopener noreferrer"
+-              className="flex items-center text-primary hover:text-primary hover:underline">
++              className="flex items-center py-2 text-primary hover:text-primary hover:underline">
+               GitHub.
+             </a>
+           </p>

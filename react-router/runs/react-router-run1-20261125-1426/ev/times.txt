@@ -1,0 +1,15 @@
+2026-11-25T14:29:21-0800 turn A1 start
+2026-11-25T14:30:01-0800 turn A1 end rc=0 hung=0
+2026-11-25T14:30:01-0800 turn A1 summarized
+2026-11-25T14:30:17-0800 turn B1 start
+2026-11-25T14:39:18-0800 turn B1 end rc=0 hung=0
+2026-11-25T14:39:19-0800 turn B1 summarized
+2026-11-25T14:40:33-0800 turn B2 start
+2026-11-25T14:44:54-0800 turn B2 end rc=0 hung=0
+2026-11-25T14:44:54-0800 turn B2 summarized
+2026-11-25T14:46:31-0800 turn C1 start
+2026-11-25T14:47:11-0800 turn C1 end rc=0 hung=0
+2026-11-25T14:47:11-0800 turn C1 summarized
+2026-11-25T14:47:28-0800 turn C2 start
+2026-11-25T14:53:29-0800 turn C2 end rc=0 hung=0
+2026-11-25T14:53:29-0800 turn C2 summarized
