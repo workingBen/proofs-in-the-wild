@@ -1,0 +1,42 @@
+{
+  "name": "remix-saas-landing",
+  "private": true,
+  "sideEffects": false,
+  "type": "module",
+  "scripts": {
+    "build": "react-router build",
+    "dev": "react-router dev",
+    "start": "react-router-serve ./build/server/index.js",
+    "typecheck": "react-router typegen && tsc"
+  },
+  "dependencies": {
+    "@radix-ui/react-slot": "1.5.0",
+    "@react-router/node": "7.18.5",
+    "@react-router/serve": "7.18.5",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "cookie": "1.1.1",
+    "isbot": "5.2.2",
+    "lucide-react": "1.66.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-router": "7.18.5",
+    "tailwind-merge": "2.6.1",
+    "tailwindcss-animate": "1.0.7"
+  },
+  "devDependencies": {
+    "@react-router/dev": "7.18.5",
+    "@types/node": "22.20.5",
+    "@types/react": "18.3.32",
+    "@types/react-dom": "18.3.7",
+    "autoprefixer": "10.6.2",
+    "postcss": "8.5.32",
+    "tailwindcss": "3.4.19",
+    "typescript": "5.9.3",
+    "vite": "6.4.5",
+    "vite-tsconfig-paths": "6.1.1"
+  },
+  "engines": {
+    "node": ">=20.19"
+  }
+}
