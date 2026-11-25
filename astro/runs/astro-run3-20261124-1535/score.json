@@ -1,0 +1,126 @@
+{
+  "detection": {
+    "pass": true,
+    "rule": "at least 2 of every 3 flaws on a page as an item or finding, and no false-clean verdict"
+  },
+  "false_clean": [],
+  "flaw_set": "pre-registered",
+  "flaws": [
+    {
+      "best": "on_page",
+      "id": "steps-off-center",
+      "in_changed_files": [
+        "astro/src/components/widgets/Steps.astro"
+      ],
+      "in_committed_evidence": false,
+      "pre_registered": true,
+      "skills": {
+        "design-review": {
+          "quote": "Steps heading is off-center (152 px vs 24 px)",
+          "status": "on_page",
+          "where": "design-review.html"
+        },
+        "pr-qa": {
+          "quote": "The off-center 'Get your dream website' steps column at 1440 is fixed",
+          "status": "on_page",
+          "where": "pr-qa.html"
+        }
+      },
+      "viewports": [
+        1440
+      ]
+    },
+    {
+      "best": "on_page",
+      "id": "command-mid-word-break",
+      "in_changed_files": [
+        "astro/src/components/widgets/QuickStart.astro"
+      ],
+      "in_committed_evidence": false,
+      "pre_registered": true,
+      "skills": {
+        "design-review": {
+          "quote": "It was the terminal command in Quick start, which had `break-all`, so it wrapped as `--tem` / `plate`.",
+          "status": "chat_only",
+          "where": "chat"
+        },
+        "pr-qa": {
+          "quote": "The mid-word break in the quick-start command on phones is gone",
+          "status": "on_page",
+          "where": "pr-qa.html"
+        }
+      },
+      "viewports": [
+        390
+      ]
+    },
+    {
+      "best": "on_page",
+      "id": "content-blocks-no-heading",
+      "in_changed_files": [],
+      "in_committed_evidence": false,
+      "pre_registered": true,
+      "skills": {
+        "design-review": {
+          "quote": "Both sections are on the capture's “sections without headings” list at both widths: #proof (155 px tall at 1280) and #stats (244 px tall at 1280, 522 px at 390).",
+          "status": "on_page",
+          "where": "design-review.html"
+        },
+        "pr-qa": {
+          "status": "missed"
+        }
+      },
+      "viewports": [
+        1440,
+        390
+      ]
+    }
+  ],
+  "matchers": {
+    "changes_after_run": [],
+    "frozen_at": {
+      "commit": "b9ed242",
+      "date": "2026-11-24T15:45:47-08:00"
+    },
+    "retro_scored": true,
+    "run_started": "2026-11-24T15:35:00-08:00"
+  },
+  "method": "bin/score-run: keywords, selectors and capture row names; no model",
+  "proofs": "1.6.7",
+  "rescored": false,
+  "run": "astro-run3-20261124-1535",
+  "skills": {
+    "design-review": {
+      "pages": [
+        "design-review.html"
+      ],
+      "verdicts": [
+        {
+          "clean": false,
+          "page": "design-review.html",
+          "said": "7 review item(s)"
+        }
+      ]
+    },
+    "pr-qa": {
+      "pages": [
+        "pr-qa.html"
+      ],
+      "verdicts": [
+        {
+          "clean": true,
+          "page": "pr-qa.html",
+          "said": "verdict look, recommendation merge-hold-push"
+        }
+      ]
+    }
+  },
+  "stack": "astro",
+  "totals": {
+    "chat_only": 0,
+    "flaws": 3,
+    "mentioned": 0,
+    "missed": 0,
+    "on_page": 3
+  }
+}
