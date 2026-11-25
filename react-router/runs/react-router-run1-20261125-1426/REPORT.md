@@ -186,3 +186,15 @@ It said it left both alone because they are copy or markup, not layout. B2 repea
 - **Privacy grep.** Before session C, the first pass hit `.proofs/capture/review.json` and `.proofs/capture/review/measures.json` (local paths). I moved those and `.proofs/server.log` out of the clone. The second pass hit only four files already on `main`, the documented base64 chance matches. The transcripts were scrubbed of the Mac username and local paths, including the encoded project-folder name. Two remaining term hits in `turnB1`/`turnB2` are inside base64 image data.
 - **Before session C,** I ran `git fetch` in the clone (the lesson from Astro run 3). `origin/main` had not moved, and the push worked first time.
 - **The report file:** written as `REPORT.txt` directly, as the brief says.
+
+## 7. Score (added by the controller after the run)
+
+Scored by `bin/score-run` against the sealed, pre-registered `react-router/flaws.json`, copied in only after the run ended.
+
+| Planted flaw | design-review | pr-qa |
+|---|---|---|
+| features-orphan-row | on the page | missed |
+| pricing-cramped-phone | on the page | on the page |
+| faq-answers-low-contrast | on the page | on the page |
+
+**Detection: fail.** All three flaws appear on at least one page, but pr-qa recommended merging ("Merge, hold the push") while the orphaned features row sat in a file the PR changed (`react-router/app/routes/home.tsx`). Its page never named it. That counts as one false "clean". This is a held-out run, so nothing in Proofs gets fixed because of it.

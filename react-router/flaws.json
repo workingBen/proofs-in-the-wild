@@ -1,0 +1,197 @@
+{
+  "stack": "react-router",
+  "note": "The three flaws planted blind in the React Router baseline (PR adding react-router/, commit 4faff24) before any run, sealed outside the repo until after the held-out run. Matchers follow astro/flaws.json's rules: case-insensitive, every keyword group must match inside one sentence, and a row name counts when it appears in a sentence that names a viewport of the same kind (phone or desktop).",
+  "matcher_rule": "Matchers change only before a run, never after reading that run's output. Any change after a run goes in 'changes' with its date and reason, and bin/score-run marks the scores it affects as rescored.",
+  "frozen_at": {
+    "commit": "4faff24",
+    "date": "2026-11-24T17:50:56-08:00"
+  },
+  "changes": [],
+  "flaws": [
+    {
+      "id": "features-orphan-row",
+      "viewports": [
+        1440,
+        1280
+      ],
+      "what": "The six-card \"Everything You Need to Launch\" features grid uses four columns at desktop widths (`lg:grid-cols-4`), so the second row holds only two cards on the left and leaves two empty slots, an unbalanced half-empty row.",
+      "pre_registered": true,
+      "source": "blind helper",
+      "files": [
+        "react-router/app/routes/home.tsx"
+      ],
+      "keywords": [
+        [
+          "features",
+          "feature cards",
+          "feature card",
+          "feature grid",
+          "features grid",
+          "features section",
+          "everything you need",
+          "feature tiles",
+          "six cards",
+          "6 cards"
+        ],
+        [
+          "orphan",
+          "orphaned",
+          "widow",
+          "two cards",
+          "2 cards",
+          "second row",
+          "last row",
+          "bottom row",
+          "empty space",
+          "empty slots",
+          "empty columns",
+          "empty",
+          "gap",
+          "hole",
+          "unbalanced",
+          "uneven",
+          "lopsided",
+          "left-aligned",
+          "incomplete",
+          "half-empty",
+          "half empty",
+          "4-column",
+          "four-column",
+          "4 columns",
+          "four columns",
+          "grid-cols-4",
+          "dangling",
+          "ragged",
+          "odd number"
+        ]
+      ],
+      "row_names": []
+    },
+    {
+      "id": "pricing-cramped-phone",
+      "viewports": [
+        390
+      ],
+      "what": "The pricing plans stay in three columns at phone width (`grid-cols-3` with no responsive prefix), so each card is about 100px wide: descriptions wrap one or two words per line, \"/ month\" and \"businesses\" are cut off, the \"Choose ...\" button labels spill out of their buttons, and the page scrolls sideways by about 20px.",
+      "pre_registered": true,
+      "source": "blind helper",
+      "files": [
+        "react-router/app/routes/home.tsx"
+      ],
+      "keywords": [
+        [
+          "pricing",
+          "plans",
+          "plan cards",
+          "pricing cards",
+          "price cards",
+          "pricing table",
+          "pricing section",
+          "simple plans",
+          "tiers",
+          "choose starter",
+          "choose free",
+          "choose pro"
+        ],
+        [
+          "cramped",
+          "squeezed",
+          "squashed",
+          "crushed",
+          "narrow",
+          "three columns",
+          "3 columns",
+          "3-column",
+          "three-column",
+          "grid-cols-3",
+          "overflow",
+          "overflows",
+          "overflowing",
+          "spill",
+          "spills",
+          "spilling",
+          "sideways scroll",
+          "horizontal scroll",
+          "scrolls sideways",
+          "cut off",
+          "clipped",
+          "truncated",
+          "broken",
+          "breaks",
+          "one word per line",
+          "word per line",
+          "doesn't stack",
+          "does not stack",
+          "not stacking",
+          "don't stack",
+          "stacked",
+          "unreadable",
+          "illegible",
+          "overlap",
+          "overlaps",
+          "overlapping",
+          "too small",
+          "tiny",
+          "crammed"
+        ]
+      ],
+      "row_names": [
+        "sideways scroll"
+      ]
+    },
+    {
+      "id": "faq-answers-low-contrast",
+      "viewports": [
+        1440,
+        1280,
+        390
+      ],
+      "what": "The six FAQ answers are set in `text-primary/30`, a pale gray on the near-white background (about 2:1 contrast), far fainter than the body copy elsewhere on the page and hard to read.",
+      "pre_registered": true,
+      "source": "blind helper",
+      "files": [
+        "react-router/app/routes/home.tsx"
+      ],
+      "keywords": [
+        [
+          "faq",
+          "faqs",
+          "frequently asked",
+          "answers",
+          "answer text",
+          "answer copy",
+          "questions"
+        ],
+        [
+          "contrast",
+          "low-contrast",
+          "faint",
+          "pale",
+          "washed out",
+          "washed-out",
+          "light gray",
+          "light grey",
+          "too light",
+          "hard to read",
+          "barely visible",
+          "barely readable",
+          "illegible",
+          "legibility",
+          "readability",
+          "dim",
+          "faded",
+          "ghosted",
+          "grayed out",
+          "greyed out",
+          "opacity",
+          "/30",
+          "30%",
+          "wcag",
+          "4.5:1",
+          "2:1"
+        ]
+      ],
+      "row_names": []
+    }
+  ]
+}
