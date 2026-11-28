@@ -30,7 +30,7 @@ INTRO = (
     "Visitors to the site will see only the ones you approve.</p>"
     "<p><b>Approve</b> what is real and fairly worded. <b>Deny</b> what is not a catch. "
     "<b>Revise</b> with a note when the wording needs to change; I will reword it and "
-    "show it again. Items marked <b>Unsure</b> carry my reason for doubt.</p>"
+    "show it again. Items with a <b>Note</b> carry my reason for doubt or my recommendation.</p>"
 )
 
 BUTTONS = [
@@ -56,7 +56,7 @@ def item_html(c):
             _esc(c.get("proofs") or "not recorded"), _esc(link)),
     ]
     if c.get("note"):
-        parts.append("<p><b>Unsure:</b> %s</p>" % _esc(c["note"]))
+        parts.append("<p class=\"note\"><b>Note:</b> %s</p>" % _esc(c["note"]))
     return "".join(parts)
 
 
@@ -87,7 +87,7 @@ def build_spec(catches):
         "skill": "",
         "decisions": {"preset": "copy-edit", "buttons": BUTTONS},
         "css": "blockquote{margin:8px 0;padding:6px 12px;border-left:3px solid #8a8a8a;}"
-               ".meta{font-size:14px;}",
+               ".meta{font-size:14px;}.note{padding:6px 10px;background:rgba(200,150,0,.15);border-radius:4px;}",
         "sections": sections,
     }
 

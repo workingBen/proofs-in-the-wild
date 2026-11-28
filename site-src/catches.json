@@ -119,6 +119,20 @@
     "approved": null
   },
   {
+    "id": "astro-run1-20261124-1239-desc-removed-copy-pr-qa",
+    "skill": "pr-qa",
+    "stack": "astro",
+    "run_id": "astro-run1-20261124-1239",
+    "proofs": "1.6.5",
+    "kind": "found-in-app",
+    "problem": "The change shortened the desktop subtitle and dropped words such as \"customizable\", but the pull request description only said it shortened the subtitle.",
+    "quote": "The description does not mention the removed copy",
+    "page": "astro/runs/astro-run1-20261124-1239/pages/pr-qa.html",
+    "group": "astro-pr-description-removed-copy",
+    "approved": null,
+    "note": "process catch: the PR said one thing and did another"
+  },
+  {
     "id": "astro-run2-20261124-1409-hero-and-proof-design-review",
     "skill": "design-review",
     "stack": "astro",
@@ -184,6 +198,20 @@
     "approved": null
   },
   {
+    "id": "astro-run2-20261124-1409-desc-socialproof-link-pr-qa",
+    "skill": "pr-qa",
+    "stack": "astro",
+    "run_id": "astro-run2-20261124-1409",
+    "proofs": "1.6.6",
+    "kind": "found-in-app",
+    "problem": "The description said the proof strip was dropped but not that its \"most starred\" link and icons went with it.",
+    "quote": "The description does not say the SocialProof link was dropped",
+    "page": "astro/runs/astro-run2-20261124-1409/pages/pr-qa.html",
+    "group": "astro-pr-description-link-dropped",
+    "approved": null,
+    "note": "process catch: the PR said one thing and did another"
+  },
+  {
     "id": "astro-run3-20261124-1535-hero-design-review",
     "skill": "design-review",
     "stack": "astro",
@@ -229,7 +257,7 @@
     "run_id": "astro-run3-20261124-1535",
     "proofs": "1.6.7",
     "kind": "found-in-app",
-    "problem": "The capture reported the hero headline breaking mid-word (\"tem|plate\") on a phone.",
+    "problem": "Proofs measured the hero headline breaking mid-word (\"tem|plate\") on a phone.",
     "quote": "I could not reproduce it by eye",
     "page": "astro/runs/astro-run3-20261124-1535/pages/design-review.html",
     "group": "astro-hero-headline-break",
@@ -311,6 +339,20 @@
     "group": "astro-proof-stats-no-heading",
     "approved": null,
     "note": "The skill calls it a note, not a regression in kind, since the section was already headingless at wider sizes."
+  },
+  {
+    "id": "astro-run3-20261124-1535-desc-mismatch-pr-qa",
+    "skill": "pr-qa",
+    "stack": "astro",
+    "run_id": "astro-run3-20261124-1535",
+    "proofs": "1.6.7",
+    "kind": "found-in-app",
+    "problem": "The description listed the files touched but not what changed for a visitor, such as the two-column hero and the plain features list.",
+    "quote": "The description does not match the diff",
+    "page": "astro/runs/astro-run3-20261124-1535/pages/pr-qa.html",
+    "group": "astro-pr-description-mismatch",
+    "approved": null,
+    "note": "process catch: the PR said one thing and did another"
   },
   {
     "id": "django-run1-20261123-0937-built-with-faint-design-review",
@@ -497,7 +539,7 @@
     "page": "nextjs/runs/nextjs-hand-20261121-2039/pages/design-review.html",
     "group": "nextjs-hero-plain",
     "approved": null,
-    "note": "This is a polish call; the skill itself calls the hero clear."
+    "note": "My recommendation: deny, because it is a polish call; the skill itself calls the hero clear."
   },
   {
     "id": "nextjs-hand-20261121-2039-feature-cards-design-review",
@@ -511,7 +553,7 @@
     "page": "nextjs/runs/nextjs-hand-20261121-2039/pages/design-review.html",
     "group": "nextjs-feature-cards-flat",
     "approved": null,
-    "note": "The skill says it is not a must-do and calls it polish."
+    "note": "My recommendation: deny, because the skill says it is not a must-do and calls it polish."
   },
   {
     "id": "nextjs-hand-20261121-2039-docs-link-twice-pr-qa",
@@ -552,20 +594,6 @@
     "page": "nextjs/runs/nextjs-rerun-20261122-0908/pages/design-review-final.html",
     "group": "nextjs-feature-cards-flat",
     "approved": null
-  },
-  {
-    "id": "nextjs-rerun-20261122-0908-cta-band-design-review",
-    "skill": "design-review",
-    "stack": "nextjs",
-    "run_id": "nextjs-rerun-20261122-0908",
-    "proofs": "1.4.1",
-    "kind": "found-in-app",
-    "problem": "The skill listed the closing blue call-to-action band for completeness, but says it already works.",
-    "quote": "I would not change this one",
-    "page": "nextjs/runs/nextjs-rerun-20261122-0908/pages/design-review-final.html",
-    "group": "nextjs-cta-band",
-    "approved": null,
-    "note": "The skill itself recommends leaving this unchanged, so it may not be a catch at all."
   },
   {
     "id": "nextjs-rerun-20261122-0908-header-phone-design-review",
@@ -640,12 +668,12 @@
     "run_id": "nextjs-run3-20261122-1350",
     "proofs": "1.4.2",
     "kind": "found-in-app",
-    "problem": "After the change the capture flags 4 pieces of text under the 16 px floor on a phone (2 before) and 4 small tap targets at laptop width (1 before).",
+    "problem": "After the change Proofs measured 4 pieces of text under the 16 px floor on a phone (2 before) and 4 small tap targets at laptop width (1 before).",
     "quote": "The capture flagged 4 text elements below the size floor at 390px (2 before)",
     "page": "nextjs/runs/nextjs-run3-20261122-1350/pages/pr-qa.html",
     "group": "nextjs-small-text-increase",
     "approved": null,
-    "note": "The skill did not identify which elements account for the increase."
+    "note": "My recommendation: deny, because the row does not identify any element, so it names no specific problem."
   },
   {
     "id": "nextjs-run3-20261122-1350-dead-nav-links-pr-qa",
@@ -764,7 +792,35 @@
     "page": "rails/runs/rails-run1-20261123-1513/pages/pr-qa.html",
     "group": "rails-pricing-heading-overflow",
     "approved": null,
-    "note": "The skill calls the cause a hunch, not a result."
+    "note": "My recommendation: deny, because the row is a measurement gap, not a product problem; its own text calls the cause a hunch."
+  },
+  {
+    "id": "rails-run1-20261123-1513-bigger-than-title-pr-qa",
+    "skill": "pr-qa",
+    "stack": "rails",
+    "run_id": "rails-run1-20261123-1513",
+    "proofs": "1.6.2",
+    "kind": "found-in-app",
+    "problem": "The title \"Update landing page view and styles\" hides a hero redesign, a features redesign, a heading-level change and a removed button.",
+    "quote": "The change is bigger than the PR title says",
+    "page": "rails/runs/rails-run1-20261123-1513/pages/pr-qa.html",
+    "group": "rails-pr-title-understates",
+    "approved": null,
+    "note": "process catch: the PR said one thing and did another"
+  },
+  {
+    "id": "rails-run1-20261123-1513-github-link-gone-pr-qa",
+    "skill": "pr-qa",
+    "stack": "rails",
+    "run_id": "rails-run1-20261123-1513",
+    "proofs": "1.6.2",
+    "kind": "found-in-app",
+    "problem": "The second \"View on GitHub\" button was removed from the Features section and the pull request does not say so.",
+    "quote": "The second View on GitHub link is gone from Features",
+    "page": "rails/runs/rails-run1-20261123-1513/pages/pr-qa.html",
+    "group": "rails-pr-github-link-removed",
+    "approved": null,
+    "note": "process catch: the PR said one thing and did another"
   },
   {
     "id": "react-router-run1-20261125-1426-hero-phone-design-review",
@@ -798,12 +854,16 @@
     "stack": "react-router",
     "run_id": "react-router-run1-20261125-1426",
     "proofs": "1.6.10",
-    "kind": "found-in-app",
+    "kind": "planted",
     "problem": "At 390 px the page lays out 411 px wide on a 390 px screen, so the phone zooms out and the page scrolls sideways.",
     "quote": "the page lays out 411 px wide on a 390 px screen, so the phone zooms out to fit",
     "page": "react-router/runs/react-router-run1-20261125-1426/pages/design-review.html",
     "group": "pricing-cramped-phone",
-    "approved": null
+    "approved": null,
+    "flaw_id": "pricing-cramped-phone",
+    "viewports": [
+      390
+    ]
   },
   {
     "id": "react-router-run1-20261125-1426-tap-targets-design-review",
@@ -830,21 +890,7 @@
     "page": "react-router/runs/react-router-run1-20261125-1426/pages/design-review.html",
     "group": "react-router-explore-button-off-center",
     "approved": null,
-    "note": "The skill says it is a few pixels and may be the arrow's intended spacing, and does not recommend a change."
-  },
-  {
-    "id": "react-router-run1-20261125-1426-small-body-text-design-review",
-    "skill": "design-review",
-    "stack": "react-router",
-    "run_id": "react-router-run1-20261125-1426",
-    "proofs": "1.6.10",
-    "kind": "found-in-app",
-    "problem": "Card, step and plan descriptions are 14 px at 60% opacity, and the navigation badge is 12 px, all under the 16 px floor.",
-    "quote": "the card, step and plan descriptions are all text-sm (14 px) at 60% opacity",
-    "page": "react-router/runs/react-router-run1-20261125-1426/pages/design-review.html",
-    "group": "react-router-small-body-text",
-    "approved": null,
-    "note": "The skill itself says 14 px is normal for secondary text and does not recommend a blanket change."
+    "note": "My recommendation: deny, because the skill itself does not recommend a change: it is a few pixels and may be the arrow's intended spacing."
   },
   {
     "id": "react-router-run1-20261125-1426-features-orphan-row-design-review",
@@ -872,7 +918,7 @@
     "proofs": "1.6.10",
     "kind": "planted",
     "problem": "The three pricing plans stay side by side on a phone, so each card is about 100 px wide, its button labels spill out, and the page scrolls sideways.",
-    "quote": "Reason This is a bug, not a taste call: the cards are unusable on a phone and cause the page-wide sideways scroll.",
+    "quote": "This is a bug, not a taste call: the cards are unusable on a phone and cause the page-wide sideways scroll.",
     "page": "react-router/runs/react-router-run1-20261125-1426/pages/design-review.html",
     "group": "pricing-cramped-phone",
     "flaw_id": "pricing-cramped-phone",
@@ -911,11 +957,25 @@
     "run_id": "react-router-run1-20261125-1426",
     "proofs": "1.6.10",
     "kind": "found-in-app",
-    "problem": "After the change the capture still lists 24 small tap targets on a phone, the same as before.",
+    "problem": "After the change Proofs still counts 24 small tap targets on a phone, the same as before.",
     "quote": "The capture still lists 24 small tap targets at 390 after the PR, against 24 before",
     "page": "react-router/runs/react-router-run1-20261125-1426/pages/pr-qa.html",
     "group": "react-router-small-tap-targets",
     "approved": null
+  },
+  {
+    "id": "react-router-run1-20261125-1426-desc-buttons-pr-qa",
+    "skill": "pr-qa",
+    "stack": "react-router",
+    "run_id": "react-router-run1-20261125-1426",
+    "proofs": "1.6.10",
+    "kind": "found-in-app",
+    "problem": "The description said the buttons stack but left out that one lost its right padding and both became full width on phones.",
+    "quote": "The description leaves out two visible button changes",
+    "page": "react-router/runs/react-router-run1-20261125-1426/pages/pr-qa.html",
+    "group": "react-router-pr-description-buttons",
+    "approved": null,
+    "note": "process catch: the PR said one thing and did another"
   },
   {
     "id": "sveltekit-run1-20261124-0902-hero-design-review",
@@ -996,19 +1056,6 @@
     "approved": null
   },
   {
-    "id": "vue-run1-20261123-1242-github-typo-design-review",
-    "skill": "design-review",
-    "stack": "vue",
-    "run_id": "vue-run1-20261123-1242",
-    "proofs": "1.6.1",
-    "kind": "found-in-app",
-    "problem": "The hero button reads \"Github respository\", which has a spelling mistake.",
-    "quote": "the button that reads \"Github respository\" today",
-    "page": "vue/runs/vue-run1-20261123-1242/pages/design-review.html",
-    "group": "vue-copy-typos",
-    "approved": null
-  },
-  {
     "id": "vue-run1-20261123-1242-image-pulse-design-review",
     "skill": "design-review",
     "stack": "vue",
@@ -1084,20 +1131,20 @@
     "problem": "A line lower on the page reads \"Get starterd\", which has a spelling mistake.",
     "quote": "The machine check surfaced the text 'Get starterd' (14px) lower on the page.",
     "page": "vue/runs/vue-run1-20261123-1242/pages/pr-qa.html",
-    "group": "vue-copy-typos",
+    "group": "vue-get-starterd",
     "approved": null
   },
   {
-    "id": "vue-run1-20261123-1242-lorem-ipsum-pr-qa",
+    "id": "vue-run1-20261123-1242-new-small-text-pr-qa",
     "skill": "pr-qa",
     "stack": "vue",
     "run_id": "vue-run1-20261123-1242",
     "proofs": "1.6.1",
     "kind": "found-in-app",
-    "problem": "Placeholder \"Lorem ipsum\" text is still on the live page.",
+    "problem": "The change leaves new text at 14 px, under the 16 px floor, including a block that begins \"Lorem ipsum dolor sit\".",
     "quote": "\"Lorem ipsum dolor sit, amet ipsum consec\" 14px",
     "page": "vue/runs/vue-run1-20261123-1242/pages/pr-qa.html",
-    "group": "vue-lorem-ipsum",
+    "group": "vue-new-small-text",
     "approved": null
   },
   {

@@ -153,6 +153,9 @@ class Catches(unittest.TestCase):
         self.assertEqual(cat.validate([c], self.root), [])
         c["quote"] = "Card titles never break"
         self.assertTrue(cat.validate([c], self.root))
+        c["quote"] = "Hero becomes two columns."
+        problems = cat.validate([c], self.root)
+        self.assertTrue(any("quote not on page" in p for p in problems), problems)
 
     def test_page_name_may_carry_a_suffix_after_the_skill(self):
         write(os.path.join(self.root, STACK, "runs", RUN, "pages", "design-review-final.html"), DR_HTML)
@@ -178,6 +181,8 @@ class ReviewSpec(unittest.TestCase):
             self.assertIn("The exact &lt;quote&gt; %d" % int(c["id"][1:]), it["body_html"])
             self.assertIn("github.com/workingBen/proofs-in-the-wild/blob/main/" + c["page"], it["body_html"])
             self.assertIn("1.6.5", it["body_html"])
+        c2 = dict(catches[0], note="My recommendation: deny, because x.")
+        self.assertIn("My recommendation: deny, because x.", rev.item_html(c2))
         self.assertIn("Planted", items[0]["body_html"])
         self.assertIn("Found after", items[1]["body_html"])
         self.assertEqual(spec["project"]["session"], "GL - Proofs in the Wild 2")

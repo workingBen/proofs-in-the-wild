@@ -80,7 +80,9 @@ def page_text(raw_html):
 
 
 def _embedded_text(raw_html):
-    """Text a pr-qa page draws with JavaScript from its `const DATA = {...}` block."""
+    """Finding rows a pr-qa page draws with JavaScript from its `const DATA = {...}` block.
+
+    Only each finding's title and detail: a quote from the PR title or narrative is not a finding."""
     start = raw_html.find("const DATA = ")
     if start < 0:
         return ""
@@ -90,8 +92,6 @@ def _embedded_text(raw_html):
         return ""
     parts = []
     for pr in data.get("prs", []) if isinstance(data, dict) else []:
-        parts.append(str(pr.get("title", "")))
-        parts.append(str(pr.get("narrative", "")))
         for f in pr.get("findings", []):
             parts.append("%s %s" % (f.get("title", ""), f.get("detail", "")))
     return " ".join(parts)
