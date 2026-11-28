@@ -100,6 +100,14 @@ def blob(path):
     return "%s/blob/main/%s" % (REPO, urlquote(path))
 
 
+def evidence(path, up="../"):
+    """Link to a committed evidence file. HTML pages are republished by the Pages workflow under
+    view/<repo path> so they display as web pages; everything else stays a GitHub blob link."""
+    if path.endswith(".html"):
+        return up + "view/" + urlquote(path)
+    return blob(path)
+
+
 def jpeg_size(path):
     """(width, height) of a JPEG, or None if the file is not one."""
     try:
@@ -292,7 +300,7 @@ def entry(ctx, c):
     # A quote that opens with its own quotation mark gets no second pair around it.
     nq = ' class="nq"' if c["quote"][:1] in "\"'\u201c\u2018" else ""
     mid = ('<div class="mid"><span class="lab">Proofs wrote</span><q%s>%s</q><a class="ev" href="%s">%s'
-           'The page Proofs wrote</a></div>' % (nq, quote_html(c), esc(blob(c["page"])), DOC_ICON))
+           'The page Proofs wrote</a></div>' % (nq, quote_html(c), esc(evidence(c["page"], up)), DOC_ICON))
     if c.get("page_box"):
         trip = '<div class="trip page">%s<figure>%s<figcaption>The Proofs page</figcaption></figure></div>' % (
             mid, ctx.img("%s-page.jpg" % c["id"], "The Proofs page: %s" % c["quote"], up=up))
@@ -361,7 +369,7 @@ def working_log_page(ctx):
         res = _skill_result(result, "working-log")
         pages = sorted(glob.glob(os.path.join(run_dir, "pages", "session*.html")))
         links = " ".join('<a href="%s">%s</a>' % (
-            esc(blob(os.path.relpath(p, ctx.root).replace(os.sep, "/"))),
+            esc(evidence(os.path.relpath(p, ctx.root).replace(os.sep, "/"))),
             esc(os.path.basename(p))) for p in pages) or "not kept"
         rows.append("<tr><td>%s</td><td>%s</td><td class=\"%s\">%s</td><td>%s</td></tr>" % (
             esc(stack_name(stack)), esc(run_id), "ok" if res.startswith("pass") else "no", esc(res), links))
