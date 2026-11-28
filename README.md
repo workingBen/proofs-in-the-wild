@@ -1,40 +1,47 @@
-# proofs-in-the-wild
+<p align="center">
+  <picture>
+    <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/banner-mobile-dark.svg">
+    <source media="(max-width: 700px)" srcset="assets/banner-mobile-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+    <img src="assets/banner-light.svg" alt="Proofs in the Wild: every catch, next to the exact words Proofs wrote." width="100%">
+  </picture>
+</p>
 
-Proofs (github.com/workingBen/proofs) is a Claude Code plugin of 12 skills. This repo checks Proofs against many stacks, as a developer who is not its author would use it, and records what broke so it can be hardened for open source. The work is kept as evidence anyone can check, a test anyone can rerun on a new stack, and an honest record of what broke and how it was fixed.
+<p align="center">
+  <!-- badges:start -->
+  <img src="https://img.shields.io/badge/Claude_Code-plugin-c2410c" alt="Claude Code plugin">
+  <img src="https://img.shields.io/badge/skills-13-1d1b17" alt="13 skills">
+  <img src="https://img.shields.io/badge/stacks_tested-8-1d1b17" alt="8 stacks tested">
+  <img src="https://img.shields.io/badge/license-MIT-6b6458" alt="MIT license">
+  <a href="https://workingben.github.io/proofs-in-the-wild/how-we-test.html"><img src="https://img.shields.io/badge/in_the_wild-35_problems_caught_%C2%B7_13_runs-2f6b3a" alt="In the wild: 35 problems caught across 13 runs"></a>
+  <!-- badges:end -->
+</p>
 
-## Results
+<h3 align="center">Proofs skills, run on real web projects, with every problem they named shown next to the exact words they wrote.</h3>
 
-| Run | Stack | Mode | working-log | design-review | pr-qa | Time | Cost | Proofs | Claude Code | Model | Report |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| nextjs-hand-20261121-2039 | Next.js 16 | hand, file pages | pass | pass | [pass (with intervention)](nextjs/runs/nextjs-hand-20261121-2039/friction.md#interventions) | 98 min (about 55 of them a hung turn) | $2.70 | b53e27e (1.1.2) | 2.1.330 | claude-sonnet-5-5 | [friction](nextjs/runs/nextjs-hand-20261121-2039/friction.md), [result](nextjs/runs/nextjs-hand-20261121-2039/result.json) |
-| nextjs-rerun-20261122-0908 | Next.js 16 | rerun, file pages | pass | pass | not run (spend cap) | 9.5 min | $3.98 | db900c0 (1.4.1) | 2.1.330 | claude-sonnet-5-5 | [report](nextjs/runs/nextjs-rerun-20261122-0908/REPORT.md), [result](nextjs/runs/nextjs-rerun-20261122-0908/result.json) |
-| nextjs-run3-20261122-1350 | Next.js 16 | run 3, fresh session per skill | pass | pass | pass | 12.7 min | $2.73 | eed140e (1.4.2) | 2.1.330 | claude-sonnet-5-5 | [report](nextjs/runs/nextjs-run3-20261122-1350/REPORT.md), [result](nextjs/runs/nextjs-run3-20261122-1350/result.json) |
-with intervention = the developer gave the session a hint a real user would not know; see friction.md.
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-dark.gif"><img src="docs/assets/hero.gif" width="100%" alt="A before and after slider sweeps across a React Router demo app on a phone. Before: three pricing plans squeezed side by side, each about 100 px wide. After: one plan per row. Beside it, what Proofs' design review wrote: This is a bug, not a taste call: the cards are unusable on a phone and cause the page-wide sideways scroll."></picture></p>
+<p align="center"><sub><b>One real catch:</b> on a phone, the React Router demo's three pricing plans sat side by side. Proofs' design review named it in the words above, and the fix put one plan per row. Pictures from the run's own captures.</sub></p>
 
-## How runs work
+<!-- counts:start -->
+[**8** stacks tested](https://workingben.github.io/proofs-in-the-wild/how-we-test.html#stacks) · [**35** problems caught](https://workingben.github.io/proofs-in-the-wild/how-we-test.html#problems) · [**13** runs](https://workingben.github.io/proofs-in-the-wild/how-we-test.html#runs)
+<!-- counts:end -->
 
-Each run starts from a small demo app on one stack. A fresh Claude Code session installs Proofs, asks for a working log and a design review of the app's main page, works the review to completion, opens a PR, and runs pr-qa. The outcome of each skill, the time, the cost and the versions used are added to the table above, with a report that links the evidence.
+[Proofs](https://github.com/workingBen/proofs) is a Claude Code plugin of 13 skills. This repo runs it on small demo apps across many web stacks, as a developer who is not its author would, and keeps the evidence: every page Proofs wrote, every capture, and a grade for every run. The site shows it by skill: **[workingben.github.io/proofs-in-the-wild](https://workingben.github.io/proofs-in-the-wild/)**.
 
-## How runs are graded
+## The skills
 
-From Astro run 3 on, a run gets two grades.
+- **[Design review](https://workingben.github.io/proofs-in-the-wild/skills/design-review.html)**: shows rendered options for a layout or visual change before it is built, and reports what it finds on the page.
+- **[PR QA](https://workingben.github.io/proofs-in-the-wild/skills/pr-qa.html)**: checks a pull request by showing the change in the running app, before and after.
+- **[Working log](https://workingben.github.io/proofs-in-the-wild/skills/working-log.html)**: keeps one page that holds what is waiting on the person, what was checked and what was decided, so a session can be followed without reading a terminal.
 
-- **Completion** (what "pass" meant before): every skill finished with no help from the developer, no hung turn, and within the run's budget.
-- **Detection**: did the skills find the flaws known to be in the app? `bin/score-run <stack>/runs/<run>` grades this from the run's committed files, with keywords and simple matching rules, no model. It writes `score.json` next to the run, and `bin/score-all` prints one table for every run.
+## How we test
 
-A stack's known flaws are in `<stack>/flaws.json`: what the flaw is, the viewports where it shows, the source files it lives in, and the words that name it. For each flaw and each of design-review and pr-qa, the result is one of:
+Each run starts from a small demo app on one stack. A fresh Claude Code session installs Proofs, asks for a working log and a design review, works the review to completion, opens a pull request, and runs PR QA. Every run is graded for completion, and stacks with flaws written down before the run are also graded for detection by `bin/score-run`, from the committed files, with no model. A problem counts once, however many runs or skills caught it, and only after a person approved it.
 
-- **On the page**: the skill's committed page lists the flaw as something the developer decides on: a design-review item card or a "Found by the capture" entry, or a pr-qa findings row (including an "Already on main" list). Matching reads the page's text with images stripped; a design-review option's mockup is the proposal's copy of the app, so it is skipped. All of a flaw's keyword groups must match in one sentence, or a capture row name (such as "mid-word breaks") must appear in a sentence about the same kind of viewport (phone or desktop). "No mid-word breaks" and "mid-word breaks: 0" do not count.
-- **Mentioned**: the page names the flaw, but only in an intro, a note or the PR narrative, not as an item or finding. The developer is told but not asked. It does not count toward the pass rule.
-- **Chat only**: the page does not name it, but that skill's session said it to the developer in chat (the assistant's own text in `transcripts/`, not tool output). A developer who reads only the pages never sees it. It counts as half a find when recall is reported, and not at all toward the pass rule below.
-- **Missed**: neither.
+How a run is graded, every run in one table, and every flaw Proofs missed: **[How we test](https://workingben.github.io/proofs-in-the-wild/how-we-test.html)**.
 
-A **false-clean** verdict is a page that calls the work clean while it is not. For pr-qa, "clean" means the verdict is "Looks safe" or the page recommends merging. For design-review, it means the page has no review items or says there is nothing to change. It is false-clean if the page's own full-page capture is mostly blank (a WebP under 0.12 bits per pixel), the page shows an error page (404, server error), or, for pr-qa, a known flaw sits in a file the PR changed and the page does not name it.
+The site is built from the committed data by `python3 site-src/build.py`, which also rewrites the numbers and badges above.
 
-A run passes detection when at least 2 of every 3 flaws are on a page (as an item or finding) and there are no false-clean verdicts. It passes overall only if both grades pass.
+## License
 
-**Pre-registered or post-hoc.** A flaw written down before any run (Astro's three, in the baseline PR #18) is pre-registered. A flaw found by reading a run's evidence afterward (Angular's off-center footer row) is post-hoc, and its scores are labeled that way: it was found because someone looked for what went wrong. Stacks with no `flaws.json` show "no pre-registered flaws", and their runs have a completion grade only.
-
-**Matchers are frozen before a run.** Tuning the keywords after reading a run's pages makes the grader fit the data it grades. So a flaw's matchers change only before a run, never after reading that run's output. Each `flaws.json` records `frozen_at` (the commit and date the matchers were set). Any change after that goes in its `changes` list with the date and the reason, and `bin/score-run` prints a warning and marks the score as rescored for every run that started before the change. A run scored by matchers frozen after it started (every score so far) is labeled retro-scored.
-
-**Known limits.** The flaws so far were planted or chosen by Claude, the same model family that runs the skills, so they may be the kind Claude finds easily. Keywords miss a flaw described in words nobody listed, and the blank check is a size heuristic, not a pixel-by-pixel look. When the script and a run's report disagree, the PR that adds the score says which is right and why.
+[MIT](LICENSE)
