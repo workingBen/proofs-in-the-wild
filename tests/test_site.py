@@ -375,5 +375,80 @@ class Generator(unittest.TestCase):
         self.assertGreaterEqual(px(*body.groups()), 18)
 
 
+REPO_ROOT = os.path.abspath(os.path.join(HERE, ".."))
+COUNTS_RE = r"<!-- counts:start -->(.*?)<!-- counts:end -->"
+
+
+def readme_numbers(text):
+    """The three numbers between the README's counts markers, in order: stacks, problems, runs."""
+    import re
+    m = re.search(COUNTS_RE, text, re.S)
+    if not m:
+        return None
+    nums = [int(n) for n in re.findall(r"\*\*(\d+)\*\*", m.group(1))]
+    return dict(zip(("stacks", "problems", "runs"), nums))
+
+
+class Readme(unittest.TestCase):
+    def read(self, path):
+        with open(path, encoding="utf-8") as f:
+            return f.read()
+
+    def test_readme_counts_match_the_data(self):
+        # A build rewrites stale numbers between the markers from counts().
+        root = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, root)
+        write(os.path.join(root, "alpha", "runs", "alpha-run1", "result.json"), json.dumps(
+            {"run_id": "alpha-run1", "proofs": "1.6.7", "results": {"design-review": "pass"}}))
+        catches = [{"id": "c1", "skill": "design-review", "stack": "alpha", "run_id": "alpha-run1",
+                    "proofs": "1.6.7", "kind": "planted", "problem": "P.", "quote": "Q",
+                    "page": "alpha/runs/alpha-run1/pages/design-review.html", "group": "g1",
+                    "approved": True}]
+        write(os.path.join(root, "site-src", "catches.json"), json.dumps(catches))
+        for suffix in ("before", "after"):
+            write(os.path.join(root, "docs", "assets", "catches", "c1-%s.jpg" % suffix), "x")
+        write(os.path.join(root, "README.md"),
+              "# x\n\n<!-- counts:start -->\n**99** stacks, **99** problems, **99** runs\n"
+              "<!-- counts:end -->\n\nTail stays.\n")
+        self.assertEqual(build.main(["build.py", "--root", root]), 0)
+        text = self.read(os.path.join(root, "README.md"))
+        want = cat.counts(catches, root)
+        self.assertEqual(readme_numbers(text), want)
+        self.assertIn("Tail stays.", text)
+        # And the committed README is in step with the committed data.
+        real = self.read(os.path.join(REPO_ROOT, "README.md"))
+        real_want = cat.counts(cat.load(os.path.join(REPO_ROOT, "site-src", "catches.json")), REPO_ROOT)
+        self.assertEqual(readme_numbers(real), real_want)
+
+    def test_readme_has_no_12_skills(self):
+        import re
+        text = self.read(os.path.join(REPO_ROOT, "README.md"))
+        self.assertIsNone(re.search(r"\b12\s+skills|skills-12\b", text))
+        self.assertIn("13 skills", text)
+
+    def test_every_image_in_docs_exists_and_is_under_400kb(self):
+        import re
+        docs = os.path.join(REPO_ROOT, "docs")
+        refs = []
+        for base, dirs, files in os.walk(docs):
+            if "superpowers" in dirs:
+                dirs.remove("superpowers")
+            for f in files:
+                path = os.path.join(base, f)
+                if f.endswith((".jpg", ".jpeg", ".png", ".gif", ".webp", ".svg")):
+                    self.assertLess(os.path.getsize(path), 400 * 1024, os.path.relpath(path, REPO_ROOT))
+                if f.endswith(".html"):
+                    for src in re.findall(r'<img[^>]*\ssrc="([^"]+)"', self.read(path)):
+                        refs.append((path, src))
+        readme = os.path.join(REPO_ROOT, "README.md")
+        for src in re.findall(r'(?:src|srcset)="([^"]+)"', self.read(readme)):
+            if not src.startswith("http"):
+                refs.append((readme, src))
+        self.assertTrue(refs)
+        for page, src in refs:
+            full = os.path.normpath(os.path.join(os.path.dirname(page), src))
+            self.assertTrue(os.path.isfile(full), "%s -> %s" % (os.path.relpath(page, REPO_ROOT), src))
+
+
 if __name__ == "__main__":
     unittest.main()

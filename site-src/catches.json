@@ -23,7 +23,8 @@
       "y": 90,
       "w": 1440,
       "h": 620
-    }
+    },
+    "mark": "small, pushed right"
   },
   {
     "id": "angular-run1-20261124-1140-feature-cards-design-review",
@@ -49,7 +50,8 @@
       "y": 780,
       "w": 1240,
       "h": 440
-    }
+    },
+    "mark": "roughly 12–14 px"
   },
   {
     "id": "angular-run1-20261124-1140-pricing-design-review",
@@ -75,7 +77,8 @@
       "y": 3280,
       "w": 1320,
       "h": 950
-    }
+    },
+    "mark": "no recommended plan"
   },
   {
     "id": "angular-run1-20261124-1140-undisclosed-button-pr-qa",
@@ -102,7 +105,8 @@
       "y": 210,
       "w": 900,
       "h": 330
-    }
+    },
+    "mark": "did not mention"
   },
   {
     "id": "angular-run1-20261124-1140-see-features-tap-target-pr-qa",
@@ -136,7 +140,8 @@
       "y": 0,
       "w": 1440,
       "h": 1200
-    }
+    },
+    "mark": "mostly below the fold"
   },
   {
     "id": "astro-run1-20261124-1239-hero-phone-design-review",
@@ -156,7 +161,8 @@
       "y": 2940,
       "w": 1120,
       "h": 200
-    }
+    },
+    "mark": "about 1,260px of a phone's 844px"
   },
   {
     "id": "astro-run1-20261124-1239-image-cropped-pr-qa",
@@ -260,7 +266,8 @@
       "y": 7560,
       "w": 1040,
       "h": 250
-    }
+    },
+    "mark": "error TS1005"
   },
   {
     "id": "astro-run2-20261124-1409-stat-wraps-pr-qa",
@@ -328,7 +335,8 @@
       "y": 850,
       "w": 390,
       "h": 200
-    }
+    },
+    "mark": "floats in the middle of the screen"
   },
   {
     "id": "astro-run3-20261124-1535-card-grids-design-review",
@@ -404,7 +412,8 @@
       "y": 900,
       "w": 1240,
       "h": 540
-    }
+    },
+    "mark": "off-center (152 px vs 24 px)"
   },
   {
     "id": "astro-run3-20261124-1535-proof-stats-no-heading-design-review",
@@ -480,7 +489,8 @@
       "y": 1230,
       "w": 1440,
       "h": 360
-    }
+    },
+    "mark": "about 2.1:1 contrast"
   },
   {
     "id": "django-run1-20261123-0937-hero-empty-design-review",
@@ -556,7 +566,8 @@
       "y": 770,
       "w": 620,
       "h": 280
-    }
+    },
+    "mark": "Stray right border"
   },
   {
     "id": "django-run2-20261123-1210-hero-desktop-design-review",
@@ -758,7 +769,8 @@
       "y": 0,
       "w": 455,
       "h": 230
-    }
+    },
+    "mark": "455 px wide, 65 px more than the screen"
   },
   {
     "id": "nextjs-run3-20261122-1350-hero-design-review",
@@ -806,7 +818,8 @@
       "y": 120,
       "w": 840,
       "h": 280
-    }
+    },
+    "mark": "invalid nesting"
   },
   {
     "id": "nextjs-run3-20261122-1350-small-text-increase-pr-qa",
@@ -840,7 +853,8 @@
       "y": 2966,
       "w": 940,
       "h": 160
-    }
+    },
+    "mark": "still point to '#'"
   },
   {
     "id": "rails-run1-20261123-1513-hero-design-review",
@@ -874,7 +888,8 @@
       "y": 1880,
       "w": 1124,
       "h": 185
-    }
+    },
+    "mark": "is not in app/assets/images/"
   },
   {
     "id": "rails-run1-20261123-1513-features-design-review",
@@ -900,7 +915,8 @@
       "y": 720,
       "w": 720,
       "h": 430
-    }
+    },
+    "mark": "push their check icons out of line"
   },
   {
     "id": "rails-run1-20261123-1513-pricing-heading-design-review",
@@ -927,7 +943,8 @@
       "y": 3020,
       "w": 390,
       "h": 260
-    }
+    },
+    "mark": "runs off the right edge"
   },
   {
     "id": "rails-run1-20261123-1513-pricing-cards-design-review",
@@ -967,7 +984,8 @@
       "y": 700,
       "w": 720,
       "h": 460
-    }
+    },
+    "mark": "break mid-word"
   },
   {
     "id": "rails-run1-20261123-1513-small-text-pr-qa",
@@ -993,7 +1011,8 @@
       "y": 100,
       "w": 700,
       "h": 260
-    }
+    },
+    "mark": "11.2px"
   },
   {
     "id": "rails-run1-20261123-1513-phone-overflow-before-pr-qa",
@@ -1048,7 +1067,8 @@
       "y": 880,
       "w": 720,
       "h": 320
-    }
+    },
+    "mark": "is gone from Features"
   },
   {
     "id": "react-router-run1-20261125-1426-hero-phone-design-review",
@@ -1068,7 +1088,8 @@
       "y": 0,
       "w": 411,
       "h": 700
-    }
+    },
+    "mark": "wraps to five lines"
   },
   {
     "id": "react-router-run1-20261125-1426-two-panel-band-design-review",
@@ -1126,7 +1147,8 @@
       "y": 3550,
       "w": 720,
       "h": 210
-    }
+    },
+    "mark": "16 × 16 px"
   },
   {
     "id": "react-router-run1-20261125-1426-explore-off-center-design-review",
@@ -1165,7 +1187,8 @@
       "y": 1090,
       "w": 1080,
       "h": 520
-    }
+    },
+    "mark": "a row of two with two empty slots"
   },
   {
     "id": "react-router-run1-20261125-1426-pricing-cramped-phone-design-review",
@@ -1193,7 +1216,8 @@
       "y": 3650,
       "w": 411,
       "h": 480
-    }
+    },
+    "mark": "the cards are unusable on a phone"
   },
   {
     "id": "react-router-run1-20261125-1426-faq-answers-low-contrast-design-review",
@@ -1219,7 +1243,8 @@
       "y": 2760,
       "w": 1120,
       "h": 480
-    }
+    },
+    "mark": "too faint"
   },
   {
     "id": "react-router-run1-20261125-1426-tap-remain-pr-qa",
@@ -1281,7 +1306,8 @@
       "y": 700,
       "w": 390,
       "h": 1100
-    }
+    },
+    "mark": "mostly empty box"
   },
   {
     "id": "sveltekit-run1-20261124-0902-dead-try-it-design-review",
@@ -1307,7 +1333,8 @@
       "y": 820,
       "w": 1040,
       "h": 400
-    }
+    },
+    "mark": "goes nowhere"
   },
   {
     "id": "sveltekit-run1-20261124-0902-action-screenshot-design-review",
@@ -1333,7 +1360,8 @@
       "y": 1900,
       "w": 900,
       "h": 340
-    }
+    },
+    "mark": "its text is unreadable"
   },
   {
     "id": "sveltekit-run1-20261124-0902-docs-link-small-pr-qa",
@@ -1353,7 +1381,8 @@
       "y": 380,
       "w": 390,
       "h": 200
-    }
+    },
+    "mark": "a 24px text link"
   },
   {
     "id": "vue-run1-20261123-1242-hero-buttons-design-review",
@@ -1387,7 +1416,8 @@
       "y": 600,
       "w": 1240,
       "h": 840
-    }
+    },
+    "mark": "pulse in and out forever"
   },
   {
     "id": "vue-run1-20261123-1242-image-phone-design-review",
@@ -1407,7 +1437,8 @@
       "y": 680,
       "w": 390,
       "h": 290
-    }
+    },
+    "mark": "shrinks to 350 px"
   },
   {
     "id": "vue-run1-20261123-1242-nav-menu-icon-design-review",
@@ -1427,7 +1458,8 @@
       "y": 0,
       "w": 390,
       "h": 90
-    }
+    },
+    "mark": "below the usual 44 px touch size"
   },
   {
     "id": "vue-run1-20261123-1242-nav-no-cta-design-review",
@@ -1467,7 +1499,8 @@
       "y": 880,
       "w": 390,
       "h": 200
-    }
+    },
+    "mark": "wider than the screen"
   },
   {
     "id": "vue-run1-20261123-1242-get-starterd-pr-qa",
@@ -1487,7 +1520,8 @@
       "y": 7150,
       "w": 560,
       "h": 620
-    }
+    },
+    "mark": "'Get starterd'"
   },
   {
     "id": "vue-run1-20261123-1242-new-small-text-pr-qa",
@@ -1507,7 +1541,8 @@
       "y": 5780,
       "w": 1380,
       "h": 420
-    }
+    },
+    "mark": "14px"
   },
   {
     "id": "vue-run1-20261123-1242-phone-crop-pr-qa",
