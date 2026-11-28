@@ -23,7 +23,7 @@
 <p align="center"><sub><b>One real catch:</b> on a phone, the React Router demo's three pricing plans sat side by side. Proofs' design review named it in the words above, and the fix put one plan per row. Pictures from the run's own captures.</sub></p>
 
 <!-- counts:start -->
-[**8** stacks completed](https://workingben.github.io/proofs-in-the-wild/how-we-test.html#stacks) · [**35** problems caught](https://workingben.github.io/proofs-in-the-wild/how-we-test.html#problems) · [**13** runs](https://workingben.github.io/proofs-in-the-wild/how-we-test.html#runs)
+[**8** stacks tested](https://workingben.github.io/proofs-in-the-wild/how-we-test.html#stacks) · [**35** problems caught](https://workingben.github.io/proofs-in-the-wild/how-we-test.html#problems) · [**13** runs](https://workingben.github.io/proofs-in-the-wild/how-we-test.html#runs)
 <!-- counts:end -->
 
 [Proofs](https://github.com/workingBen/proofs) is a Claude Code plugin of 13 skills. This repo runs it on small demo apps across many web stacks, as a developer who is not its author would, and keeps the evidence: every page Proofs wrote, every capture, and a grade for every run. The site shows it by skill: **[workingben.github.io/proofs-in-the-wild](https://workingben.github.io/proofs-in-the-wild/)**.

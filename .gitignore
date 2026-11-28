@@ -46,3 +46,4 @@ angular/dist/
 # astro
 astro/.astro/
 astro/dist/
+.proofs/

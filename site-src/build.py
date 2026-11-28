@@ -151,8 +151,28 @@ def header(current, up):
             'pro<i>o</i>fs</a><nav aria-label="Site">%s</nav></header>' % (up, nav))
 
 
+def label_cells(html):
+    """Give every table cell its column name, so the phone layout can stack rows."""
+    def one(m):
+        t = m.group(0)
+        heads = re.findall(r"<th>(.*?)</th>", t)
+        out, i = [], 0
+        for row in t.split("<tr>"):
+            if "<td" in row:
+                n = [0]
+                def cell(c):
+                    h = heads[n[0]] if n[0] < len(heads) else ""
+                    n[0] += 1
+                    return '<td data-l="%s"' % h
+                row = re.sub(r"<td(?=[ >])", cell, row)
+            out.append(row)
+        return "<tr>".join(out)
+    return re.sub(r"<table>.*?</table>", one, html, flags=re.S)
+
+
 def page(title, current, band_inner, body, depth=0, description=""):
     up = "../" * depth
+    body = label_cells(body)
     desc = description or ("Proofs skills, run on real web projects, with every problem they named "
                            "shown next to the exact words they wrote.")
     return (
@@ -247,7 +267,7 @@ def index_page(ctx, n):
             'skills, run on real web projects, with every problem they named shown next to the exact '
             'words they wrote.</p></div>%s</div>' % hero_html(ctx))
     body = ('<div class="statband"><div class="in"><ul class="stats">%s%s%s</ul></div></div>' % (
-        stat("stacks", n["stacks"], "stacks completed"), stat("problems", n["problems"], "problems caught"),
+        stat("stacks", n["stacks"], "stacks tested"), stat("problems", n["problems"], "problems caught"),
         stat("runs", n["runs"], "runs")))
     finders = [s for s in SKILL_TITLE if s != "working-log"]
     body += "".join(home_row(ctx, s, i == 0) for i, s in enumerate(finders))
@@ -471,7 +491,7 @@ def how_we_test_page(ctx, n, rows):
 def counts_block(n):
     """The README's three numbers, each linked to the table on How we test that adds it up."""
     return ("<!-- counts:start -->\n"
-            "[**%d** stacks completed](%s/how-we-test.html#stacks) · "
+            "[**%d** stacks tested](%s/how-we-test.html#stacks) · "
             "[**%d** problems caught](%s/how-we-test.html#problems) · "
             "[**%d** runs](%s/how-we-test.html#runs)\n"
             "<!-- counts:end -->" % (n["stacks"], SITE, n["problems"], SITE, n["runs"], SITE))

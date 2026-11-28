@@ -368,6 +368,9 @@ class Generator(unittest.TestCase):
         def px(v, unit):
             return float(v) * (16 if unit == "rem" else 1)
         sizes = [px(v, u) for v, u in re.findall(r"font-size:\s*([\d.]+)(px|rem)", css)]
+        # the `font:` shorthand: [style] weight size[/line-height] family
+        sizes += [px(v, u) for v, u in re.findall(
+            r"(?<![-\w])font:\s*(?:[a-z]+\s+)?(?:\d{3}\s+)?([\d.]+)(px|rem)\b", css)]
         self.assertTrue(sizes)
         self.assertGreaterEqual(min(sizes), 16)
         body = re.search(r"body\s*{[^}]*font-size:\s*([\d.]+)(px|rem)", css)
@@ -448,6 +451,48 @@ class Readme(unittest.TestCase):
         for page, src in refs:
             full = os.path.normpath(os.path.join(os.path.dirname(page), src))
             self.assertTrue(os.path.isfile(full), "%s -> %s" % (os.path.relpath(page, REPO_ROOT), src))
+
+    def test_every_local_link_resolves(self):
+        """Every href and src in docs/ and the README: local files exist, #anchors exist on the
+        target page, and GitHub blob links point at files committed in this repo."""
+        import re
+        import subprocess
+        import urllib.parse
+        blob_prefix = "https://github.com/workingBen/proofs-in-the-wild/blob/main/"
+        site_prefix = "https://workingben.github.io/proofs-in-the-wild/"
+        pages = [os.path.join(REPO_ROOT, "README.md")]
+        for dirpath, dirs, files in os.walk(os.path.join(REPO_ROOT, "docs")):
+            dirs[:] = [d for d in dirs if d != "superpowers"]
+            pages += [os.path.join(dirpath, f) for f in files if f.endswith(".html")]
+        committed = set(subprocess.run(["git", "ls-files"], cwd=REPO_ROOT, capture_output=True,
+                                       text=True, check=True).stdout.splitlines())
+        checked = 0
+        for page in pages:
+            text = self.read(page)
+            where = os.path.relpath(page, REPO_ROOT)
+            for url in re.findall(r'(?:href|src|srcset)="([^"]+)"', text):
+                if url.startswith(blob_prefix):
+                    rel = urllib.parse.unquote(url[len(blob_prefix):].split("#")[0])
+                    self.assertIn(rel, committed, "%s -> %s" % (where, url))
+                    checked += 1
+                    continue
+                if url.startswith(site_prefix):
+                    url = url[len(site_prefix):] or "index.html"
+                    base = os.path.join(REPO_ROOT, "docs")
+                elif re.match(r"[a-z][a-z0-9+.-]*:", url) or url.startswith("//"):
+                    continue
+                else:
+                    base = os.path.dirname(page)
+                path, _, frag = url.partition("#")
+                path = urllib.parse.unquote(path.split("?")[0])
+                target = page if not path else os.path.normpath(os.path.join(base, path))
+                self.assertTrue(os.path.isfile(target), "%s -> %s" % (where, url))
+                checked += 1
+                # #stack-<name> is the skill pages' filter: site.js reads it, no element has that id.
+                if frag and not frag.startswith("stack-") and target.endswith(".html"):
+                    self.assertRegex(self.read(target), r'id="%s"' % re.escape(frag),
+                                     "%s -> %s (no such anchor)" % (where, url))
+        self.assertGreater(checked, 50)
 
 
 if __name__ == "__main__":

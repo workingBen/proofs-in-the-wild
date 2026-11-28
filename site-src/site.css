@@ -185,6 +185,14 @@ td a { display:inline-flex; align-items:center; min-height:44px; }
 
 /* ---------- Phone ---------- */
 @media (max-width: 760px) {
+  .tablewrap { overflow:visible; border:0; }
+  table, tbody { display:block; }
+  tr:first-child:has(th) { display:none; }
+  tr { display:block; border:1px solid var(--line); border-radius:10px; background:var(--card); padding:6px 12px; margin-bottom:12px; }
+  td { display:block; border-bottom:1px solid var(--line); padding:8px 0; overflow-wrap:anywhere; }
+  td:last-child { border-bottom:0; }
+  td::before { display:block; content:attr(data-l); font:600 16px/1.5 var(--mono); letter-spacing:.04em; text-transform:uppercase; color:var(--muted); }
+  td:empty { display:none; }
   .in { padding:0 16px; }
   .logo { font-size:28px; }
   .top nav a { padding:0 8px; }
