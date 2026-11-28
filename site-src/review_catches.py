@@ -44,11 +44,32 @@ def _esc(text):
     return html.escape(text or "", quote=True)
 
 
-def item_html(c):
+def _img(name, alt):
+    return "<img src=\"{{asset:%s}}\" alt=\"%s\">" % (name, _esc(alt))
+
+
+def image_html(images):
+    """The two picture blocks, from asset names: card, before, after (each optional)."""
+    out = []
+    if images.get("card"):
+        out.append("<p class=\"lbl\"><b>What Proofs showed</b></p><div class=\"cardshot\">%s</div>"
+                   % _img(images["card"], "The part of the Proofs page that names the problem"))
+    if images.get("before") and images.get("after"):
+        out.append(
+            "<p class=\"lbl\"><b>The app</b></p><div class=\"ba\">"
+            "<div><p class=\"cap\">Before</p><div class=\"scrollbox\">%s</div></div>"
+            "<div><p class=\"cap\">After</p><div class=\"scrollbox\">%s</div></div></div>"
+            % (_img(images["before"], "The app before the change"),
+               _img(images["after"], "The app after the change")))
+    return "".join(out)
+
+
+def item_html(c, images=None):
     stack = STACK_NAMES.get(c["stack"], c["stack"])
     link = REPO_BLOB + c["page"]
     parts = [
         "<p><b>%s</b></p>" % _esc(c["problem"]),
+        image_html(images or {}),
         "<blockquote>%s</blockquote>" % _esc(c["quote"]),
         "<p class=\"meta\">%s<br>Stack: %s. Run: %s. Proofs version: %s.<br>"
         "<a href=\"%s\">The page on GitHub</a></p>" % (
@@ -60,24 +81,42 @@ def item_html(c):
     return "".join(parts)
 
 
-def build_spec(catches):
+def shot_names(c):
+    """File names the card_shots.cjs script writes for this catch."""
+    vp = 390 if 390 in (c.get("viewports") or []) else 1440
+    return {"card": "%s-card.jpg" % c["id"],
+            "before": "%s-%d-before.jpg" % (c["run_id"], vp),
+            "after": "%s-%d-after.jpg" % (c["run_id"], vp)}
+
+
+def build_spec(catches, shots_dir=None, spec_dir=None, only=None):
+    """With shots_dir, each item shows its pictures; the files found there become assets,
+    as paths relative to spec_dir (the builder reads them, so their bytes stay out of the spec)."""
+    assets = {}
     sections = []
     for skill in ("design-review", "pr-qa"):
         mine = [c for c in catches if c["skill"] == skill]
-        if not mine:
+        if not mine or (only and skill != only):
             continue
         items = []
         for c in mine:
+            images = {}
+            if shots_dir:
+                for key, fname in shot_names(c).items():
+                    full = os.path.join(shots_dir, fname)
+                    if os.path.isfile(full):
+                        images[key] = fname
+                        assets[fname] = os.path.relpath(full, spec_dir or ".")
             items.append({
                 "id": c["id"],
                 "label": c["problem"],
                 "category": STACK_NAMES.get(c["stack"], c["stack"]),
                 "location": c["run_id"],
-                "body_html": item_html(c),
+                "body_html": item_html(c, images),
             })
         sections.append({"id": skill, "kind": "review", "title": SKILL_TITLES[skill],
                          "items": items})
-    return {
+    spec = {
         "mode": "review",
         "title": "Proofs in the Wild: catches to approve",
         "heading": "Which catches go on the site",
@@ -87,20 +126,42 @@ def build_spec(catches):
         "skill": "",
         "decisions": {"preset": "copy-edit", "buttons": BUTTONS},
         "css": "blockquote{margin:8px 0;padding:6px 12px;border-left:3px solid #8a8a8a;}"
+               ".lbl{margin:14px 0 4px;}.cap{margin:0 0 4px;font-size:14px;font-weight:600;}"
+               ".cardshot img,.scrollbox img{display:block;width:100%;height:auto;}"
+               ".cardshot{border:1px solid #8a8a8a;border-radius:4px;overflow:hidden;}"
+               ".ba{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start;}"
+               ".scrollbox{height:520px;overflow:auto;border:1px solid #8a8a8a;border-radius:4px;}"
+               "@media(max-width:700px){.ba{grid-template-columns:1fr;}}"
                ".meta{font-size:14px;}.note{padding:6px 10px;background:rgba(200,150,0,.15);border-radius:4px;}",
         "sections": sections,
     }
+    if assets:
+        spec["assets"] = assets
+    return spec
 
 
 def main(argv):
-    if len(argv) != 3:
-        print("usage: review_catches.py CATCHES OUT_SPEC", file=sys.stderr)
+    args = argv[1:]
+    shots = only = None
+    while "--shots" in args:
+        i = args.index("--shots")
+        shots = args[i + 1]
+        del args[i:i + 2]
+    while "--only" in args:
+        i = args.index("--only")
+        only = args[i + 1]
+        del args[i:i + 2]
+    if len(args) != 2:
+        print("usage: review_catches.py CATCHES OUT_SPEC [--shots DIR] [--only SKILL]", file=sys.stderr)
         return 2
-    with open(argv[1], encoding="utf-8") as f:
+    with open(args[0], encoding="utf-8") as f:
         catches = json.load(f)
-    os.makedirs(os.path.dirname(os.path.abspath(argv[2])), exist_ok=True)
-    with open(argv[2], "w", encoding="utf-8") as f:
-        json.dump(build_spec(catches), f, indent=2, ensure_ascii=False)
+    out = os.path.abspath(args[1])
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    spec = build_spec(catches, shots_dir=os.path.abspath(shots) if shots else None,
+                      spec_dir=os.path.dirname(out), only=only)
+    with open(out, "w", encoding="utf-8") as f:
+        json.dump(spec, f, indent=2, ensure_ascii=False)
         f.write("\n")
     return 0
 

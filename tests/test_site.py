@@ -189,6 +189,34 @@ class ReviewSpec(unittest.TestCase):
         self.assertEqual({b["state"] for b in spec["decisions"]["buttons"]}, {"accept", "deny", "revise"})
 
 
+class ReviewImages(unittest.TestCase):
+    def test_item_with_images_shows_card_and_before_after(self):
+        c = {"id": "c1", "skill": "pr-qa", "stack": "astro", "run_id": "astro-run1-x",
+             "proofs": "1.6.5", "kind": "planted", "problem": "P.", "quote": "Q",
+             "page": "astro/runs/astro-run1-x/pages/pr-qa.html", "group": "g"}
+        names = rev.shot_names(c)
+        body = rev.item_html(c, {"card": names["card"], "before": names["before"],
+                                 "after": names["after"]})
+        for text in ("What Proofs showed", "The app", "Before", "After"):
+            self.assertIn(text, body)
+        for name in (names["card"], names["before"], names["after"]):
+            self.assertIn("{{asset:%s}}" % name, body)
+        self.assertLess(body.index("What Proofs showed"), body.index("The app"))
+        self.assertLess(body.index("The app"), body.index("<blockquote>"))
+
+    def test_build_spec_maps_existing_shots_to_assets(self):
+        d = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, d)
+        c = {"id": "c1", "skill": "pr-qa", "stack": "astro", "run_id": "r1", "proofs": "1",
+             "kind": "planted", "problem": "P.", "quote": "Q", "page": "a/pr-qa.html",
+             "group": "g", "viewports": [390]}
+        for f in ("c1-card.jpg", "r1-390-before.jpg", "r1-390-after.jpg"):
+            write(os.path.join(d, f), "x")
+        spec = rev.build_spec([c], shots_dir=d, spec_dir=d)
+        self.assertEqual(set(spec["assets"]), {"c1-card.jpg", "r1-390-before.jpg", "r1-390-after.jpg"})
+        self.assertNotIn("assets", rev.build_spec([c]))
+
+
 class Privacy(unittest.TestCase):
     def test_scan_finds_audit_patterns(self):
         for text in ("/Users/x", "see /home/a", "claude.ai/code/session_abc", "file:///x"):
