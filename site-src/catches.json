@@ -150,12 +150,12 @@
     "page": "astro/runs/astro-run1-20261124-1239/pages/design-review.html",
     "group": "astro-hero-phone-long",
     "approved": true,
-    "box": {
-      "vp": 390,
-      "x": 0,
-      "y": 0,
-      "w": 390,
-      "h": 1300
+    "page_box": {
+      "file": "design-review-page-1440.png",
+      "x": 160,
+      "y": 2940,
+      "w": 1120,
+      "h": 200
     }
   },
   {
@@ -834,12 +834,12 @@
     "page": "nextjs/runs/nextjs-run3-20261122-1350/pages/pr-qa.html",
     "group": "nextjs-dead-nav-links",
     "approved": true,
-    "box": {
-      "vp": 1440,
-      "x": 880,
-      "y": 0,
-      "w": 560,
-      "h": 64
+    "page_box": {
+      "file": "pr-qa-page-1440.png",
+      "x": 290,
+      "y": 2966,
+      "w": 940,
+      "h": 160
     }
   },
   {
@@ -868,18 +868,12 @@
     "page": "rails/runs/rails-run1-20261123-1513/pages/design-review.html",
     "group": "rails-missing-dark-image",
     "approved": true,
-    "box": {
-      "vp": 1440,
-      "x": 200,
-      "y": 0,
-      "w": 1040,
-      "h": 880
-    },
-    "box_after": {
-      "x": 0,
-      "y": 0,
-      "w": 1440,
-      "h": 520
+    "page_box": {
+      "file": "design-review-page-1440.png",
+      "x": 158,
+      "y": 1880,
+      "w": 1124,
+      "h": 185
     }
   },
   {
