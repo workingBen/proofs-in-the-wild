@@ -265,10 +265,20 @@ def _run_dirs(root):
     return sorted(d for d in glob.glob(os.path.join(root, "*", "runs", "*")) if os.path.isdir(d))
 
 
-def _pr_link(pr):
-    if isinstance(pr, int):
-        return "https://github.com/workingBen/proofs-in-the-wild/pull/%d" % pr
-    return pr if isinstance(pr, str) and pr.startswith("https://") else ""
+# Runs whose branch is kept in this repo. The public repo has no pull request
+# pages, so a run's Change cell links to the branch compare view instead.
+RUN_BRANCHES = {
+    "angular-run1-20261124-1140", "astro-run1-20261124-1239", "astro-run2-20261124-1409",
+    "astro-run3-20261124-1535", "django-run1-20261123-0937", "django-run2-20261123-1210",
+    "rails-run1-20261123-1513", "react-router-run1-20261125-1426",
+    "sveltekit-run1-20261124-0902", "vue-run1-20261123-1242",
+}
+
+
+def _change_link(run_id):
+    if run_id in RUN_BRANCHES:
+        return "https://github.com/workingBen/proofs-in-the-wild/compare/main...run/%s" % run_id
+    return ""
 
 
 def runs_table(root):
@@ -289,7 +299,7 @@ def runs_table(root):
         rows.append({
             "run_id": run_id, "stack": stack, "proofs": str(proofs),
             "completed": _completed(result), "detection": detection,
-            "pr": _pr_link(result.get("pr")),
+            "pr": _change_link(run_id),
         })
     return rows
 
