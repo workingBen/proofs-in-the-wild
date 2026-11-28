@@ -2,7 +2,7 @@
 """Assemble the GitHub Pages site into a directory (default _site/). Stdlib only.
 
 _site/ = a copy of docs/ (minus docs/superpowers/) + every evidence page the site links,
-copied to _site/ev/<same repo path>, + .nojekyll. Run by .github/workflows/pages.yml;
+copied to _site/view/<same repo path>, + .nojekyll. Run by .github/workflows/pages.yml;
 run it locally to see exactly what would be published.
 
   python3 site-src/assemble_pages.py [--root .] [--out _site]
@@ -13,7 +13,7 @@ import shutil
 import sys
 import urllib.parse
 
-EV_LINK = re.compile(r'href="(?:\.\./)*ev/([^"#]+)"')
+EV_LINK = re.compile(r'href="(?:\.\./)*view/([^"#]+)"')
 
 
 def evidence_paths(docs):
@@ -50,7 +50,7 @@ def main(argv):
         if not os.path.isfile(src):
             sys.stderr.write("linked evidence page is missing: %s\n" % rel)
             return 1
-        dest = os.path.join(out, "ev", rel)
+        dest = os.path.join(out, "view", rel)
         os.makedirs(os.path.dirname(dest), exist_ok=True)
         shutil.copyfile(src, dest)
     open(os.path.join(out, ".nojekyll"), "w").close()

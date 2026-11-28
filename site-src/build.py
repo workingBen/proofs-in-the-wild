@@ -102,9 +102,9 @@ def blob(path):
 
 def evidence(path, up="../"):
     """Link to a committed evidence file. HTML pages are republished by the Pages workflow under
-    ev/<repo path> so they display as web pages; everything else stays a GitHub blob link."""
+    view/<repo path> so they display as web pages; everything else stays a GitHub blob link."""
     if path.endswith(".html"):
-        return up + "ev/" + urlquote(path)
+        return up + "view/" + urlquote(path)
     return blob(path)
 
 

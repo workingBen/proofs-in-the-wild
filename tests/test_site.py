@@ -358,7 +358,7 @@ class Generator(unittest.TestCase):
         for name, text in self.pages().items():
             for href in re.findall(r'href="([^"]*)"', text):
                 self.assertNotIn("/transcripts/", href, name)
-                self.assertFalse(href.startswith("/ev/"), name)  # ev/ links are relative
+                self.assertNotIn("/ev/", href, name)
 
     def test_type_floor(self):
         import re
@@ -476,8 +476,8 @@ class Readme(unittest.TestCase):
                     self.assertIn(rel, committed, "%s -> %s" % (where, url))
                     checked += 1
                     continue
-                if "ev/" in url and re.match(r"(\.\./)*ev/", url):
-                    rel = urllib.parse.unquote(re.sub(r"^(\.\./)*ev/", "", url).split("#")[0])
+                if re.match(r"(\.\./)*view/", url):
+                    rel = urllib.parse.unquote(re.sub(r"^(\.\./)*view/", "", url).split("#")[0])
                     self.assertTrue(os.path.isfile(os.path.join(REPO_ROOT, rel)), "%s -> %s" % (where, url))
                     checked += 1
                     continue
@@ -503,7 +503,7 @@ class Readme(unittest.TestCase):
 class PagesPublishTest(unittest.TestCase):
     ROOT = os.path.normpath(os.path.join(HERE, ".."))
 
-    def ev_links(self):
+    def view_links(self):
         import re
         import urllib.parse
         found = set()
@@ -513,12 +513,12 @@ class PagesPublishTest(unittest.TestCase):
             for n in names:
                 if n.endswith(".html"):
                     with open(os.path.join(d, n), encoding="utf-8") as f:
-                        for m in re.findall(r'href="(?:\.\./)*ev/([^"#]+)"', f.read()):
+                        for m in re.findall(r'href="(?:\.\./)*view/([^"#]+)"', f.read()):
                             found.add(urllib.parse.unquote(m))
         return found
 
-    def test_every_ev_link_maps_to_a_repo_file(self):
-        links = self.ev_links()
+    def test_every_view_link_maps_to_a_repo_file(self):
+        links = self.view_links()
         self.assertGreater(len(links), 20)
         for rel in links:
             self.assertTrue(os.path.isfile(os.path.join(self.ROOT, rel)), rel)
@@ -536,8 +536,8 @@ class PagesPublishTest(unittest.TestCase):
         self.assertTrue(skills)
         for n in skills:
             self.assertTrue(os.path.isfile(os.path.join(site, "skills", n)), n)
-        for rel in self.ev_links():
-            self.assertTrue(os.path.isfile(os.path.join(site, "ev", rel)), rel)
+        for rel in self.view_links():
+            self.assertTrue(os.path.isfile(os.path.join(site, "view", rel)), rel)
         self.assertFalse(os.path.exists(os.path.join(site, "superpowers")))
         self.assertFalse(os.path.exists(os.path.join(site, "docs")))
 
