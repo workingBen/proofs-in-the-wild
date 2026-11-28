@@ -10,6 +10,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "site-src"))
 
 import catches as cat  # noqa: E402
+import review_catches as rev  # noqa: E402
 import privacy  # noqa: E402
 
 RUN = "demo-run1-20261124-1409"
@@ -119,6 +120,68 @@ class Catches(unittest.TestCase):
         self.assertEqual(d["proofs"], "1.6.7")
         self.assertIsNone(d["approved"])
         self.assertEqual(cat.validate(drafts, self.root), [])
+
+    def test_inline_tags_join_text_and_block_tags_separate_it(self):
+        self.assertEqual(cat.page_text("<p>foo<b>bar</b>baz</p>"), "foobarbaz")
+        self.assertEqual(cat.page_text("<p>one</p><p>two</p>"), "one two")
+        self.assertEqual(cat.page_text("a<br>b<li>c</li><td>d</td>"), "a b c d")
+
+    def test_import_skips_a_score_entry_without_where_or_quote(self):
+        self.score["flaws"][0]["skills"]["design-review"].pop("where")
+        self.score["flaws"][1]["skills"]["design-review"] = {"status": "on_page", "where": "design-review.html"}
+        write(os.path.join(self.root, STACK, "runs", RUN, "score.json"), json.dumps(self.score))
+        import io
+        import contextlib
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err):
+            drafts = cat.import_scored(self.root)
+        self.assertEqual(drafts, [])
+        self.assertIn(RUN, err.getvalue())
+        self.assertIn("where", err.getvalue())
+        self.assertIn("quote", err.getvalue())
+
+    def test_pr_qa_quote_can_come_from_the_pages_embedded_data(self):
+        data = {"prs": [{"narrative": "Hero becomes two columns.", "findings": [
+            {"severity": "warning", "title": "Card titles break mid-word",
+             "detail": "At desktop widths 'authenticat / ion' appears."}]}]}
+        write(os.path.join(self.root, STACK, "runs", RUN, "pages", "pr-qa.html"),
+              "<html><body><main id=app></main><script>const DATA = %s;\n(function(){})();</script></body></html>"
+              % json.dumps(data))
+        c = self.catch(skill="pr-qa", kind="found-in-app", quote="Card titles break mid-word At desktop widths",
+                       page="%s/runs/%s/pages/pr-qa.html" % (STACK, RUN))
+        c.pop("flaw_id")
+        self.assertEqual(cat.validate([c], self.root), [])
+        c["quote"] = "Card titles never break"
+        self.assertTrue(cat.validate([c], self.root))
+
+    def test_page_name_may_carry_a_suffix_after_the_skill(self):
+        write(os.path.join(self.root, STACK, "runs", RUN, "pages", "design-review-final.html"), DR_HTML)
+        c = self.catch(kind="found-in-app", page="%s/runs/%s/pages/design-review-final.html" % (STACK, RUN))
+        c.pop("flaw_id")
+        self.assertEqual(cat.validate([c], self.root), [])
+
+
+class ReviewSpec(unittest.TestCase):
+    def test_review_spec_has_one_item_per_catch_grouped_by_skill(self):
+        def mk(i, skill):
+            return {"id": "c%d" % i, "skill": skill, "stack": "astro", "run_id": "astro-run1-x",
+                    "proofs": "1.6.5", "kind": ["planted", "found-after", "found-in-app"][i % 3],
+                    "problem": "Problem %d is plain." % i, "quote": "The exact <quote> %d" % i,
+                    "page": "astro/runs/astro-run1-x/pages/%s.html" % skill, "group": "g%d" % i,
+                    "approved": None}
+        catches = [mk(0, "design-review"), mk(1, "design-review"), mk(2, "pr-qa")]
+        spec = rev.build_spec(catches)
+        self.assertEqual(len(spec["sections"]), 2)
+        items = [it for s in spec["sections"] for it in s["items"]]
+        self.assertEqual(len(items), 3)
+        for it, c in zip(items, catches):
+            self.assertIn("The exact &lt;quote&gt; %d" % int(c["id"][1:]), it["body_html"])
+            self.assertIn("github.com/workingBen/proofs-in-the-wild/blob/main/" + c["page"], it["body_html"])
+            self.assertIn("1.6.5", it["body_html"])
+        self.assertIn("Planted", items[0]["body_html"])
+        self.assertIn("Found after", items[1]["body_html"])
+        self.assertEqual(spec["project"]["session"], "GL - Proofs in the Wild 2")
+        self.assertEqual({b["state"] for b in spec["decisions"]["buttons"]}, {"accept", "deny", "revise"})
 
 
 class Privacy(unittest.TestCase):

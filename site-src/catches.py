@@ -28,6 +28,11 @@ VERIFICATION = re.compile(
     re.IGNORECASE,
 )
 
+# Tags that start a new line of text; inline tags (b, em, span, code...) join with nothing.
+BLOCK_TAGS = frozenset((
+    "p", "div", "li", "td", "th", "tr", "h1", "h2", "h3", "h4", "h5", "h6", "br",
+    "section", "article", "figure", "figcaption", "blockquote", "ul", "ol", "table"))
+
 _FOLD = str.maketrans({"“": '"', "”": '"', "‘": "'", "’": "'"})
 
 
@@ -40,12 +45,14 @@ class _Text(HTMLParser):
     def handle_starttag(self, tag, attrs):
         if tag in ("script", "style"):
             self._skip += 1
-        self.parts.append(" ")
+        if tag in BLOCK_TAGS:
+            self.parts.append(" ")
 
     def handle_endtag(self, tag):
         if tag in ("script", "style") and self._skip:
             self._skip -= 1
-        self.parts.append(" ")
+        if tag in BLOCK_TAGS:
+            self.parts.append(" ")
 
     def handle_data(self, data):
         if not self._skip:
@@ -68,7 +75,26 @@ def page_text(raw_html):
     parser = _Text()
     parser.feed(raw_html)
     parser.close()
-    return normalize(html.unescape("".join(parser.parts)))
+    text = html.unescape("".join(parser.parts)) + " " + _embedded_text(raw_html)
+    return normalize(text)
+
+
+def _embedded_text(raw_html):
+    """Text a pr-qa page draws with JavaScript from its `const DATA = {...}` block."""
+    start = raw_html.find("const DATA = ")
+    if start < 0:
+        return ""
+    try:
+        data, _ = json.JSONDecoder().raw_decode(raw_html[start + len("const DATA = "):])
+    except ValueError:
+        return ""
+    parts = []
+    for pr in data.get("prs", []) if isinstance(data, dict) else []:
+        parts.append(str(pr.get("title", "")))
+        parts.append(str(pr.get("narrative", "")))
+        for f in pr.get("findings", []):
+            parts.append("%s %s" % (f.get("title", ""), f.get("detail", "")))
+    return " ".join(parts)
 
 
 def load(path):
@@ -131,7 +157,8 @@ def validate(catches, root):
         # the page and the quote
         page = c.get("page")
         if page and c.get("skill") in SKILLS:
-            if os.path.basename(page) != c["skill"] + ".html":
+            base = os.path.basename(page)
+            if not (base.startswith(c["skill"]) and base.endswith(".html")):
                 problems.append("%s: page %s is not the %s page" % (cid, page, c["skill"]))
             full = os.path.join(root, page)
             if not os.path.isfile(full):
@@ -180,6 +207,11 @@ def import_scored(root):
             for skill in SKILLS:
                 s = fl.get("skills", {}).get(skill)
                 if not s or s.get("status") != "on_page":
+                    continue
+                if not s.get("where") or not s.get("quote"):
+                    flaw = [k for k in ("where", "quote") if not s.get(k)]
+                    print("warning: %s: score entry for %s/%s lacks %s; skipped"
+                          % (run_id, fl.get("id"), skill, " and ".join(flaw)), file=sys.stderr)
                     continue
                 if skill == "pr-qa" and is_verification(s.get("quote")):
                     continue
