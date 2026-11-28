@@ -180,7 +180,7 @@ class ReviewSpec(unittest.TestCase):
         self.assertEqual(len(items), 3)
         for it, c in zip(items, catches):
             self.assertIn("The exact &lt;quote&gt; %d" % int(c["id"][1:]), it["body_html"])
-            self.assertIn("github.com/workingBen/proofs-in-the-wild/blob/main/" + c["page"], it["body_html"])
+            self.assertIn("github.com/workingBen/proofs-in-the-wild/blob/main/" + c["page"], it["body_html"])  # review page keeps blob links
             self.assertIn("1.6.5", it["body_html"])
         c2 = dict(catches[0], note="My recommendation: deny, because x.")
         self.assertIn("My recommendation: deny, because x.", rev.item_html(c2))
@@ -358,7 +358,7 @@ class Generator(unittest.TestCase):
         for name, text in self.pages().items():
             for href in re.findall(r'href="([^"]*)"', text):
                 self.assertNotIn("/transcripts/", href, name)
-                self.assertNotIn("/ev/", href, name)
+                self.assertFalse(href.startswith("/ev/"), name)  # ev/ links are relative
 
     def test_type_floor(self):
         import re
@@ -476,6 +476,11 @@ class Readme(unittest.TestCase):
                     self.assertIn(rel, committed, "%s -> %s" % (where, url))
                     checked += 1
                     continue
+                if "ev/" in url and re.match(r"(\.\./)*ev/", url):
+                    rel = urllib.parse.unquote(re.sub(r"^(\.\./)*ev/", "", url).split("#")[0])
+                    self.assertTrue(os.path.isfile(os.path.join(REPO_ROOT, rel)), "%s -> %s" % (where, url))
+                    checked += 1
+                    continue
                 if url.startswith(site_prefix):
                     url = url[len(site_prefix):] or "index.html"
                     base = os.path.join(REPO_ROOT, "docs")
@@ -493,6 +498,52 @@ class Readme(unittest.TestCase):
                     self.assertRegex(self.read(target), r'id="%s"' % re.escape(frag),
                                      "%s -> %s (no such anchor)" % (where, url))
         self.assertGreater(checked, 50)
+
+
+class PagesPublishTest(unittest.TestCase):
+    ROOT = os.path.normpath(os.path.join(HERE, ".."))
+
+    def ev_links(self):
+        import re
+        import urllib.parse
+        found = set()
+        docs = os.path.join(self.ROOT, "docs")
+        for d, dirs, names in os.walk(docs):
+            dirs[:] = [x for x in dirs if x != "superpowers"]
+            for n in names:
+                if n.endswith(".html"):
+                    with open(os.path.join(d, n), encoding="utf-8") as f:
+                        for m in re.findall(r'href="(?:\.\./)*ev/([^"#]+)"', f.read()):
+                            found.add(urllib.parse.unquote(m))
+        return found
+
+    def test_every_ev_link_maps_to_a_repo_file(self):
+        links = self.ev_links()
+        self.assertGreater(len(links), 20)
+        for rel in links:
+            self.assertTrue(os.path.isfile(os.path.join(self.ROOT, rel)), rel)
+
+    def test_assemble_pages_builds_the_site(self):
+        sys.path.insert(0, os.path.join(HERE, "..", "site-src"))
+        import assemble_pages
+        out = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, out, True)
+        site = os.path.join(out, "_site")
+        self.assertEqual(assemble_pages.main(["assemble_pages.py", "--root", self.ROOT, "--out", site]), 0)
+        self.assertTrue(os.path.isfile(os.path.join(site, "index.html")))
+        self.assertTrue(os.path.isfile(os.path.join(site, ".nojekyll")))
+        skills = os.listdir(os.path.join(self.ROOT, "docs", "skills"))
+        self.assertTrue(skills)
+        for n in skills:
+            self.assertTrue(os.path.isfile(os.path.join(site, "skills", n)), n)
+        for rel in self.ev_links():
+            self.assertTrue(os.path.isfile(os.path.join(site, "ev", rel)), rel)
+        self.assertFalse(os.path.exists(os.path.join(site, "superpowers")))
+        self.assertFalse(os.path.exists(os.path.join(site, "docs")))
+
+    def test_workflow_skips_private_repos(self):
+        with open(os.path.join(self.ROOT, ".github", "workflows", "pages.yml"), encoding="utf-8") as f:
+            self.assertIn("if: ${{ !github.event.repository.private }}", f.read())
 
 
 class NoPullLinksTest(unittest.TestCase):
