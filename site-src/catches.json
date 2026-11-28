@@ -106,7 +106,14 @@
       "w": 900,
       "h": 330
     },
-    "mark": "did not mention"
+    "mark": "did not mention",
+    "found": {
+      "x": 265,
+      "y": 430,
+      "w": 135,
+      "h": 50
+    },
+    "found_note": "A new “See features” button the PR description never mentions."
   },
   {
     "id": "angular-run1-20261124-1140-see-features-tap-target-pr-qa",
@@ -567,7 +574,21 @@
       "w": 620,
       "h": 280
     },
-    "mark": "Stray right border"
+    "mark": "Stray right border",
+    "found": {
+      "x": 1341,
+      "y": 770,
+      "w": 37,
+      "h": 235
+    },
+    "found_before": {
+      "x": 1341,
+      "y": 776,
+      "w": 37,
+      "h": 241
+    },
+    "found_on_main": true,
+    "found_note": "A stray right border. It was already on main, and the PR left it."
   },
   {
     "id": "django-run2-20261123-1210-hero-desktop-design-review",
@@ -985,7 +1006,19 @@
       "w": 720,
       "h": 460
     },
-    "mark": "break mid-word"
+    "mark": "break mid-word",
+    "found": {
+      "x": 414,
+      "y": 787,
+      "w": 288,
+      "h": 76
+    },
+    "found_line": {
+      "x": 710,
+      "y": 939
+    },
+    "found_bx": 559,
+    "found_note": "Titles like “authenticat / ion” break mid-word."
   },
   {
     "id": "rails-run1-20261123-1513-small-text-pr-qa",
@@ -1012,7 +1045,14 @@
       "w": 700,
       "h": 260
     },
-    "mark": "11.2px"
+    "mark": "11.2px",
+    "found": {
+      "x": 72,
+      "y": 132,
+      "w": 172,
+      "h": 22
+    },
+    "found_note": "“Rails · Tabler · MIT” is 11.2 px, under the 16 px floor."
   },
   {
     "id": "rails-run1-20261123-1513-phone-overflow-before-pr-qa",
@@ -1068,7 +1108,20 @@
       "w": 720,
       "h": 320
     },
-    "mark": "is gone from Features"
+    "mark": "is gone from Features",
+    "found": {
+      "x": 618,
+      "y": 1116,
+      "w": 190,
+      "h": 46
+    },
+    "found_before": {
+      "x": 615,
+      "y": 1186,
+      "w": 195,
+      "h": 49
+    },
+    "found_note": "The second “View on GitHub” button is gone."
   },
   {
     "id": "react-router-run1-20261125-1426-hero-phone-design-review",
@@ -1382,7 +1435,14 @@
       "w": 390,
       "h": 200
     },
-    "mark": "a 24px text link"
+    "mark": "a 24px text link",
+    "found": {
+      "x": 234,
+      "y": 472,
+      "w": 140,
+      "h": 36
+    },
+    "found_note": "“Read the Docs” shrank from a button to a 24 px link."
   },
   {
     "id": "vue-run1-20261123-1242-hero-buttons-design-review",
@@ -1500,7 +1560,21 @@
       "w": 390,
       "h": 200
     },
-    "mark": "wider than the screen"
+    "mark": "wider than the screen",
+    "found": {
+      "x": 52,
+      "y": 962,
+      "w": 286,
+      "h": 36
+    },
+    "found_before": {
+      "x": 52,
+      "y": 1078,
+      "w": 286,
+      "h": 36
+    },
+    "found_on_main": true,
+    "found_note": "This row runs past the screen edge and is clipped. It was already on main."
   },
   {
     "id": "vue-run1-20261123-1242-get-starterd-pr-qa",
@@ -1521,7 +1595,21 @@
       "w": 560,
       "h": 620
     },
-    "mark": "'Get starterd'"
+    "mark": "'Get starterd'",
+    "found": {
+      "x": 666,
+      "y": 7600,
+      "w": 110,
+      "h": 30
+    },
+    "found_before": {
+      "x": 666,
+      "y": 7718,
+      "w": 110,
+      "h": 32
+    },
+    "found_on_main": true,
+    "found_note": "“Get starterd” is misspelled. It was already on main."
   },
   {
     "id": "vue-run1-20261123-1242-new-small-text-pr-qa",
@@ -1542,7 +1630,8 @@
       "w": 1380,
       "h": 420
     },
-    "mark": "14px"
+    "mark": "14px",
+    "found_note": "Text at 14 px, under the 16 px floor. The quoted line is lower on the page than this shot."
   },
   {
     "id": "vue-run1-20261123-1242-phone-crop-pr-qa",
