@@ -1,0 +1,99 @@
+[
+  {
+    "id": "astro-run3-20261124-1535-steps-off-center-design-review",
+    "skill": "design-review",
+    "stack": "astro",
+    "run_id": "astro-run3-20261124-1535",
+    "proofs": "1.6.7",
+    "kind": "planted",
+    "problem": "The \"Get your dream website up and running\" steps section uses a narrower `max-w-5xl` container that is not centered, so its left edge sits about 120px to the right of the content blocks above it and the widget cards below it.",
+    "quote": "Steps heading is off-center (152 px vs 24 px)",
+    "page": "astro/runs/astro-run3-20261124-1535/pages/design-review.html",
+    "group": "steps-off-center",
+    "flaw_id": "steps-off-center",
+    "viewports": [
+      1440
+    ],
+    "approved": null,
+    "shots": {
+      "before": "astro/runs/astro-run3-20261124-1535/screens/app-before-1440.png",
+      "after": "astro/runs/astro-run3-20261124-1535/screens/app-after-1440.png"
+    }
+  },
+  {
+    "id": "astro-run3-20261124-1535-content-blocks-no-heading-design-review",
+    "skill": "design-review",
+    "stack": "astro",
+    "run_id": "astro-run3-20261124-1535",
+    "proofs": "1.6.7",
+    "kind": "planted",
+    "problem": "The second and third image-and-checklist blocks have no heading. Each starts with one plain body-size sentence (\"Ensure your online presence truly represents you.\", \"Designed to foster growth and success.\"), which reads like a stray caption next to the first block's bold heading.",
+    "quote": "Both sections are on the capture's “sections without headings” list at both widths: #proof (155 px tall at 1280) and #stats (244 px tall at 1280, 522 px at 390).",
+    "page": "astro/runs/astro-run3-20261124-1535/pages/design-review.html",
+    "group": "content-blocks-no-heading",
+    "flaw_id": "content-blocks-no-heading",
+    "viewports": [
+      1440,
+      390
+    ],
+    "approved": null
+  },
+  {
+    "id": "react-router-run1-20261125-1426-features-orphan-row-design-review",
+    "skill": "design-review",
+    "stack": "react-router",
+    "run_id": "react-router-run1-20261125-1426",
+    "proofs": "1.6.10",
+    "kind": "planted",
+    "problem": "The six-card \"Everything You Need to Launch\" features grid uses four columns at desktop widths (`lg:grid-cols-4`), so the second row holds only two cards on the left and leaves two empty slots, an unbalanced half-empty row.",
+    "quote": "Six cards in a lg:grid-cols-4 grid leave a row of two with two empty slots beside it.",
+    "page": "react-router/runs/react-router-run1-20261125-1426/pages/design-review.html",
+    "group": "features-orphan-row",
+    "flaw_id": "features-orphan-row",
+    "viewports": [
+      1440,
+      1280
+    ],
+    "approved": null
+  },
+  {
+    "id": "react-router-run1-20261125-1426-pricing-cramped-phone-design-review",
+    "skill": "design-review",
+    "stack": "react-router",
+    "run_id": "react-router-run1-20261125-1426",
+    "proofs": "1.6.10",
+    "kind": "planted",
+    "problem": "The pricing plans stay in three columns at phone width (`grid-cols-3` with no responsive prefix), so each card is about 100px wide: descriptions wrap one or two words per line, \"/ month\" and \"businesses\" are cut off, the \"Choose ...\" button labels spill out of their buttons, and the page scrolls sideways by about 20px.",
+    "quote": "Reason This is a bug, not a taste call: the cards are unusable on a phone and cause the page-wide sideways scroll.",
+    "page": "react-router/runs/react-router-run1-20261125-1426/pages/design-review.html",
+    "group": "pricing-cramped-phone",
+    "flaw_id": "pricing-cramped-phone",
+    "viewports": [
+      390
+    ],
+    "approved": null,
+    "shots": {
+      "before": "react-router/runs/react-router-run1-20261125-1426/screens/app-before-390.png",
+      "after": "react-router/runs/react-router-run1-20261125-1426/screens/app-after-390.png"
+    }
+  },
+  {
+    "id": "react-router-run1-20261125-1426-faq-answers-low-contrast-design-review",
+    "skill": "design-review",
+    "stack": "react-router",
+    "run_id": "react-router-run1-20261125-1426",
+    "proofs": "1.6.10",
+    "kind": "planted",
+    "problem": "The six FAQ answers are set in `text-primary/30`, a pale gray on the near-white background (about 2:1 contrast), far fainter than the body copy elsewhere on the page and hard to read.",
+    "quote": "FAQ answers are too faint",
+    "page": "react-router/runs/react-router-run1-20261125-1426/pages/design-review.html",
+    "group": "faq-answers-low-contrast",
+    "flaw_id": "faq-answers-low-contrast",
+    "viewports": [
+      1440,
+      1280,
+      390
+    ],
+    "approved": null
+  }
+]
