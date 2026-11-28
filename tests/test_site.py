@@ -224,5 +224,43 @@ class Privacy(unittest.TestCase):
         self.assertEqual(privacy.scan_text("nothing private here"), [])
 
 
+def tiny_png(path, w, h):
+    import struct
+    import zlib
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    raw = b"".join(b"\x00" + b"".join(bytes([x % 256, y % 256, 120]) for x in range(w)) for y in range(h))
+
+    def chunk(t, d):
+        c = struct.pack(">I", len(d)) + t + d
+        return c + struct.pack(">I", zlib.crc32(t + d) & 0xFFFFFFFF)
+    with open(path, "wb") as f:
+        f.write(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 2, 0, 0, 0))
+                + chunk(b"IDAT", zlib.compress(raw)) + chunk(b"IEND", b""))
+
+
+class Crops(unittest.TestCase):
+    def test_crops_writes_both_images_and_fails_on_a_catch_without_any(self):
+        import subprocess
+        root = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, root)
+        for name in ("app-before-390.png", "app-after-390.png"):
+            tiny_png(os.path.join(root, "demo", "runs", "r1", "screens", name), 390, 900)
+        base = {"skill": "design-review", "stack": "demo", "approved": True}
+        good = dict(base, id="good", run_id="r1", box={"vp": 390, "x": 10, "y": 100, "w": 300, "h": 200})
+        bad = dict(base, id="bad", run_id="r1")
+        os.makedirs(os.path.join(root, "site-src"))
+        cj = os.path.join(root, "site-src", "catches.json")
+        with open(cj, "w") as f:
+            json.dump([good, bad], f)
+        out = os.path.join(root, "out")
+        r = subprocess.run(["node", os.path.join(HERE, "..", "site-src", "crops.cjs"), cj, out],
+                           capture_output=True, text=True)
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertIn("bad", r.stdout + r.stderr)
+        for n in ("good-before.jpg", "good-after.jpg"):
+            self.assertTrue(os.path.getsize(os.path.join(out, n)) > 0, n)
+        self.assertFalse(os.path.exists(os.path.join(out, "bad-before.jpg")))
+
+
 if __name__ == "__main__":
     unittest.main()

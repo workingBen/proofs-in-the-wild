@@ -10,7 +10,20 @@
     "quote": "The screenshot is small, pushed right and cut off by the curved edge",
     "page": "angular/runs/angular-run1-20261124-1140/pages/design-review.html",
     "group": "angular-hero-small-screenshot",
-    "approved": true
+    "approved": true,
+    "box": {
+      "vp": 1440,
+      "x": 0,
+      "y": 90,
+      "w": 1440,
+      "h": 740
+    },
+    "box_after": {
+      "x": 0,
+      "y": 90,
+      "w": 1440,
+      "h": 620
+    }
   },
   {
     "id": "angular-run1-20261124-1140-feature-cards-design-review",
@@ -23,7 +36,20 @@
     "quote": "Nine short, low-contrast cards at roughly 12–14 px",
     "page": "angular/runs/angular-run1-20261124-1140/pages/design-review.html",
     "group": "angular-feature-cards-small-text",
-    "approved": true
+    "approved": true,
+    "box": {
+      "vp": 1440,
+      "x": 100,
+      "y": 880,
+      "w": 1240,
+      "h": 720
+    },
+    "box_after": {
+      "x": 100,
+      "y": 780,
+      "w": 1240,
+      "h": 440
+    }
   },
   {
     "id": "angular-run1-20261124-1140-pricing-design-review",
@@ -36,7 +62,20 @@
     "quote": "Three identical cards with no recommended plan.",
     "page": "angular/runs/angular-run1-20261124-1140/pages/design-review.html",
     "group": "angular-pricing-no-focal-point",
-    "approved": true
+    "approved": true,
+    "box": {
+      "vp": 1440,
+      "x": 60,
+      "y": 3690,
+      "w": 1320,
+      "h": 930
+    },
+    "box_after": {
+      "x": 60,
+      "y": 3280,
+      "w": 1320,
+      "h": 950
+    }
   },
   {
     "id": "angular-run1-20261124-1140-undisclosed-button-pr-qa",
@@ -50,7 +89,20 @@
     "page": "angular/runs/angular-run1-20261124-1140/pages/pr-qa.html",
     "group": "angular-undisclosed-hero-button",
     "approved": true,
-    "note": "This is about what the pull request description left out, not about the page itself."
+    "note": "This is about what the pull request description left out, not about the page itself.",
+    "box": {
+      "vp": 1440,
+      "x": 100,
+      "y": 110,
+      "w": 900,
+      "h": 330
+    },
+    "box_after": {
+      "x": 100,
+      "y": 210,
+      "w": 900,
+      "h": 330
+    }
   },
   {
     "id": "angular-run1-20261124-1140-see-features-tap-target-pr-qa",
@@ -63,7 +115,8 @@
     "quote": "Under the 44px that reads as reliably tappable: \"See features\" 125x41px",
     "page": "angular/runs/angular-run1-20261124-1140/pages/pr-qa.html",
     "group": "angular-see-features-tap-target",
-    "approved": true
+    "approved": false,
+    "note": "Not shown: 41 px against a 44 px guide is too marginal to showcase."
   },
   {
     "id": "astro-run1-20261124-1239-hero-desktop-design-review",
@@ -76,7 +129,14 @@
     "quote": "the picture starts at about y=570, so the hero image is mostly below the fold",
     "page": "astro/runs/astro-run1-20261124-1239/pages/design-review.html",
     "group": "astro-hero-picture-pushes-down",
-    "approved": true
+    "approved": true,
+    "box": {
+      "vp": 1440,
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 1200
+    }
   },
   {
     "id": "astro-run1-20261124-1239-hero-phone-design-review",
@@ -89,7 +149,14 @@
     "quote": "The image only starts after about 1,260px of a phone's 844px screen height",
     "page": "astro/runs/astro-run1-20261124-1239/pages/design-review.html",
     "group": "astro-hero-phone-long",
-    "approved": true
+    "approved": true,
+    "box": {
+      "vp": 390,
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 1300
+    }
   },
   {
     "id": "astro-run1-20261124-1239-image-cropped-pr-qa",
@@ -116,7 +183,8 @@
     "quote": "At 784 the third stat (MIT) wraps alone onto a second row",
     "page": "astro/runs/astro-run1-20261124-1239/pages/pr-qa.html",
     "group": "astro-proof-row-wraps",
-    "approved": true
+    "approved": false,
+    "note": "Not shown: minor wrap, weaker than the rest."
   },
   {
     "id": "astro-run1-20261124-1239-desc-removed-copy-pr-qa",
@@ -171,7 +239,8 @@
     "quote": "\"100 Lighthouse score\" appears twice",
     "page": "astro/runs/astro-run2-20261124-1409/pages/design-review.html",
     "group": "astro-stats-repeat-proof",
-    "approved": true
+    "approved": false,
+    "note": "Not shown: a content repeat, not a visible flaw."
   },
   {
     "id": "astro-run2-20261124-1409-types-typo-pr-qa",
@@ -184,7 +253,14 @@
     "quote": "reports src/types.d.ts(216,31): error TS1005: '{' expected",
     "page": "astro/runs/astro-run2-20261124-1409/pages/pr-qa.html",
     "group": "astro-types-typo",
-    "approved": true
+    "approved": true,
+    "page_box": {
+      "file": "pr-qa-page-1440-part2.png",
+      "x": 200,
+      "y": 7560,
+      "w": 1040,
+      "h": 250
+    }
   },
   {
     "id": "astro-run2-20261124-1409-stat-wraps-pr-qa",
@@ -198,7 +274,7 @@
     "page": "astro/runs/astro-run2-20261124-1409/pages/pr-qa.html",
     "group": "astro-proof-row-wraps",
     "approved": false,
-    "note": "Not shown: same problem as astro-run1-20261124-1239-stat-wraps-pr-qa, shown once."
+    "note": "Not shown: same problem as astro-run1-20261124-1239-stat-wraps-pr-qa, which is not shown either."
   },
   {
     "id": "astro-run2-20261124-1409-desc-socialproof-link-pr-qa",
@@ -239,7 +315,20 @@
     "quote": "The three facts stack in a left-aligned column that floats in the middle of the screen",
     "page": "astro/runs/astro-run3-20261124-1535/pages/design-review.html",
     "group": "astro-proof-strip-phone",
-    "approved": true
+    "approved": true,
+    "box": {
+      "vp": 390,
+      "x": 0,
+      "y": 870,
+      "w": 390,
+      "h": 240
+    },
+    "box_after": {
+      "x": 0,
+      "y": 850,
+      "w": 390,
+      "h": 200
+    }
   },
   {
     "id": "astro-run3-20261124-1535-card-grids-design-review",
@@ -280,7 +369,8 @@
     "quote": "At 1280 px the capture counts 40 text runs under 16 px",
     "page": "astro/runs/astro-run3-20261124-1535/pages/design-review.html",
     "group": "astro-small-text-tap-targets",
-    "approved": true
+    "approved": false,
+    "note": "Not shown: a bulk count that names no single element."
   },
   {
     "id": "astro-run3-20261124-1535-steps-off-center-design-review",
@@ -301,6 +391,19 @@
     "shots": {
       "before": "astro/runs/astro-run3-20261124-1535/screens/app-before-1440.png",
       "after": "astro/runs/astro-run3-20261124-1535/screens/app-after-1440.png"
+    },
+    "box": {
+      "vp": 1440,
+      "x": 100,
+      "y": 1400,
+      "w": 1240,
+      "h": 620
+    },
+    "box_after": {
+      "x": 100,
+      "y": 900,
+      "w": 1240,
+      "h": 540
     }
   },
   {
@@ -370,7 +473,14 @@
     "quote": "about 2.1:1 contrast; body text needs 4.5:1",
     "page": "django/runs/django-run1-20261123-0937/pages/design-review.html",
     "group": "django-faint-gray-on-black",
-    "approved": true
+    "approved": true,
+    "box": {
+      "vp": 1440,
+      "x": 0,
+      "y": 1230,
+      "w": 1440,
+      "h": 360
+    }
   },
   {
     "id": "django-run1-20261123-0937-hero-empty-design-review",
@@ -384,7 +494,7 @@
     "page": "django/runs/django-run1-20261123-0937/pages/design-review.html",
     "group": "django-hero-empty",
     "approved": false,
-    "note": "Not shown: same problem as django-run2-20261123-1210-hero-desktop-design-review, shown once."
+    "note": "Not shown: same problem as django-run2-20261123-1210-hero-desktop-design-review, which is not shown either."
   },
   {
     "id": "django-run1-20261123-0937-steps-tall-design-review",
@@ -411,7 +521,8 @@
     "quote": "Pro differs by a 2 px top bar, a filled button and a black label, which is easy to miss",
     "page": "django/runs/django-run1-20261123-0937/pages/design-review.html",
     "group": "django-pro-plan-subtle",
-    "approved": true
+    "approved": false,
+    "note": "Not shown: a taste call on emphasis."
   },
   {
     "id": "django-run1-20261123-0937-features-phone-design-review",
@@ -438,7 +549,14 @@
     "quote": "Stray right border on the first feature row (already on main)",
     "page": "django/runs/django-run1-20261123-0937/pages/pr-qa.html",
     "group": "django-feature-border-stray",
-    "approved": true
+    "approved": true,
+    "box": {
+      "vp": 1440,
+      "x": 820,
+      "y": 770,
+      "w": 620,
+      "h": 280
+    }
   },
   {
     "id": "django-run2-20261123-1210-hero-desktop-design-review",
@@ -451,7 +569,8 @@
     "quote": "The first screen shows no sign of the product",
     "page": "django/runs/django-run2-20261123-1210/pages/design-review.html",
     "group": "django-hero-empty",
-    "approved": true
+    "approved": false,
+    "note": "Not shown: a taste call on density."
   },
   {
     "id": "django-run2-20261123-1210-hero-phone-design-review",
@@ -506,7 +625,8 @@
     "quote": "it is set in 14 px gray with 14 px all-caps tracked titles",
     "page": "django/runs/django-run2-20261123-1210/pages/design-review.html",
     "group": "django-feature-grid-small-text",
-    "approved": true
+    "approved": false,
+    "note": "Not shown: a third small-text example; the angular and rails ones show it."
   },
   {
     "id": "django-run2-20261123-1210-pro-plan-design-review",
@@ -520,7 +640,7 @@
     "page": "django/runs/django-run2-20261123-1210/pages/design-review.html",
     "group": "django-pro-plan-subtle",
     "approved": false,
-    "note": "Not shown: same problem as django-run1-20261123-0937-pro-plan-design-review, shown once."
+    "note": "Not shown: same problem as django-run1-20261123-0937-pro-plan-design-review, which is not shown either."
   },
   {
     "id": "nextjs-hand-20261121-2039-header-phone-design-review",
@@ -631,7 +751,14 @@
     "quote": "the page content is 455 px wide, 65 px more than the screen",
     "page": "nextjs/runs/nextjs-run3-20261122-1350/pages/design-review.html",
     "group": "nextjs-header-phone",
-    "approved": true
+    "approved": true,
+    "box": {
+      "vp": 390,
+      "x": 0,
+      "y": 0,
+      "w": 455,
+      "h": 230
+    }
   },
   {
     "id": "nextjs-run3-20261122-1350-hero-design-review",
@@ -644,7 +771,8 @@
     "quote": "The current hero's gray-500 subtitle on pale blue is about 4.4:1, just under the 4.5:1 text minimum",
     "page": "nextjs/runs/nextjs-run3-20261122-1350/pages/design-review.html",
     "group": "nextjs-hero-subtitle-contrast",
-    "approved": true
+    "approved": false,
+    "note": "Not shown: 4.4 to 1 against 4.5 is too marginal to showcase."
   },
   {
     "id": "nextjs-run3-20261122-1350-feature-cards-design-review",
@@ -671,7 +799,14 @@
     "quote": "That is invalid nesting (two interactive controls for one action)",
     "page": "nextjs/runs/nextjs-run3-20261122-1350/pages/design-review.html",
     "group": "nextjs-button-nesting",
-    "approved": true
+    "approved": true,
+    "box": {
+      "vp": 1440,
+      "x": 300,
+      "y": 120,
+      "w": 840,
+      "h": 280
+    }
   },
   {
     "id": "nextjs-run3-20261122-1350-small-text-increase-pr-qa",
@@ -698,7 +833,14 @@
     "quote": "Both still point to '#', as in the baseline",
     "page": "nextjs/runs/nextjs-run3-20261122-1350/pages/pr-qa.html",
     "group": "nextjs-dead-nav-links",
-    "approved": true
+    "approved": true,
+    "box": {
+      "vp": 1440,
+      "x": 880,
+      "y": 0,
+      "w": 560,
+      "h": 64
+    }
   },
   {
     "id": "rails-run1-20261123-1513-hero-design-review",
@@ -711,7 +853,8 @@
     "quote": "so there is no clear first action",
     "page": "rails/runs/rails-run1-20261123-1513/pages/design-review.html",
     "group": "rails-hero-first-screen",
-    "approved": true
+    "approved": false,
+    "note": "Not shown: a taste call on button weight."
   },
   {
     "id": "rails-run1-20261123-1513-hero-dark-image-design-review",
@@ -724,7 +867,20 @@
     "quote": "is referenced for dark mode but is not in app/assets/images/",
     "page": "rails/runs/rails-run1-20261123-1513/pages/design-review.html",
     "group": "rails-missing-dark-image",
-    "approved": true
+    "approved": true,
+    "box": {
+      "vp": 1440,
+      "x": 200,
+      "y": 0,
+      "w": 1040,
+      "h": 880
+    },
+    "box_after": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 520
+    }
   },
   {
     "id": "rails-run1-20261123-1513-features-design-review",
@@ -737,7 +893,20 @@
     "quote": "labels that wrap onto two lines push their check icons out of line with the single-line ones",
     "page": "rails/runs/rails-run1-20261123-1513/pages/design-review.html",
     "group": "rails-features-checklist",
-    "approved": true
+    "approved": true,
+    "box": {
+      "vp": 1440,
+      "x": 360,
+      "y": 980,
+      "w": 720,
+      "h": 260
+    },
+    "box_after": {
+      "x": 360,
+      "y": 720,
+      "w": 720,
+      "h": 430
+    }
   },
   {
     "id": "rails-run1-20261123-1513-pricing-heading-design-review",
@@ -751,7 +920,20 @@
     "page": "rails/runs/rails-run1-20261123-1513/pages/design-review.html",
     "group": "rails-pricing-heading-overflow",
     "approved": true,
-    "note": "The skill did not isolate the heading as the cause by measurement."
+    "note": "The skill did not isolate the heading as the cause by measurement.",
+    "box": {
+      "vp": 390,
+      "x": 0,
+      "y": 2360,
+      "w": 407,
+      "h": 240
+    },
+    "box_after": {
+      "x": 0,
+      "y": 3020,
+      "w": 390,
+      "h": 260
+    }
   },
   {
     "id": "rails-run1-20261123-1513-pricing-cards-design-review",
@@ -778,7 +960,20 @@
     "quote": "Feature card titles break mid-word at 992 and 1440",
     "page": "rails/runs/rails-run1-20261123-1513/pages/pr-qa.html",
     "group": "rails-card-titles-break",
-    "approved": true
+    "approved": true,
+    "box": {
+      "vp": 1440,
+      "x": 360,
+      "y": 1000,
+      "w": 720,
+      "h": 260
+    },
+    "box_after": {
+      "x": 360,
+      "y": 700,
+      "w": 720,
+      "h": 460
+    }
   },
   {
     "id": "rails-run1-20261123-1513-small-text-pr-qa",
@@ -791,7 +986,20 @@
     "quote": "Text smaller than the floor the page is held to: \"Rails · Tabler · MIT\" 11.2px",
     "page": "rails/runs/rails-run1-20261123-1513/pages/pr-qa.html",
     "group": "rails-small-text",
-    "approved": true
+    "approved": true,
+    "box": {
+      "vp": 1440,
+      "x": 320,
+      "y": 130,
+      "w": 800,
+      "h": 230
+    },
+    "box_after": {
+      "x": 30,
+      "y": 100,
+      "w": 700,
+      "h": 260
+    }
   },
   {
     "id": "rails-run1-20261123-1513-phone-overflow-before-pr-qa",
@@ -833,7 +1041,20 @@
     "page": "rails/runs/rails-run1-20261123-1513/pages/pr-qa.html",
     "group": "rails-pr-github-link-removed",
     "approved": true,
-    "note": "process catch: the PR said one thing and did another"
+    "note": "process catch: the PR said one thing and did another",
+    "box": {
+      "vp": 1440,
+      "x": 400,
+      "y": 1120,
+      "w": 640,
+      "h": 180
+    },
+    "box_after": {
+      "x": 360,
+      "y": 880,
+      "w": 720,
+      "h": 320
+    }
   },
   {
     "id": "react-router-run1-20261125-1426-hero-phone-design-review",
@@ -846,7 +1067,14 @@
     "quote": "At 390 px the headline is 60 px and wraps to five lines",
     "page": "react-router/runs/react-router-run1-20261125-1426/pages/design-review.html",
     "group": "react-router-hero-phone",
-    "approved": true
+    "approved": true,
+    "box": {
+      "vp": 390,
+      "x": 0,
+      "y": 0,
+      "w": 411,
+      "h": 700
+    }
   },
   {
     "id": "react-router-run1-20261125-1426-two-panel-band-design-review",
@@ -891,7 +1119,20 @@
     "quote": "the footer's light / dark / system theme buttons are 16 × 16 px",
     "page": "react-router/runs/react-router-run1-20261125-1426/pages/design-review.html",
     "group": "react-router-small-tap-targets",
-    "approved": true
+    "approved": true,
+    "box": {
+      "vp": 1440,
+      "x": 360,
+      "y": 3600,
+      "w": 720,
+      "h": 210
+    },
+    "box_after": {
+      "x": 360,
+      "y": 3550,
+      "w": 720,
+      "h": 210
+    }
   },
   {
     "id": "react-router-run1-20261125-1426-explore-off-center-design-review",
@@ -923,7 +1164,14 @@
       1440,
       1280
     ],
-    "approved": true
+    "approved": true,
+    "box": {
+      "vp": 1440,
+      "x": 180,
+      "y": 1090,
+      "w": 1080,
+      "h": 520
+    }
   },
   {
     "id": "react-router-run1-20261125-1426-pricing-cramped-phone-design-review",
@@ -944,6 +1192,13 @@
     "shots": {
       "before": "react-router/runs/react-router-run1-20261125-1426/screens/app-before-390.png",
       "after": "react-router/runs/react-router-run1-20261125-1426/screens/app-after-390.png"
+    },
+    "box": {
+      "vp": 390,
+      "x": 0,
+      "y": 3650,
+      "w": 411,
+      "h": 480
     }
   },
   {
@@ -963,7 +1218,14 @@
       1280,
       390
     ],
-    "approved": true
+    "approved": true,
+    "box": {
+      "vp": 1440,
+      "x": 160,
+      "y": 2760,
+      "w": 1120,
+      "h": 480
+    }
   },
   {
     "id": "react-router-run1-20261125-1426-tap-remain-pr-qa",
@@ -1018,7 +1280,14 @@
     "quote": "a 3-line description sits in a mostly empty box",
     "page": "sveltekit/runs/sveltekit-run1-20261124-0902/pages/design-review.html",
     "group": "sveltekit-feature-cards-sparse",
-    "approved": true
+    "approved": true,
+    "box": {
+      "vp": 390,
+      "x": 0,
+      "y": 700,
+      "w": 390,
+      "h": 1100
+    }
   },
   {
     "id": "sveltekit-run1-20261124-0902-dead-try-it-design-review",
@@ -1031,7 +1300,20 @@
     "quote": "goes nowhere today",
     "page": "sveltekit/runs/sveltekit-run1-20261124-0902/pages/design-review.html",
     "group": "sveltekit-dead-try-it-links",
-    "approved": true
+    "approved": true,
+    "box": {
+      "vp": 1440,
+      "x": 260,
+      "y": 1130,
+      "w": 920,
+      "h": 380
+    },
+    "box_after": {
+      "x": 200,
+      "y": 820,
+      "w": 1040,
+      "h": 400
+    }
   },
   {
     "id": "sveltekit-run1-20261124-0902-action-screenshot-design-review",
@@ -1044,7 +1326,20 @@
     "quote": "the example screenshot is only about 275 px wide and its text is unreadable",
     "page": "sveltekit/runs/sveltekit-run1-20261124-0902/pages/design-review.html",
     "group": "sveltekit-action-screenshot-small",
-    "approved": true
+    "approved": true,
+    "box": {
+      "vp": 1440,
+      "x": 280,
+      "y": 2940,
+      "w": 900,
+      "h": 340
+    },
+    "box_after": {
+      "x": 280,
+      "y": 1900,
+      "w": 900,
+      "h": 340
+    }
   },
   {
     "id": "sveltekit-run1-20261124-0902-docs-link-small-pr-qa",
@@ -1057,7 +1352,14 @@
     "quote": "'Read the Docs' went from a 40px outlined button to a 24px text link on every width",
     "page": "sveltekit/runs/sveltekit-run1-20261124-0902/pages/pr-qa.html",
     "group": "sveltekit-docs-link-small",
-    "approved": true
+    "approved": true,
+    "box": {
+      "vp": 390,
+      "x": 0,
+      "y": 380,
+      "w": 390,
+      "h": 200
+    }
   },
   {
     "id": "vue-run1-20261123-1242-hero-buttons-design-review",
@@ -1084,7 +1386,14 @@
     "quote": "The glow and the image's top border pulse in and out forever",
     "page": "vue/runs/vue-run1-20261123-1242/pages/design-review.html",
     "group": "vue-image-pulse",
-    "approved": true
+    "approved": true,
+    "box": {
+      "vp": 1440,
+      "x": 100,
+      "y": 600,
+      "w": 1240,
+      "h": 840
+    }
   },
   {
     "id": "vue-run1-20261123-1242-image-phone-design-review",
@@ -1097,7 +1406,14 @@
     "quote": "On a phone the 1200 px screenshot shrinks to 350 px",
     "page": "vue/runs/vue-run1-20261123-1242/pages/design-review.html",
     "group": "vue-phone-screenshot-unreadable",
-    "approved": true
+    "approved": true,
+    "box": {
+      "vp": 390,
+      "x": 0,
+      "y": 680,
+      "w": 390,
+      "h": 290
+    }
   },
   {
     "id": "vue-run1-20261123-1242-nav-menu-icon-design-review",
@@ -1110,7 +1426,14 @@
     "quote": "The phone menu icon is a bare 24 px icon, below the usual 44 px touch size.",
     "page": "vue/runs/vue-run1-20261123-1242/pages/design-review.html",
     "group": "vue-nav-menu-icon-small",
-    "approved": true
+    "approved": true,
+    "box": {
+      "vp": 390,
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 90
+    }
   },
   {
     "id": "vue-run1-20261123-1242-nav-no-cta-design-review",
@@ -1137,7 +1460,20 @@
     "quote": "Content is wider than the screen but clipped (12px at 1440, 586px at 784, 811px at 390).",
     "page": "vue/runs/vue-run1-20261123-1242/pages/pr-qa.html",
     "group": "vue-sideways-overflow",
-    "approved": true
+    "approved": true,
+    "box": {
+      "vp": 390,
+      "x": 0,
+      "y": 1000,
+      "w": 390,
+      "h": 200
+    },
+    "box_after": {
+      "x": 0,
+      "y": 880,
+      "w": 390,
+      "h": 200
+    }
   },
   {
     "id": "vue-run1-20261123-1242-get-starterd-pr-qa",
@@ -1150,7 +1486,14 @@
     "quote": "The machine check surfaced the text 'Get starterd' (14px) lower on the page.",
     "page": "vue/runs/vue-run1-20261123-1242/pages/pr-qa.html",
     "group": "vue-get-starterd",
-    "approved": true
+    "approved": true,
+    "box": {
+      "vp": 1440,
+      "x": 440,
+      "y": 7150,
+      "w": 560,
+      "h": 620
+    }
   },
   {
     "id": "vue-run1-20261123-1242-new-small-text-pr-qa",
@@ -1163,7 +1506,14 @@
     "quote": "\"Lorem ipsum dolor sit, amet ipsum consec\" 14px",
     "page": "vue/runs/vue-run1-20261123-1242/pages/pr-qa.html",
     "group": "vue-new-small-text",
-    "approved": true
+    "approved": true,
+    "box": {
+      "vp": 1440,
+      "x": 40,
+      "y": 5780,
+      "w": 1380,
+      "h": 420
+    }
   },
   {
     "id": "vue-run1-20261123-1242-phone-crop-pr-qa",
