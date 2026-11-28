@@ -47,7 +47,13 @@ STACK_NAME = {"angular": "Angular", "astro": "Astro", "django": "Django", "nextj
               "rails": "Rails", "react-router": "React Router", "sveltekit": "SvelteKit", "vue": "Vue"}
 # design-review's pictures are the problem and the fix; pr-qa's are the app before and after
 # the pull request, so its "after" is usually where the problem is.
-SHOT_LABEL = {"pr-qa": ("Before the change", "After the change")}
+SHOT_LABEL = {"pr-qa": ("Before the agent's PR", "After the agent's PR")}
+# PR QA catches show what PR QA found (design review 2, option C): the After large with the
+# finding outlined and the rest grayed, a "PR QA found" note in the margin beside it, Proofs'
+# own words in a strip above, and a small Before under it. A catch's `found` box (and
+# `found_before`, when the problem was already on main) is in page pixels, like `box`.
+FOUND_LABEL = "PR QA found"
+FOUND_MAX_H = 640
 
 # The hero: the owner's pick at the T5 stills checkpoint.
 HERO = {
@@ -64,8 +70,8 @@ HOME_ROWS = {
                       ("Before.", "The headline wraps to five lines on a phone."),
                       ("After.", "The headline fits in three lines.")),
     "pr-qa": ("rails-run1-20261123-1513-card-titles-break-pr-qa",
-              ("Before the change.", "Eight short feature labels."),
-              ("After the change.", "“authenticat / ion” breaks mid-word.")),
+              ("Before the agent's PR.", "Eight short feature labels."),
+              ("After the agent's PR.", "“authenticat / ion” breaks mid-word.")),
 }
 
 ARROW = ('<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" fill="none" '
@@ -73,6 +79,26 @@ ARROW = ('<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5
 DOC_ICON = ('<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.5h7l3.5 3.5v11.5h-10.5z '
             'M12 2.5v3.5h3.5 M7.5 10h5 M7.5 13h5" fill="none" stroke="currentColor" stroke-width="1.6" '
             'stroke-linejoin="round"/></svg>')
+PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>'
+WHY_VIDEO = "https://youtu.be/vhbTctIpmG4"
+# Ben's other Claude Code plugins, shown as looping muted videos (design review 2, item 4: video
+# for weight; the GIF stays only as the fallback inside the element).
+OTHER_WORK = [
+    {"name": "Host Headroom", "file": "host-headroom", "dark": True, "w": 960, "h": 540,
+     "site": "https://workingben.github.io/host-headroom/", "repo": "https://github.com/workingBen/host-headroom",
+     "gif": "https://workingben.github.io/host-headroom/assets/shots/hero.gif",
+     "desc": "One read-only command that tells you whether another AI coding agent fits on this machine, "
+             "names exactly why, and prints the fix.",
+     "alt": "Host Headroom in the terminal and its web dashboard, freeing room for another agent one "
+            "printed fix at a time."},
+    {"name": "Tap to Fix", "file": "tap-to-fix", "dark": False, "w": 1040, "h": 584,
+     "site": "https://workingben.github.io/tap-to-fix/", "repo": "https://github.com/workingBen/tap-to-fix",
+     "gif": "https://workingben.github.io/tap-to-fix/assets/hero.gif",
+     "desc": "Your reviewers tap the live site on their phone and say what to fix. Claude Code fixes each "
+             "comment and tells them when it's done.",
+     "alt": "A reviewer taps a spot on a live page on their phone and says what to fix; the fix comes back "
+            "exactly as they asked."},
+]
 KNOB = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5" fill="none" '
         'stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 
@@ -214,6 +240,85 @@ def source_line(c):
     return "%s on %s, %s" % (SKILL_TITLE[c["skill"]], stack_name(c["stack"]), run_label(c["run_id"]).lower())
 
 
+# ---------------------------------------------------------------- Found callouts
+
+def _crop(c, which):
+    return (c.get("box_after") if which == "after" else None) or c.get("box") or {}
+
+
+def found_style(c, which="after"):
+    """The CSS custom properties that place a catch's found box (and its line) on one shot, as
+    percentages of that shot's crop, or "" when the catch has no box for it."""
+    f = c.get("found" if which == "after" else "found_before")
+    cb = _crop(c, which)
+    if not f or not cb.get("w") or not cb.get("h"):
+        return ""
+    x, y = 100.0 * (f["x"] - cb["x"]) / cb["w"], 100.0 * (f["y"] - cb["y"]) / cb["h"]
+    w, h = 100.0 * f["w"] / cb["w"], 100.0 * f["h"] / cb["h"]
+    out = "--x:%.2f%%;--y:%.2f%%;--w:%.2f%%;--h:%.2f%%" % (x, y, w, h)
+    line = c.get("found_line") if which == "after" else None
+    if line:
+        out += ";--lx:%.2f%%;--ly:%.2f%%" % (100.0 * (line["x"] - cb["x"]) / cb["w"],
+                                            100.0 * (line["y"] - cb["y"]) / cb["h"])
+    else:
+        out += ";--ly:%.2f%%" % (y + h / 2)
+    if which == "after" and c.get("found_bx") is not None:
+        out += ";--bx:%.2f%%" % (100.0 * (c["found_bx"] - cb["x"]) / cb["w"])
+    return out
+
+
+def found_layer(ctx, name, alt, layer, style, up, extra=""):
+    """One shot as a layer: the picture, plus the box and the gray veil around it when `style`.
+    `extra` (the leader line) rides the same layer, so Show before hides it with the box."""
+    box = '<span class="vw" aria-hidden="true"><span class="fbox"></span></span>' if style else ""
+    return '<span class="%s"%s>%s%s%s</span>' % (layer, ' style="%s"' % style if style else "",
+                                                 ctx.img(name, alt, up=up), box, extra if style else "")
+
+
+def strip_html(c, up=""):
+    """Proofs' own words for a catch, as one line above the shots."""
+    nq = ' class="nq"' if c["quote"][:1] in "\"'\u201c\u2018" else ""
+    return ('<div class="mid strip"><span class="lab">Proofs wrote</span><q%s>%s</q><a class="ev" href="%s">%s'
+            'The page Proofs wrote</a></div>' % (nq, quote_html(c), esc(evidence(c["page"], up)), DOC_ICON))
+
+
+def found_html(ctx, c, up, after_cap, before_cap, toggle):
+    """The After, large, with the finding outlined and the note beside it; then the small Before."""
+    bname, aname = "%s-before.jpg" % c["id"], "%s-after.jpg" % c["id"]
+    size = jpeg_size(os.path.join(ctx.root, "docs", "assets", "catches", aname)) or (720, 460)
+    cap_w = min(size[0], FOUND_MAX_H * size[0] / size[1])
+    style = found_style(c)
+    note = c.get("found_note") or c["problem"]
+    lines = ""
+    if style:
+        lines = '<span class="lk" aria-hidden="true"></span>'
+        if c.get("found_line"):
+            lines += '<span class="lk lkv" aria-hidden="true"></span>'
+    on_main = c.get("found_on_main")
+    a_alt = "%s, the finding outlined: %s" % (after_cap[0], note)
+    b_alt = "%s: %s" % (before_cap[0], c["problem"])
+    if toggle:
+        tid = "tg-" + c["id"]
+        shot = ('<div class="wipe">%s%s</div>' % (
+            found_layer(ctx, bname, "", "w0", found_style(c, "before"), up),
+            found_layer(ctx, aname, a_alt, "w1", style, up, lines)))
+        cap = ('<figcaption><span class="lb-a"><b>%s.</b>%s</span><span class="lb-b"><b>%s.</b></span>'
+               '<label class="tg" for="%s"><input class="tgi" type="checkbox" id="%s"><span class="lb-a">'
+               'Show before</span><span class="lb-b">Show after</span></label></figcaption>' % (
+                   esc(after_cap[0]), esc(after_cap[1]), esc(before_cap[0]), esc(tid), esc(tid)))
+    else:
+        shot = found_layer(ctx, aname, a_alt, "w1", style, up, lines)
+        cap = '<figcaption><b>%s.</b>%s</figcaption>' % (esc(after_cap[0]), esc(after_cap[1]))
+    after = ('<figure class="fd-fig%s"><div class="fd"%s><div class="fshot" style="--cw:%dpx">%s</div>'
+             '<p class="fnote"><span class="fi"><b>%s</b>%s</span></p></div>%s</figure>' % (
+                 " fdt" if toggle else "", ' style="%s"' % style if style else "", round(cap_w), shot,
+                 FOUND_LABEL, esc(note), cap))
+    bstyle = found_style(c, "before")
+    before = ('<figure class="fbef"><div class="fshot">%s</div><figcaption><b>%s.</b>%s</figcaption></figure>' % (
+        found_layer(ctx, bname, b_alt, "w0s", bstyle, up), esc(before_cap[0]), esc(before_cap[1])))
+    return after + before, on_main
+
+
 # ---------------------------------------------------------------- Home
 
 def hero_html(ctx):
@@ -250,14 +355,20 @@ def home_row(ctx, skill, first):
         c = next((x for x in mine if not x.get("page_box")), None)
         row = (None, ("Before.", ""), ("After.", ""))
     figs = ""
-    if c is not None:
+    if c is not None and skill == "pr-qa":
+        (b1, b2), (a1, a2) = row[1], row[2]
+        body, _ = found_html(ctx, c, "", (a1.rstrip("."), " " + a2 if a2 else ""),
+                             (b1.rstrip("."), " " + b2 if b2 else ""), toggle=False)
+        figs = '<div class="found">%s%s</div>' % (strip_html(c), body)
+        where = '<p class="muted">%s, %s</p>' % (esc(stack_name(c["stack"])), esc(run_label(c["run_id"]).lower()))
+    elif c is not None:
         (b1, b2), (a1, a2) = row[1], row[2]
         figs = ('<div class="duo"><figure>%s<figcaption><b>%s</b> %s</figcaption></figure>'
                 '<figure>%s<figcaption><b>%s</b> %s</figcaption></figure></div>' % (
                     ctx.img("%s-before.jpg" % c["id"], "%s %s" % (b1, b2 or c["problem"])), esc(b1), esc(b2),
                     ctx.img("%s-after.jpg" % c["id"], "%s %s" % (a1, a2 or c["problem"])), esc(a1), esc(a2)))
         where = '<p class="muted">%s, %s</p>' % (esc(stack_name(c["stack"])), esc(run_label(c["run_id"]).lower()))
-    else:
+    if c is None:
         where = "<p></p>"
     n = len(mine)
     return ('<section class="sk" aria-labelledby="sk-%s"><div class="in">%s<h2 id="sk-%s">%s</h2>'
@@ -286,7 +397,45 @@ def index_page(ctx, n):
              '<h2 id="how-h">Every number traces to a run</h2><p>How a run works, how it is graded, every '
              'run in one table, and what Proofs missed.</p><a class="more" href="how-we-test.html">'
              'Read how we test %s</a></div></section>' % ARROW)
+    body += why_html() + other_work_html()
     return page("Proofs in the Wild", "index.html", band, body)
+
+
+def why_html():
+    size = (1280, 720)
+    return (
+        '<section class="in why" aria-labelledby="why-h"><div><p class="eyebrow">Why I built this</p>'
+        '<h2 id="why-h">Tested in the wild, so it works for you</h2><p class="t">I\'m Ben Pellow. I build with '
+        'AI coding agents every day, and I made Proofs so I could see their work instead of reading every '
+        'line. Before Proofs reaches anyone else, I run it here on real projects. Every miss it makes becomes '
+        'a fix in the next release.</p><a class="btn" href="%s">%sWatch why I built it</a></div>'
+        '<figure><a class="vt" href="%s" aria-label="Watch on YouTube: Stress-free agent management, why I '
+        'built Proofs and Tap to Fix"><img src="assets/why-thumb.jpg" alt="" width="%d" height="%d" '
+        'loading="lazy" decoding="async"></a><figcaption class="vcap">Stress-free agent management: why I built '
+        'Proofs and Tap to Fix. On YouTube.</figcaption></figure></section>' % (
+            WHY_VIDEO, PLAY, WHY_VIDEO, size[0], size[1]))
+
+
+def video_html(p):
+    """A muted looping video that plays like a GIF. site.js swaps in the dark file and poster in dark
+    mode, and shows the still poster when the reader asks for reduced motion."""
+    base = "assets/other/%s" % p["file"]
+    dark = (' data-dark-src="%s-dark.mp4" data-dark-poster="%s-dark-poster.jpg"' % (base, base)) if p["dark"] else ""
+    return ('<video class="ow-v" autoplay muted loop playsinline preload="metadata" poster="%s-poster.jpg" '
+            'width="%d" height="%d" aria-label="%s"%s><source src="%s.mp4" type="video/mp4">'
+            '<img src="%s" alt="%s" width="%d" height="%d" loading="lazy"></video>' % (
+                base, p["w"], p["h"], esc(p["alt"]), dark, base, esc(p["gif"]), esc(p["alt"]), p["w"], p["h"]))
+
+
+def other_work_html():
+    rows = "".join(
+        '<div class="row%s"><div class="vid">%s</div><div><p class="kind">Claude Code plugin</p>'
+        '<h3 class="owh">%s</h3><p class="d">%s</p><div class="links"><a class="btn" href="%s">See the site %s</a>'
+        '<a class="more" href="%s">Source on GitHub</a></div></div></div>' % (
+            " flip" if i % 2 else "", video_html(p), esc(p["name"]), esc(p["desc"]), esc(p["site"]), ARROW,
+            esc(p["repo"])) for i, p in enumerate(OTHER_WORK))
+    return ('<section class="in ow" aria-labelledby="ow-h"><p class="eyebrow">More from me</p>'
+            '<h2 id="ow-h">Check out my other work</h2>%s</section>' % rows)
 
 
 # ---------------------------------------------------------------- Skill pages
@@ -301,7 +450,12 @@ def entry(ctx, c):
     nq = ' class="nq"' if c["quote"][:1] in "\"'\u201c\u2018" else ""
     mid = ('<div class="mid"><span class="lab">Proofs wrote</span><q%s>%s</q><a class="ev" href="%s">%s'
            'The page Proofs wrote</a></div>' % (nq, quote_html(c), esc(evidence(c["page"], up)), DOC_ICON))
-    if c.get("page_box"):
+    if c["skill"] == "pr-qa" and not c.get("page_box"):
+        on_main = c.get("found_on_main")
+        body, _ = found_html(ctx, c, up, (after_lbl, " Still there." if on_main else ""),
+                             (before_lbl, " Already there." if on_main else ""), toggle=True)
+        trip = '<div class="found">%s%s</div>' % (strip_html(c, up), body)
+    elif c.get("page_box"):
         trip = '<div class="trip page">%s<figure>%s<figcaption>The Proofs page</figcaption></figure></div>' % (
             mid, ctx.img("%s-page.jpg" % c["id"], "The Proofs page: %s" % c["quote"], up=up))
     else:

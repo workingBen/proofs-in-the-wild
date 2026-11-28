@@ -429,6 +429,53 @@ class Readme(unittest.TestCase):
         self.assertIsNone(re.search(r"\b12\s+skills|skills-12\b", text))
         self.assertIn("13 skills", text)
 
+    def test_every_video_in_docs_is_under_2mb(self):
+        """Videos get their own cap; images keep the 400 KB one."""
+        found = 0
+        for base, dirs, files in os.walk(os.path.join(REPO_ROOT, "docs")):
+            for f in files:
+                if f.endswith((".mp4", ".webm", ".mov")):
+                    found += 1
+                    path = os.path.join(base, f)
+                    self.assertLess(os.path.getsize(path), 2 * 1024 * 1024, os.path.relpath(path, REPO_ROOT))
+        self.assertGreater(found, 0)
+
+    def test_every_video_plays_like_a_gif_and_has_a_poster(self):
+        import re
+        text = self.read(os.path.join(REPO_ROOT, "docs", "index.html"))
+        videos = re.findall(r"<video\b[^>]*>", text)
+        self.assertEqual(len(videos), 2)
+        for v in videos:
+            for attr in ("autoplay", "muted", "loop", "playsinline"):
+                self.assertRegex(v, r"\s%s[\s>=]" % attr, v)
+            poster = re.search(r'\sposter="([^"]+)"', v)
+            self.assertTrue(poster, v)
+            for name in [poster.group(1)] + re.findall(r'data-dark-(?:src|poster)="([^"]+)"', v):
+                path = os.path.join(REPO_ROOT, "docs", name)
+                self.assertTrue(os.path.isfile(path), name)
+                if name.endswith(".jpg"):
+                    self.assertLess(os.path.getsize(path), 150 * 1024, name)
+
+    def test_every_found_box_sits_inside_its_image(self):
+        catches = cat.load(os.path.join(REPO_ROOT, "site-src", "catches.json"))
+        boxes = 0
+        for c in catches:
+            for key, crop in (("found", c.get("box_after") or c.get("box")), ("found_before", c.get("box"))):
+                f = c.get(key)
+                if not f:
+                    continue
+                boxes += 1
+                self.assertTrue(crop, "%s %s has no crop" % (c["id"], key))
+                self.assertTrue(f["w"] > 0 and f["h"] > 0, "%s %s" % (c["id"], key))
+                self.assertTrue(crop["x"] <= f["x"] and f["x"] + f["w"] <= crop["x"] + crop["w"]
+                                and crop["y"] <= f["y"] and f["y"] + f["h"] <= crop["y"] + crop["h"],
+                                "%s %s %s is outside %s" % (c["id"], key, f, crop))
+                if key == "found" and c.get("found_line"):
+                    ln = c["found_line"]
+                    self.assertTrue(crop["x"] <= ln["x"] <= crop["x"] + crop["w"]
+                                    and crop["y"] <= ln["y"] <= crop["y"] + crop["h"], c["id"])
+        self.assertGreaterEqual(boxes, 8)
+
     def test_every_image_in_docs_exists_and_is_under_400kb(self):
         import re
         docs = os.path.join(REPO_ROOT, "docs")
@@ -442,7 +489,9 @@ class Readme(unittest.TestCase):
                     self.assertLess(os.path.getsize(path), 400 * 1024, os.path.relpath(path, REPO_ROOT))
                 if f.endswith(".html"):
                     for src in re.findall(r'<img[^>]*\ssrc="([^"]+)"', self.read(path)):
-                        refs.append((path, src))
+                        # The other-work GIFs are the no-video fallback, served by their own sites.
+                        if not src.startswith("https://"):
+                            refs.append((path, src))
         readme = os.path.join(REPO_ROOT, "README.md")
         for src in re.findall(r'(?:src|srcset)="([^"]+)"', self.read(readme)):
             if not src.startswith("http"):

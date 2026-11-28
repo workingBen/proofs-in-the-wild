@@ -93,4 +93,33 @@
     window.addEventListener('hashchange', fromHash);
     fromHash();
   }
+
+  /* ---- Home: the other-work videos ----
+     They play like GIFs (autoplay, muted, loop). In dark mode a video with data-dark-src swaps to
+     its dark file and poster; with reduced motion each one stops on its poster. */
+  var vids = document.querySelectorAll('video.ow-v');
+  if (vids.length) {
+    var DARK = window.matchMedia && matchMedia('(prefers-color-scheme: dark)');
+    var theme = function () {
+      [].forEach.call(vids, function (v) {
+        var src = v.querySelector('source');
+        if (!v.getAttribute('data-dark-src') || !src) return;
+        if (!v.getAttribute('data-light-src')) {
+          v.setAttribute('data-light-src', src.getAttribute('src'));
+          v.setAttribute('data-light-poster', v.getAttribute('poster'));
+        }
+        var dark = DARK && DARK.matches, want = v.getAttribute(dark ? 'data-dark-src' : 'data-light-src');
+        if (src.getAttribute('src') === want) return;
+        src.setAttribute('src', want);
+        v.setAttribute('poster', v.getAttribute(dark ? 'data-dark-poster' : 'data-light-poster'));
+        v.load();
+        if (!RM) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      });
+    };
+    if (RM) {
+      [].forEach.call(vids, function (v) { v.removeAttribute('autoplay'); v.pause(); v.preload = 'none'; });
+    }
+    theme();
+    if (DARK && DARK.addEventListener) DARK.addEventListener('change', theme);
+  }
 })();
