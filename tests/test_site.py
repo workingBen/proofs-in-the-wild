@@ -495,5 +495,20 @@ class Readme(unittest.TestCase):
         self.assertGreater(checked, 50)
 
 
+class NoPullLinksTest(unittest.TestCase):
+    """The public repo has no pull request pages, so nothing may link to one."""
+
+    def test_no_pull_links_in_docs_or_readme(self):
+        root = os.path.join(HERE, "..")
+        files = [os.path.join(root, "README.md")]
+        for d, dirs, names in os.walk(os.path.join(root, "docs")):
+            if os.path.relpath(d, os.path.join(root, "docs")).split(os.sep)[0] == "superpowers":
+                continue
+            files += [os.path.join(d, n) for n in names if n.endswith((".html", ".md", ".js", ".json"))]
+        for f in files:
+            with open(f, encoding="utf-8") as fh:
+                self.assertNotIn("/pull/", fh.read(), f)
+
+
 if __name__ == "__main__":
     unittest.main()

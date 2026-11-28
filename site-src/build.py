@@ -436,7 +436,7 @@ def how_we_test_page(ctx, n, rows):
         "<tr><td>%s</td><td>%s</td><td>%s</td><td class=\"%s\">%s</td><td>%s</td><td>%s</td></tr>" % (
             esc(r["run_id"]), esc(stack_name(r["stack"])), esc(r["proofs"]), "ok" if r["completed"] else "no",
             "completed" if r["completed"] else "did not complete", esc(r["detection"]),
-            '<a href="%s">pull request</a>' % esc(r["pr"]) if r["pr"] else "none")
+            '<a href="%s">the change</a>' % esc(r["pr"]) if r["pr"] else "none")
         for r in rows)
     body = (
         '<div class="in prose">'
