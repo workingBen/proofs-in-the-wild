@@ -243,6 +243,68 @@ def import_scored(root):
     return drafts
 
 
+def _completed(result):
+    """True when a run's result.json says every skill it ran passed.
+
+    Three shapes exist: `results` {skill: "pass ..."}, `skills` {skill: {pass: bool}} and
+    `pass` {skill: bool}. A "partial", "fail" or "not run" skill means the run did not complete."""
+    if not isinstance(result, dict):
+        return False
+    if isinstance(result.get("results"), dict):
+        vals = [str(v).strip().lower().startswith("pass") for v in result["results"].values()]
+    elif isinstance(result.get("skills"), dict):
+        vals = [bool(v.get("pass")) for v in result["skills"].values() if isinstance(v, dict)]
+    elif isinstance(result.get("pass"), dict):
+        vals = [bool(v) for v in result["pass"].values()]
+    else:
+        return False
+    return bool(vals) and all(vals)
+
+
+def _run_dirs(root):
+    return sorted(d for d in glob.glob(os.path.join(root, "*", "runs", "*")) if os.path.isdir(d))
+
+
+def _pr_link(pr):
+    if isinstance(pr, int):
+        return "https://github.com/workingBen/proofs-in-the-wild/pull/%d" % pr
+    return pr if isinstance(pr, str) and pr.startswith("https://") else ""
+
+
+def runs_table(root):
+    """One row per run folder: run_id, stack, proofs, completed, detection, pr."""
+    rows = []
+    for run_dir in _run_dirs(root):
+        stack = os.path.basename(os.path.dirname(os.path.dirname(run_dir)))
+        run_id = os.path.basename(run_dir)
+        rp = os.path.join(run_dir, "result.json")
+        result = _read_json(rp) if os.path.isfile(rp) else {}
+        proofs = result.get("proofs") or ""
+        sp = os.path.join(run_dir, "score.json")
+        detection = "not scored"
+        if os.path.isfile(sp):
+            det = _read_json(sp).get("detection")
+            if isinstance(det, dict) and "pass" in det:
+                detection = "pass" if det["pass"] else "fail"
+        rows.append({
+            "run_id": run_id, "stack": stack, "proofs": str(proofs),
+            "completed": _completed(result), "detection": detection,
+            "pr": _pr_link(result.get("pr")),
+        })
+    return rows
+
+
+def counts(catches, root):
+    """The three numbers the site prints. Problems come from approved catches only."""
+    approved = [c for c in catches if c.get("approved") is True]
+    rows = runs_table(root)
+    return {
+        "stacks": len({r["stack"] for r in rows if r["completed"]}),
+        "problems": len({c["group"] for c in approved}),
+        "runs": len(rows),
+    }
+
+
 def main(argv):
     root = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
     if len(argv) >= 2 and argv[1] == "import":

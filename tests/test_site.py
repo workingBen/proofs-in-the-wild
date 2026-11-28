@@ -12,6 +12,7 @@ sys.path.insert(0, os.path.join(HERE, "..", "site-src"))
 import catches as cat  # noqa: E402
 import review_catches as rev  # noqa: E402
 import privacy  # noqa: E402
+import build  # noqa: E402
 
 RUN = "demo-run1-20261124-1409"
 STACK = "demo"
@@ -260,6 +261,118 @@ class Crops(unittest.TestCase):
         for n in ("good-before.jpg", "good-after.jpg"):
             self.assertTrue(os.path.getsize(os.path.join(out, n)) > 0, n)
         self.assertFalse(os.path.exists(os.path.join(out, "bad-before.jpg")))
+
+
+class Generator(unittest.TestCase):
+    def setUp(self):
+        self.root = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.root)
+        for stack, run in (("alpha", "alpha-run1"), ("alpha", "alpha-run2"), ("beta", "beta-run1")):
+            write(os.path.join(self.root, stack, "runs", run, "result.json"), json.dumps(
+                {"run_id": run, "proofs": "1.6.7", "pr": "https://github.com/o/r/pull/1",
+                 "results": {"design-review": "pass", "commit-pr-pr-qa": "pass (2 approvals)"}}))
+        write(os.path.join(self.root, "alpha", "runs", "alpha-run1", "score.json"),
+              json.dumps({"detection": {"pass": True}}))
+        self.catches = [
+            self.mk("c1", "design-review", "alpha", "alpha-run1", "flaw-one", True),
+            self.mk("c2", "design-review", "alpha", "alpha-run2", "flaw-one", True),
+            self.mk("c3", "pr-qa", "alpha", "alpha-run1", "flaw-one", True),
+            self.mk("c4", "design-review", "beta", "beta-run1", "flaw-two", True),
+            self.mk("c5", "pr-qa", "beta", "beta-run1", "hidden-none", None, quote="SECRET-NONE"),
+            self.mk("c6", "pr-qa", "beta", "beta-run1", "hidden-false", False, quote="SECRET-FALSE"),
+        ]
+        self.save()
+
+    def mk(self, cid, skill, stack, run, group, approved, quote=None):
+        return {"id": cid, "skill": skill, "stack": stack, "run_id": run, "proofs": "1.6.7",
+                "kind": "planted", "problem": "Problem %s." % cid, "quote": quote or "Quote %s" % cid,
+                "page": "%s/runs/%s/pages/%s.html" % (stack, run, skill), "group": group,
+                "approved": approved}
+
+    def save(self):
+        write(os.path.join(self.root, "site-src", "catches.json"), json.dumps(self.catches))
+        for c in self.catches:
+            if c["approved"] is True:
+                for suffix in ("before", "after"):
+                    write(os.path.join(self.root, "docs", "assets", "catches",
+                                       "%s-%s.jpg" % (c["id"], suffix)), "x")
+
+    def pages(self):
+        out = {}
+        docs = os.path.join(self.root, "docs")
+        for base, dirs, files in os.walk(docs):
+            if "superpowers" in dirs:
+                dirs.remove("superpowers")
+            for f in files:
+                if f.endswith((".html", ".css")):
+                    path = os.path.join(base, f)
+                    with open(path, encoding="utf-8") as fh:
+                        out[os.path.relpath(path, docs)] = fh.read()
+        return out
+
+    def test_one_flaw_in_two_runs_and_two_skills_counts_once(self):
+        c = cat.counts([x for x in self.catches if x["group"] == "flaw-one"], self.root)
+        self.assertEqual(c["problems"], 1)
+        self.assertEqual(c["runs"], 3)
+        self.assertEqual(c["stacks"], 2)
+
+    def test_unapproved_catches_are_not_counted_or_shown(self):
+        self.assertEqual(cat.counts(self.catches, self.root)["problems"], 2)
+        self.assertEqual(build.main(["build.py", "--root", self.root]), 0)
+        pages = self.pages()
+        self.assertTrue(pages)
+        for name, text in pages.items():
+            for hidden in ("SECRET-NONE", "SECRET-FALSE", "c5-", "c6-"):
+                self.assertNotIn(hidden, text, name)
+
+    def test_every_number_links_to_how_we_test(self):
+        import re
+        self.assertEqual(build.main(["build.py", "--root", self.root]), 0)
+        index = self.pages()["index.html"]
+        for anchor in ("stacks", "problems", "runs"):
+            self.assertTrue(re.search(r'href="how-we-test\.html#%s">\s*<strong>\d+</strong>' % anchor,
+                                      index), anchor)
+            self.assertIn('id="%s"' % anchor, self.pages()["how-we-test.html"])
+
+    def test_build_refuses_a_private_path(self):
+        import subprocess
+        self.catches[0]["quote"] = "Look in /Users/x/app for it"
+        self.save()
+        r = subprocess.run([sys.executable, os.path.join(HERE, "..", "site-src", "build.py"),
+                            "--root", self.root], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertIn("design-review.html", r.stdout + r.stderr)
+        self.assertIn("/Users/", r.stdout + r.stderr)
+
+    def test_build_leaves_docs_superpowers_alone(self):
+        sentinel = os.path.join(self.root, "docs", "superpowers", "plan.md")
+        write(sentinel, "keep me")
+        self.assertEqual(build.main(["build.py", "--root", self.root]), 0)
+        with open(sentinel, encoding="utf-8") as f:
+            self.assertEqual(f.read(), "keep me")
+        self.assertEqual(os.listdir(os.path.dirname(sentinel)), ["plan.md"])
+
+    def test_no_link_to_transcripts_or_ev(self):
+        import re
+        self.assertEqual(build.main(["build.py", "--root", self.root]), 0)
+        for name, text in self.pages().items():
+            for href in re.findall(r'href="([^"]*)"', text):
+                self.assertNotIn("/transcripts/", href, name)
+                self.assertNotIn("/ev/", href, name)
+
+    def test_type_floor(self):
+        import re
+        self.assertEqual(build.main(["build.py", "--root", self.root]), 0)
+        css = self.pages()["site.css"]
+
+        def px(v, unit):
+            return float(v) * (16 if unit == "rem" else 1)
+        sizes = [px(v, u) for v, u in re.findall(r"font-size:\s*([\d.]+)(px|rem)", css)]
+        self.assertTrue(sizes)
+        self.assertGreaterEqual(min(sizes), 16)
+        body = re.search(r"body\s*{[^}]*font-size:\s*([\d.]+)(px|rem)", css)
+        self.assertTrue(body)
+        self.assertGreaterEqual(px(*body.groups()), 18)
 
 
 if __name__ == "__main__":
